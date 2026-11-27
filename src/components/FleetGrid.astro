@@ -1,0 +1,29 @@
+---
+import { fleet } from '../data/fleet.js';
+const { limit } = Astro.props;
+const list = limit ? fleet.slice(0, limit) : fleet;
+---
+<div class="grid grid--3">
+  {list.map((v) => (
+    <article class="vehicle">
+      <div class="vehicle__img">
+        {v.image ? <img src={v.image} alt={v.name} loading="lazy" /> : <span>Photo coming soon</span>}
+        {v.status === 'coming' && <span class="badge">{v.comingNote}</span>}
+      </div>
+      <div class="vehicle__body">
+        <span class="vehicle__cat">{v.category}</span>
+        <h3>{v.name}</h3>
+        <div class="vehicle__meta">
+          <span>Up to {v.passengers} passengers</span>
+          <span>{v.luggage} large cases</span>
+        </div>
+        <p>{v.summary}</p>
+        <a class="more" href={`/home-3/${v.slug}/`}>Full specification →</a>
+      </div>
+    </article>
+  ))}
+</div>
+
+<style>
+  .more { color: var(--gold-dark); font-weight: 600; text-decoration: none; font-size: .9rem; }
+</style>

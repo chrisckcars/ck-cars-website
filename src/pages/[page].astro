@@ -1,0 +1,37 @@
+---
+// Legal pages and the 5 existing blog posts, kept at their current addresses.
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+
+export function getStaticPaths() {
+  const legal = [
+    ['terms-conditions', 'Terms & Conditions'],
+    ['privacy-policy', 'Privacy Policy'],
+  ];
+  const posts = [
+    ['leicestershire-chauffeur', 'Leicestershire Chauffeur'],
+    ['chauffeur-in-leicestershire', 'Chauffeur in Leicestershire'],
+    ['airport-transfers-leicestershire', 'Airport Transfers Leicestershire'],
+    ['leicester-chauffeur', 'Leicester Chauffeur'],
+    ['chauffeur-leicester', 'Chauffeur Leicester'],
+  ];
+  return [
+    ...legal.map(([page, title]) => ({ params: { page }, props: { title, kind: 'legal' } })),
+    ...posts.map(([page, title]) => ({ params: { page }, props: { title, kind: 'post' } })),
+  ];
+}
+const { title, kind } = Astro.props;
+---
+<Base title={title} description={kind === 'legal' ? `CK Cars ${title}.` : `${title} — CK Cars executive chauffeur service, Coalville, Leicestershire.`}>
+  <Hero eyebrow={kind === 'legal' ? 'Legal' : 'Article'} title={title} crumbs={[{ label: title }]} />
+  <section class="section">
+    <div class="wrap" style="max-width:820px">
+      {kind === 'legal'
+        ? <div class="notice">[Your existing {title} wording will be copied across here word for word before launch.]</div>
+        : <>
+            <div class="notice">[Existing article text to be copied across. These five posts target the same searches as the main pages — decide whether to keep, merge or redirect them.]</div>
+            <p><a href="/services-chauffeur/">See all our chauffeur services →</a></p>
+          </>}
+    </div>
+  </section>
+</Base>

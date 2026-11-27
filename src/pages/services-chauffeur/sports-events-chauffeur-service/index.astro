@@ -1,0 +1,33 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Hero from '../../../components/Hero.astro';
+import { clubs, clubBase } from '../../../data/clubs.js';
+---
+<Base title="Sports & Event Chauffeur Service" description="Chauffeur travel to football matches, race days and events from Leicestershire. Door-to-gate drop-off, flexible return times and group vehicles.">
+  <Hero eyebrow="Sports & events" title="Match days and big events, without the hassle" sub="Dropped at the gate, collected when you're ready. No parking, no designated driver." crumbs={[{ label: 'Services', href: '/services-chauffeur/' }, { label: 'Sports & Event Travel' }]} />
+  <section class="section">
+    <div class="wrap two-col">
+      <div>
+        <p class="lead">Whether it's a Premier League fixture, a day at the races or corporate hospitality, we take care of the travel so everyone can enjoy the day.</p>
+        <ul class="ticks">
+          <li>Door-to-gate drop-off and collection</li>
+          <li>Flexible return times</li>
+          <li>Group vehicles for up to 8 passengers</li>
+          <li>Ideal for corporate hospitality</li>
+          <li>Fixed pricing agreed upfront</li>
+        </ul>
+      </div>
+      <aside class="aside">
+        <h3>Plan your match day</h3>
+        <p>Tell us the fixture and group size for a fixed price.</p>
+        <a class="btn btn--gold" href="/contact-2/">Request a quote</a>
+      </aside>
+    </div>
+  </section>
+  <section class="section section--stone">
+    <div class="wrap">
+      <h2>Clubs and stadiums we travel to</h2>
+      <div class="linklist">{clubs.map((c) => <a href={`${clubBase}/${c.slug}/`}>{c.name}</a>)}</div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,52 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Hero from '../../../components/Hero.astro';
+import FleetGrid from '../../../components/FleetGrid.astro';
+import { clubs, clubBase } from '../../../data/clubs.js';
+
+export function getStaticPaths() {
+  return clubs.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props;
+const others = clubs.filter((o) => o.slug !== c.slug);
+---
+<Base title={`Sports & Event Travel – ${c.name}`} description={`Chauffeur travel from Leicestershire to ${c.name} at ${c.stadium}. Door-to-gate drop-off, flexible return times and group vehicles.`}>
+  <Hero
+    eyebrow="Sports & event travel"
+    title={`Chauffeur travel to ${c.name}`}
+    sub={`${c.stadium}, ${c.city}`}
+    crumbs={[{ label: 'Sports & Events', href: `${clubBase}/` }, { label: c.name }]}
+  />
+  <section class="section">
+    <div class="wrap two-col">
+      <div>
+        <p class="lead">Heading to {c.stadium}? Leave the driving and the parking to us. We collect from your door anywhere in Leicestershire and the East Midlands, drop you as close to the ground as allowed, and are waiting when the final whistle goes.</p>
+        <p>Perfect for groups and corporate hospitality — our Ford Tourneo Customs and V-Class VIP keep the whole party together.</p>
+        <ul class="ticks">
+          <li>Door-to-gate drop-off</li>
+          <li>No parking, no designated driver</li>
+          <li>Flexible return times</li>
+          <li>Group travel for up to 8</li>
+          <li>Fixed pricing agreed upfront</li>
+        </ul>
+      </div>
+      <aside class="aside">
+        <h3>{c.name} match day</h3>
+        <p>Tell us the fixture date and your group size.</p>
+        <a class="btn btn--gold" href="/contact-2/">Request a quote</a>
+      </aside>
+    </div>
+  </section>
+  <section class="section section--stone">
+    <div class="wrap">
+      <h2>Choose your vehicle</h2>
+      <FleetGrid />
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <h2>Other clubs we travel to</h2>
+      <div class="linklist">{others.map((o) => <a href={`${clubBase}/${o.slug}/`}>{o.name}</a>)}</div>
+    </div>
+  </section>
+</Base>

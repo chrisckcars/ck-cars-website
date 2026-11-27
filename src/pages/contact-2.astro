@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import { site } from '../data/site.js';
+---
+<Base title="Contact" description="Contact CK Cars for chauffeur bookings and quotes. Call 01530 542123 or email info@ck-cars.co.uk.">
+  <Hero eyebrow="Contact" title="Request a quote" sub="We'll come back to you with a fixed price." crumbs={[{ label: 'Contact' }]} />
+  <section class="section">
+    <div class="wrap two-col">
+      <div>
+        <div class="notice">Preview site: this form isn't connected yet. Please call or email for now.</div>
+        <form class="form" onsubmit="event.preventDefault(); alert('Preview only – form not yet connected.');">
+          <label>Name<input type="text" name="name" required /></label>
+          <label>Email<input type="email" name="email" required /></label>
+          <label>Phone<input type="tel" name="phone" /></label>
+          <label>Journey type
+            <select name="type">
+              <option>Airport transfer</option><option>Corporate travel</option><option>Sports / event</option><option>Wedding</option><option>Other</option>
+            </select>
+          </label>
+          <label>Date and time<input type="text" name="when" placeholder="e.g. 14 March, 06:30" /></label>
+          <label>Details<textarea name="details" rows="5" placeholder="Pick-up, destination, flight number, passengers, luggage"></textarea></label>
+          <button class="btn btn--dark" type="submit">Send enquiry</button>
+        </form>
+      </div>
+      <aside class="aside">
+        <h3>Speak to us</h3>
+        <p><a href={site.phoneHref}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p>{site.address}</p>
+        <a class="btn btn--gold" href={site.bookingUrl} target="_blank" rel="noopener">Book online</a>
+      </aside>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,25 @@
+---
+import { site } from '../data/site.js';
+const { title, sub, eyebrow, crumbs = [], short = true, image = site.img.hero, video = false } = Astro.props;
+---
+<section class={short ? 'hero hero--short' : 'hero'}>
+  {video
+    ? <video class="hero__media" autoplay muted loop playsinline poster={image}><source src={site.img.heroVideo} type="video/mp4" /></video>
+    : <img class="hero__media" src={image} alt="" />}
+  <div class="wrap">
+    <div class="hero__inner">
+      {crumbs.length > 0 && (
+        <div class="breadcrumb">
+          <a href="/">Home</a>{crumbs.map((c) => <span> / {c.href ? <a href={c.href}>{c.label}</a> : c.label}</span>)}
+        </div>
+      )}
+      {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+      <h1>{title}</h1>
+      {sub && <p>{sub}</p>}
+      <div class="hero__actions">
+        <a class="btn btn--gold" href={site.bookingUrl} target="_blank" rel="noopener">Book Your Journey</a>
+        <a class="btn btn--ghost" href="/contact-2/">Request a Quote</a>
+      </div>
+    </div>
+  </div>
+</section>

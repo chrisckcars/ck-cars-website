@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import FleetGrid from '../components/FleetGrid.astro';
+---
+<Base title="Our Fleet" description="The CK Cars fleet: Mercedes-Benz S580e, BMW i7 M70, Mercedes-Benz V-Class VIP and Ford Tourneo Custom. The updated BMW i7 joins in March 2027.">
+  <Hero eyebrow="Our fleet" title="Chosen for comfort. Kept immaculate." sub="Executive saloons, a VIP V-Class and spacious group vehicles — every one valeted before each journey." crumbs={[{ label: 'Our Fleet' }]} />
+  <section class="section">
+    <div class="wrap"><FleetGrid /></div>
+  </section>
+</Base>

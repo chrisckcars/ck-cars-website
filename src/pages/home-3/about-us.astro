@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import { site } from '../../data/site.js';
+---
+<Base title="About Us" description="CK Cars is an executive chauffeur company based in Coalville, Leicestershire, serving corporate and private clients across the Midlands since 2012.">
+  <Hero eyebrow="About CK Cars" title="A Leicestershire chauffeur company, built on reliability" crumbs={[{ label: 'About Us' }]} />
+  <section class="section">
+    <div class="wrap two-col">
+      <div>
+        <p class="lead">CK Cars has provided executive travel from our base in Coalville since 2012. We look after corporate clients, frequent flyers and private customers who expect a journey to run exactly to plan.</p>
+        <p>[Your story goes here — how the business started, what you stand for, and the team behind it.]</p>
+        <h3>What clients can expect</h3>
+        <ul class="ticks">
+          <li>Experienced, uniformed chauffeurs</li>
+          <li>Flagship vehicles, including fully electric options</li>
+          <li>Fixed pricing agreed before you travel</li>
+          <li>Discretion as standard</li>
+        </ul>
+      </div>
+      <aside class="aside">
+        <h3>Licensed and insured</h3>
+        <p>{site.licence}.</p>
+        <a class="btn btn--gold" href="/contact-2/">Get in touch</a>
+      </aside>
+    </div>
+  </section>
+</Base>

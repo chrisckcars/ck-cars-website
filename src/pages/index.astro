@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import FleetGrid from '../components/FleetGrid.astro';
+import { site } from '../data/site.js';
+---
+<Base title="" description="Executive chauffeur service based in Coalville, Leicestershire. Airport transfers, corporate travel, sports and event travel and wedding cars across the Midlands.">
+  <Hero
+    short={false}
+    video={true}
+    eyebrow="Leicestershire · Derbyshire · The Midlands"
+    title="Executive chauffeur travel, done properly."
+    sub="Punctual, discreet and immaculately presented. CK Cars provides executive transport for corporate clients, airport travellers and special occasions across the Midlands and beyond."
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">Our services</span>
+      <h2>Wherever the day takes you</h2>
+      <p class="lead">Every journey is planned around you — fixed pricing agreed upfront, flights tracked in real time, and a uniformed chauffeur waiting before you are.</p>
+      <div class="grid grid--4" style="margin-top:2.5rem">
+        <div class="card">
+          <h3>Airport Transfers</h3>
+          <p>Door-to-terminal transfers to every major UK airport, with flight monitoring and meet &amp; greet on arrival.</p>
+          <a class="more" href="/services-chauffeur/airport-transfers-leicestershire/">Airport transfers →</a>
+        </div>
+        <div class="card" id="corporate">
+          <h3>Corporate Travel</h3>
+          <p>Roadshows, client collections and executive travel on account — with the discretion your business expects.</p>
+          <a class="more" href="/services-chauffeur/#corporate">Corporate travel →</a>
+        </div>
+        <div class="card">
+          <h3>Sports &amp; Events</h3>
+          <p>Match days, race meetings and hospitality events — dropped at the gate and collected when you're ready.</p>
+          <a class="more" href="/services-chauffeur/sports-events-chauffeur-service/">Event travel →</a>
+        </div>
+        <div class="card">
+          <h3>Wedding Cars</h3>
+          <p>Elegant, bespoke wedding transport, dressed with ribbons on request. Every wedding is quoted individually.</p>
+          <a class="more" href="/services-chauffeur/#weddings">Wedding cars →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--stone">
+    <div class="wrap">
+      <span class="eyebrow">The fleet</span>
+      <h2>Flagship vehicles, immaculately kept</h2>
+      <p class="lead" style="margin-bottom:2.5rem">From the Mercedes-Benz S-Class and fully electric BMW i7 to a starlight V-Class for larger parties.</p>
+      <FleetGrid />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two-col">
+      <div>
+        <span class="eyebrow">Why CK Cars</span>
+        <h2>The details are the service</h2>
+        <ul class="ticks">
+          <li>Fixed, upfront pricing — no surge, no surprises</li>
+          <li>Real-time flight monitoring on every airport collection</li>
+          <li>Uniformed, experienced chauffeurs</li>
+          <li>Vehicles valeted before every journey</li>
+          <li>Available 24/7 by arrangement</li>
+          <li>Corporate accounts available, subject to status</li>
+          <li>{site.licence}</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Rated excellent by our clients</h3>
+        <p>Read what clients say about CK Cars on Google and Trustpilot.</p>
+        <p class="small" style="color:var(--muted)">[Live review feed to be added here — Google / Trustindex widget]</p>
+        <a class="more" href="https://uk.trustpilot.com/review/ck-cars.co.uk" target="_blank" rel="noopener">Read our reviews →</a>
+      </div>
+    </div>
+  </section>
+</Base>

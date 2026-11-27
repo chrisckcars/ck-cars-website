@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import { site } from '../data/site.js';
+---
+<Base title="Client Login" description="Account clients: manage your CK Cars bookings online." noindex>
+  <Hero eyebrow="Account clients" title="Client login" crumbs={[{ label: 'Client Login' }]} />
+  <section class="section">
+    <div class="wrap">
+      <p class="lead">Account clients can book and manage journeys through our online booking system.</p>
+      <a class="btn btn--dark" href={site.webBookingUrl} target="_blank" rel="noopener">Go to client booking</a>
+      <p class="small" style="color:var(--muted);margin-top:1rem">[Confirm the correct client login link from the current site.]</p>
+    </div>
+  </section>
+</Base>

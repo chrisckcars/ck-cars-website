@@ -1,0 +1,40 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Hero from '../../../components/Hero.astro';
+import { towns, airports, airportBase } from '../../../data/locations.js';
+---
+<Base title="Airport Transfers Leicestershire" description="Executive airport transfers from Leicestershire and Derbyshire to East Midlands, Birmingham, Heathrow, Manchester and every major UK airport. Fixed prices and flight monitoring.">
+  <Hero eyebrow="Airport transfers" title="Airport transfers from Leicestershire" sub="Fixed prices, flight monitoring and meet &amp; greet at every major UK airport." crumbs={[{ label: 'Services', href: '/services-chauffeur/' }, { label: 'Airport Transfers' }]} />
+  <section class="section">
+    <div class="wrap two-col">
+      <div>
+        <p class="lead">Start or end your trip without the stress of parking, traffic or taxi queues. We monitor your flight in real time, so if you land early or late, your chauffeur is still there.</p>
+        <ul class="ticks">
+          <li>Real-time flight monitoring</li>
+          <li>Meet &amp; greet in arrivals with a name board</li>
+          <li>Fixed, upfront pricing</li>
+          <li>Space for heavy luggage, golf bags and ski kit</li>
+          <li>Early-morning and late-night flights covered</li>
+        </ul>
+      </div>
+      <aside class="aside">
+        <h3>Get a fixed price</h3>
+        <p>Tell us your pick-up, flight and passengers and we'll confirm your price.</p>
+        <a class="btn btn--gold" href="/contact-2/">Request a quote</a>
+      </aside>
+    </div>
+  </section>
+  <section class="section section--stone">
+    <div class="wrap">
+      <h2>Airports we cover</h2>
+      <div class="linklist">{airports.map((a) => <a href={`${airportBase}/${a.slug}/`}>{a.name}</a>)}</div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <h2>Towns we collect from</h2>
+      <p class="lead">Across Leicestershire and Derbyshire, including:</p>
+      <div class="linklist">{towns.map((t) => <a href={`${airportBase}/${t.slug}/`}>{t.name} airport transfers</a>)}</div>
+    </div>
+  </section>
+</Base>

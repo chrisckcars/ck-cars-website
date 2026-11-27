@@ -1,0 +1,72 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Hero from '../../../components/Hero.astro';
+import FleetGrid from '../../../components/FleetGrid.astro';
+import { towns, airports, airportBase } from '../../../data/locations.js';
+
+export function getStaticPaths() {
+  return [
+    ...towns.map((t) => ({ params: { slug: t.slug }, props: { kind: 'town', item: t } })),
+    ...airports.map((a) => ({ params: { slug: a.slug }, props: { kind: 'airport', item: a } })),
+  ];
+}
+const { kind, item } = Astro.props;
+const isTown = kind === 'town';
+const heading = isTown ? `Airport transfers from ${item.name}` : `Leicestershire to ${item.name} Airport`;
+const desc = isTown
+  ? `Executive airport transfers from ${item.name} to East Midlands, Birmingham, Manchester, Heathrow and all major UK airports. Fixed prices, flight monitoring, uniformed chauffeurs.`
+  : `Chauffeur airport transfers from Leicestershire to ${item.name} Airport. Fixed upfront pricing, real-time flight monitoring and meet & greet.`;
+const nearby = (isTown ? towns : airports).filter((x) => x.slug !== item.slug);
+---
+<Base title={item.title} description={desc}>
+  <Hero
+    eyebrow="Airport transfers"
+    title={heading}
+    sub="Fixed prices · Flight monitoring · Meet & greet"
+    crumbs={[{ label: 'Airport Transfers', href: `${airportBase}/` }, { label: item.name }]}
+  />
+  <section class="section">
+    <div class="wrap two-col">
+      <div>
+        {isTown ? (
+          <>
+            <p class="lead">Travelling from {item.name}? CK Cars collects from your door and takes you straight to the terminal, with fixed pricing agreed before you travel.</p>
+            <p>We regularly drive clients from {item.name} to East Midlands, Birmingham, Manchester and the London airports. Your chauffeur plans the route around current traffic, so you arrive relaxed and on time.</p>
+          </>
+        ) : (
+          <>
+            <p class="lead">Executive transfers between Leicestershire and {item.name} Airport, in either direction, with fixed pricing agreed upfront.</p>
+            <p>For departures we plan your collection time around check-in and current traffic. For arrivals we track your flight and wait in the arrivals hall with a name board, so there's no searching for a taxi after a long flight.</p>
+          </>
+        )}
+        <p class="small" style="color:var(--muted)">[Local detail — journey times and route notes — to be added.]</p>
+        <h3>What's included</h3>
+        <ul class="ticks">
+          <li>Door-to-terminal collection</li>
+          <li>Real-time flight monitoring</li>
+          <li>Meet &amp; greet with a name board</li>
+          <li>Uniformed chauffeur and valeted vehicle</li>
+          <li>Help with luggage</li>
+          <li>Corporate accounts available</li>
+        </ul>
+      </div>
+      <aside class="aside">
+        <h3>{isTown ? `${item.name} airport transfer` : `Transfer to ${item.name}`}</h3>
+        <p>Send us your flight details for a fixed price.</p>
+        <a class="btn btn--gold" href="/contact-2/">Request a quote</a>
+      </aside>
+    </div>
+  </section>
+  <section class="section section--stone">
+    <div class="wrap">
+      <h2>Choose your vehicle</h2>
+      <FleetGrid />
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <h2>{isTown ? 'Other towns we cover' : 'Other airports we cover'}</h2>
+      <div class="linklist">{nearby.map((n) => <a href={`${airportBase}/${n.slug}/`}>{n.name}</a>)}</div>
+    </div>
+  </section>
+</Base>
