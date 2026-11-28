@@ -9,6 +9,8 @@ export const site = {
   address: 'Coalville, Leicestershire',
   licence: 'Licensed Operator with NWLDC (PHO5)',
   url: 'https://www.ck-cars.co.uk',
+  // PREVIEW: keeps search engines out of the test site. Set to false at launch.
+  preview: true,
   // Existing booking system links (kept from the current site)
   bookingUrl:
     'https://cds-dogmatix.com/?CDSAPIKEY=d072d19b-bd16-47c7-a34d-dba5e2993b42&GUID=18acdf06-3e6b-4010-852e-bb31a8dca3ac',

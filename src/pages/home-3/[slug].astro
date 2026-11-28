@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
+import Gallery from '../../components/Gallery.astro';
 import { fleet } from '../../data/fleet.js';
 import { site } from '../../data/site.js';
 
@@ -9,15 +10,30 @@ export function getStaticPaths() {
 }
 const { v } = Astro.props;
 const others = fleet.filter((o) => o.slug !== v.slug);
+const heroVideo = v.videos?.[0]?.src;
 ---
 <Base title={`${v.name} Chauffeur`} description={`${v.name} chauffeur hire from CK Cars, Leicestershire. ${v.summary}`}>
   <Hero
-    eyebrow={v.category}
+    eyebrow={v.status === 'coming' ? v.comingNote : v.category}
     title={v.name}
-    sub={v.status === 'coming' ? v.comingNote : `Up to ${v.passengers} passengers · ${v.luggage} large cases`}
+    sub={v.status === 'coming' ? v.category : `Up to ${v.passengers} passengers · ${v.luggage} large cases`}
     image={v.image || site.img.hero}
+    videoSrc={heroVideo}
+    short={!heroVideo}
     crumbs={[{ label: 'Our Fleet', href: '/our-fleet/' }, { label: v.name }]}
   />
+
+  {v.gallery && (
+    <section class="section section--dark" style="padding-bottom:3rem">
+      <div class="wrap">
+        <span class="eyebrow">Gallery</span>
+        <h2>Inside and out</h2>
+        <Gallery images={v.gallery} id={`gallery-${v.slug}`} />
+        {v.renderNote && <p class="small" style="color:#8c8a85;margin:0">{v.renderNote}</p>}
+      </div>
+    </section>
+  )}
+
   <section class="section">
     <div class="wrap two-col">
       <div>
@@ -26,17 +42,46 @@ const others = fleet.filter((o) => o.slug !== v.slug);
         {v.note && <p><strong>{v.note}.</strong></p>}
         <h3>Highlights</h3>
         <ul class="ticks">{v.highlights.map((h) => <li>{h}</li>)}</ul>
-        <p class="small" style="color:var(--muted)">[Full specification table and photo gallery to be added.]</p>
       </div>
       <aside class="aside">
-        <h3>Book the {v.name}</h3>
-        <p>Request this vehicle for your airport transfer, corporate journey or event.</p>
-        <a class="btn btn--gold" href={site.bookingUrl} target="_blank" rel="noopener">Book online</a>
+        {v.status === 'coming' ? (
+          <>
+            <h3>Arriving March 2027</h3>
+            <p>Register your interest now and we'll let you know as soon as the new i7 is available to book.</p>
+            <a class="btn btn--gold" href="/contact-2/">Register interest</a>
+          </>
+        ) : (
+          <>
+            <h3>Book the {v.name}</h3>
+            <p>Request this vehicle for your airport transfer, corporate journey or event.</p>
+            <a class="btn btn--gold" href={site.bookingUrl} target="_blank" rel="noopener">Book online</a>
+          </>
+        )}
         <a class="btn btn--ghost" href={site.phoneHref}>Call {site.phone}</a>
       </aside>
     </div>
   </section>
-  <section class="section section--stone">
+
+  {v.videos && v.videos.length > 1 && (
+    <section class="section section--stone">
+      <div class="wrap">
+        <span class="eyebrow">Film</span>
+        <h2>Take a closer look</h2>
+        <div class="grid grid--2" style="margin-top:1.5rem">
+          {v.videos.map((vid) => (
+            <figure style="margin:0">
+              <video controls muted playsinline preload="none" poster={vid.poster} style="width:100%;aspect-ratio:16/9;background:#000">
+                <source src={vid.src} type="video/mp4" />
+              </video>
+              <figcaption class="small" style="margin-top:.5rem;color:var(--muted)">{vid.label}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
     <div class="wrap">
       <h2>Also in the fleet</h2>
       <div class="linklist">{others.map((o) => <a href={`/home-3/${o.slug}/`}>{o.name}</a>)}</div>

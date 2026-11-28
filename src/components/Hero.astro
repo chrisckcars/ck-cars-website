@@ -1,10 +1,11 @@
 ---
 import { site } from '../data/site.js';
-const { title, sub, eyebrow, crumbs = [], short = true, image = site.img.hero, video = false } = Astro.props;
+const { title, sub, eyebrow, crumbs = [], short = true, image = site.img.hero, video = false, videoSrc } = Astro.props;
+const vsrc = videoSrc || site.img.heroVideo;
 ---
 <section class={short ? 'hero hero--short' : 'hero'}>
-  {video
-    ? <video class="hero__media" autoplay muted loop playsinline poster={image}><source src={site.img.heroVideo} type="video/mp4" /></video>
+  {(video || videoSrc)
+    ? <video class="hero__media" autoplay muted loop playsinline poster={image}><source src={vsrc} type="video/mp4" /></video>
     : <img class="hero__media" src={image} alt="" />}
   <div class="wrap">
     <div class="hero__inner">

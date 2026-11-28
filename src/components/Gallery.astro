@@ -1,0 +1,76 @@
+---
+// Swipeable photo carousel with arrows and thumbnails. Works on phones (swipe) and desktop (arrows / keyboard).
+const { images = [], id = 'gallery' } = Astro.props;
+---
+<div class="gallery" id={id} data-gallery>
+  <div class="gallery__main">
+    <div class="gallery__track" data-track tabindex="0" aria-label="Photo gallery">
+      {images.map((img, i) => (
+        <figure class="gallery__slide" data-index={i}>
+          <img src={img.src} alt={img.alt} loading={i === 0 ? 'eager' : 'lazy'} />
+        </figure>
+      ))}
+    </div>
+    <button class="gallery__arrow gallery__arrow--prev" data-prev aria-label="Previous photo">‹</button>
+    <button class="gallery__arrow gallery__arrow--next" data-next aria-label="Next photo">›</button>
+    <span class="gallery__count" data-count>1 / {images.length}</span>
+  </div>
+  <div class="gallery__thumbs">
+    {images.map((img, i) => (
+      <button class={i === 0 ? 'thumb is-active' : 'thumb'} data-thumb={i} aria-label={`Show photo ${i + 1}: ${img.alt}`}>
+        <img src={img.src} alt="" loading="lazy" />
+      </button>
+    ))}
+  </div>
+</div>
+
+<style>
+  .gallery { width: 100%; }
+  .gallery__main { position: relative; background: var(--ink); }
+  .gallery__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; outline: none; }
+  .gallery__track::-webkit-scrollbar { display: none; }
+  .gallery__slide { flex: 0 0 100%; margin: 0; scroll-snap-align: start; aspect-ratio: 16 / 9; }
+  .gallery__slide img { width: 100%; height: 100%; object-fit: cover; }
+  .gallery__arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(14,15,17,.6); color: #fff; font-size: 1.8rem; line-height: 1; cursor: pointer; transition: .2s; }
+  .gallery__arrow:hover { background: var(--gold); }
+  .gallery__arrow--prev { left: 1rem; }
+  .gallery__arrow--next { right: 1rem; }
+  .gallery__count { position: absolute; bottom: 1rem; right: 1rem; background: rgba(14,15,17,.6); color: #fff; font-size: .8rem; padding: .25rem .7rem; letter-spacing: .05em; }
+  .gallery__thumbs { display: flex; gap: .5rem; overflow-x: auto; padding: .75rem 0; scrollbar-width: thin; }
+  .thumb { flex: 0 0 110px; aspect-ratio: 16 / 9; padding: 0; border: 2px solid transparent; background: none; cursor: pointer; opacity: .6; transition: .2s; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .thumb:hover, .thumb.is-active { opacity: 1; border-color: var(--gold); }
+  @media (max-width: 640px) { .gallery__arrow { width: 38px; height: 38px; font-size: 1.4rem; } .thumb { flex-basis: 80px; } }
+</style>
+
+<script>
+  document.querySelectorAll('[data-gallery]').forEach((g) => {
+    const track = g.querySelector('[data-track]');
+    const slides = [...g.querySelectorAll('.gallery__slide')];
+    const thumbs = [...g.querySelectorAll('[data-thumb]')];
+    const count = g.querySelector('[data-count]');
+    let current = 0;
+    const go = (i) => {
+      current = (i + slides.length) % slides.length;
+      track.scrollTo({ left: track.clientWidth * current });
+    };
+    const mark = (i) => {
+      current = i;
+      count.textContent = `${i + 1} / ${slides.length}`;
+      thumbs.forEach((t, n) => t.classList.toggle('is-active', n === i));
+      thumbs[i]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    };
+    g.querySelector('[data-prev]').addEventListener('click', () => go(current - 1));
+    g.querySelector('[data-next]').addEventListener('click', () => go(current + 1));
+    thumbs.forEach((t, i) => t.addEventListener('click', () => go(i)));
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') go(current + 1);
+      if (e.key === 'ArrowLeft') go(current - 1);
+    });
+    let t;
+    track.addEventListener('scroll', () => {
+      clearTimeout(t);
+      t = setTimeout(() => mark(Math.round(track.scrollLeft / track.clientWidth)), 60);
+    });
+  });
+</script>
