@@ -41,6 +41,7 @@ export const nav = [
       { label: 'Wedding Cars', href: '/services-chauffeur/#weddings' },
     ],
   },
+  { label: 'Blog', href: '/blog/' },
   { label: 'FAQ', href: '/frequently-asked-questions/' },
   { label: 'Contact', href: '/contact-2/' },
 ];

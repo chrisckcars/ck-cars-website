@@ -1,0 +1,27 @@
+---
+# HOW TO ADD A NEW BLOG POST
+# 1. Copy this file and rename it, e.g. royal-ascot-2027.md
+#    (lower case, hyphens, no spaces — this becomes the web address /blog/royal-ascot-2027/)
+# 2. Fill in the four lines below.
+# 3. Write the post underneath the second line of dashes.
+# 4. Commit. The site rebuilds and the post goes live in about 2 minutes.
+# Files starting with an underscore (like this one) are ignored.
+
+title: "Your headline here"
+description: "One sentence for Google and the blog listing (about 150 characters)."
+date: 2027-01-15
+image: "/blog/your-photo.jpg"   # optional: upload the photo to public/blog/ first
+imageAlt: "Describe the photo"  # optional
+draft: false                    # set to true to hide the post until it's ready
+---
+
+Your opening paragraph goes here.
+
+## A subheading
+
+Normal paragraphs are just text with a blank line between them.
+
+- Bullet points start with a dash
+- Like this
+
+**Bold text** has two stars either side. [Links look like this](/contact-2/).
