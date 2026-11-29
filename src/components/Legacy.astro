@@ -1,0 +1,7 @@
+---
+// Renders page text carried over from the old WordPress site (src/data/legacy.json).
+import { marked } from 'marked';
+const { md } = Astro.props;
+const html = marked.parse(md || '');
+---
+<div class="prose" set:html={html} />

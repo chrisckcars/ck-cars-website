@@ -1,24 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
+import legacy from '../data/legacy.json';
+import { site } from '../data/site.js';
 const faqs = [
-  ['How far in advance should I book?', 'As early as possible, especially for early-morning flights, weekends and major events. We will always try to help with short-notice bookings.'],
-  ['Are your prices fixed?', 'Yes. We agree a fixed price before you travel, so there are no surprises on the day.'],
-  ['What happens if my flight is delayed?', 'We monitor your flight in real time and adjust your collection to match.'],
-  ['Where will my chauffeur meet me at the airport?', 'In the arrivals hall with a name board, unless you arrange otherwise.'],
-  ['Do you offer corporate accounts?', 'Yes, subject to status, with monthly invoicing.'],
-  ['How can I pay?', 'By card or bank transfer. Corporate account facilities are available, subject to status.'],
-  ['How long will you wait at the airport?', 'One hour of free waiting after landing. Your chauffeur enters the arrivals hall 20–40 minutes after landing, depending on the airport, so there is time to clear passport control and collect your bags.'],
-  ['Are your chauffeurs vetted?', 'Yes. Every chauffeur holds a full enhanced DBS check and is licensed by North West Leicestershire District Council.'],
+  ...legacy.faq,
+  ['How long will you wait at the airport?', site.airportWaiting + ' That leaves time to clear passport control and collect your bags.'],
+  ['Are your chauffeurs vetted?', site.vetting],
   ['Do you have electric vehicles?', 'Yes. The BMW i7 and Tesla Model Y are fully electric, and the Mercedes-Benz S580e is a plug-in hybrid.'],
-  ['Are you licensed?', 'Yes. CK Cars is a licensed private hire operator with North West Leicestershire District Council (PHO5).'],
 ];
 ---
 <Base title="Frequently Asked Questions" description="Answers to common questions about booking a CK Cars chauffeur: pricing, airport collections, payment and corporate accounts.">
   <Hero eyebrow="FAQ" title="Frequently asked questions" crumbs={[{ label: 'FAQ' }]} />
   <section class="section">
     <div class="wrap" style="max-width:820px">
-      <p class="small todo">[Draft answers — check against your existing FAQ.]</p>
+      
       {faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
     </div>
   </section>

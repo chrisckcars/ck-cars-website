@@ -9,6 +9,7 @@ import EnquiryForm from '../components/EnquiryForm.astro';
     eyebrow="Weddings"
     title="A wedding car, made around your day."
     sub="Every wedding is bespoke, so every wedding is quoted individually."
+    image="/media/wedding-cars.jpg"
     photoLabel="Wedding car with ribbons (landscape, wide)"
     crumbs={[{ label: 'Weddings' }]}
     actions={false}
@@ -21,10 +22,14 @@ import EnquiryForm from '../components/EnquiryForm.astro';
         <h2>On the day</h2>
       </div>
       <div class="grid grid--3">
-        <img src="/fleet/ford-tourneo-custom/church.jpg" alt="CK Cars vehicle outside a church at sunset" loading="lazy" style="aspect-ratio:4/3;width:100%;object-fit:cover" />
-        <img src="/fleet/mercedes-benz-s580e/rear-cabin.jpg" alt="Mercedes-Benz S580e rear cabin in cream leather" loading="lazy" style="aspect-ratio:4/3;width:100%;object-fit:cover" />
-        {['Wedding car with ribbons', 'Bride arriving at the ceremony', 'The couple leaving', 'Chauffeur opening the door'].map((s) =>
-          <Placeholder label={s} ratio="4 / 3" />)}
+        {[
+          ['/media/wedding-cars.jpg', 'BMW i7 and V-Class dressed with wedding ribbons'],
+          ['/media/wedding-v-class.jpg', 'V-Class with wedding ribbons'],
+          ['/media/wedding-bridesmaids.jpg', 'Bridesmaids with their wedding car'],
+          ['/media/wedding-bridesmaids-inside.jpg', 'Bridesmaids travelling together'],
+          ['/media/wedding-i7-interior.jpg', 'Flowers in the rear of the BMW i7'],
+          ['/media/wedding-flowers.jpg', 'Wedding flowers on the rear seat'],
+        ].map(([src, alt]) => <img src={src} alt={alt} loading="lazy" style="aspect-ratio:4/3;width:100%;object-fit:cover" />)}
       </div>
     </div>
   </section>

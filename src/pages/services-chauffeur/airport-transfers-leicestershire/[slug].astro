@@ -3,6 +3,8 @@ import Base from '../../../layouts/Base.astro';
 import Hero from '../../../components/Hero.astro';
 import FleetGrid from '../../../components/FleetGrid.astro';
 import { towns, airports, airportBase } from '../../../data/locations.js';
+import Legacy from '../../../components/Legacy.astro';
+import legacy from '../../../data/legacy.json';
 
 export function getStaticPaths() {
   return [
@@ -16,18 +18,20 @@ const heading = isTown ? `Airport transfers from ${item.name}` : `Leicestershire
 const desc = isTown
   ? `Executive airport transfers from ${item.name} to East Midlands, Birmingham, Manchester, Heathrow and all major UK airports. Fixed prices, flight monitoring, uniformed chauffeurs.`
   : `Chauffeur airport transfers from Leicestershire to ${item.name} Airport. Fixed upfront pricing, real-time flight monitoring and meet & greet.`;
+const legacyMd = legacy.pages[item.slug];
 const nearby = (isTown ? towns : airports).filter((x) => x.slug !== item.slug);
 ---
 <Base title={item.title} description={desc}>
   <Hero
     eyebrow="Airport transfers"
+    image={isTown ? "/fleet/mercedes-benz-s580e/rear-cabin.jpg" : "/fleet/bmw-i7-m70-xdrive/hotel.jpg"}
     title={heading}
     sub="Fixed prices · Flight monitoring · Meet & greet"
     crumbs={[{ label: 'Airport Transfers', href: `${airportBase}/` }, { label: item.name }]}
   />
   <section class="section">
     <div class="wrap two-col">
-      <div>
+      {legacyMd ? <div><Legacy md={legacyMd} /></div> : (<div>
         {isTown ? (
           <>
             <p class="lead">Travelling from {item.name}? CK Cars collects from your door and takes you straight to the terminal, with fixed pricing agreed before you travel.</p>
@@ -50,7 +54,7 @@ const nearby = (isTown ? towns : airports).filter((x) => x.slug !== item.slug);
           <li>Help with luggage</li>
           <li>Corporate accounts available</li>
         </ul>
-      </div>
+      </div>)}
       <aside class="panel">
         <h3>{isTown ? `${item.name} airport transfer` : `Transfer to ${item.name}`}</h3>
         <p>Send us your flight details for a fixed price.</p>

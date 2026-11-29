@@ -12,8 +12,16 @@ export const fleet = [
     notes: 'Fully electric. Rear theatre screen. Swarovski crystal exterior lights.',
     summary: 'Our flagship. Fully electric, near-silent and beautifully finished, with a rear theatre screen for the journey.',
     highlights: ['100% electric — zero tailpipe emissions', 'Rear theatre screen', 'Swarovski crystal exterior lights', 'Quiet, refined cabin'],
-    // TEMPORARY: photo borrowed from the old site — save a copy into public/fleet/ before the old hosting is cancelled.
-    image: 'https://www.ck-cars.co.uk/wp-content/uploads/2026/06/IMG_6717.jpeg',
+    image: '/fleet/bmw-i7-m70-xdrive/front-three-quarter.jpg',
+    gallery: [
+      { src: '/fleet/bmw-i7-m70-xdrive/front-three-quarter.jpg', alt: 'BMW i7 M70 at a country house hotel' },
+      { src: '/fleet/bmw-i7-m70-xdrive/front.jpg', alt: 'BMW i7 M70, front view' },
+      { src: '/fleet/bmw-i7-m70-xdrive/hotel.jpg', alt: 'BMW i7 M70 outside a hotel at night' },
+      { src: '/fleet/bmw-i7-m70-xdrive/theatre-screen.jpg', alt: 'Rear theatre screen in the BMW i7' },
+      { src: '/fleet/bmw-i7-m70-xdrive/rear-cabin.jpg', alt: 'BMW i7 rear cabin in white leather' },
+      { src: '/fleet/bmw-i7-m70-xdrive/rear-seats.jpg', alt: 'BMW i7 rear seats' },
+      { src: '/fleet/bmw-i7-m70-xdrive/mono.jpg', alt: 'BMW i7 M70 in black and white' },
+    ],
     status: 'live',
   },
   {
@@ -43,8 +51,18 @@ export const fleet = [
     notes: 'Starlight headliner. Conference seating.',
     summary: 'Room for six, with conference seating and a starlight headliner. Ideal when the group should arrive together.',
     highlights: ['Starlight headliner', 'Conference seating', 'Up to 6 passengers and 6 cases'],
-    // TEMPORARY: photo borrowed from the old site — save a copy into public/fleet/ before the old hosting is cancelled.
-    image: 'https://www.ck-cars.co.uk/wp-content/uploads/2026/06/IMG_9331-1.jpeg',
+    image: '/fleet/mercedes-benz-v-class-vip/front-three-quarter.jpg',
+    gallery: [
+      { src: '/fleet/mercedes-benz-v-class-vip/front-three-quarter.jpg', alt: 'Mercedes-Benz V-Class VIP' },
+      { src: '/fleet/mercedes-benz-v-class-vip/starlight.jpg', alt: 'Starlight headliner in the V-Class' },
+      { src: '/fleet/mercedes-benz-v-class-vip/lounge-seats.jpg', alt: 'V-Class VIP lounge seats with ambient lighting' },
+      { src: '/fleet/mercedes-benz-v-class-vip/cabin.jpg', alt: 'V-Class conference seating' },
+      { src: '/fleet/mercedes-benz-v-class-vip/headrest.jpg', alt: 'CK Cars embroidered headrest' },
+      { src: '/fleet/mercedes-benz-v-class-vip/hotel.jpg', alt: 'V-Class outside a hotel' },
+      { src: '/fleet/mercedes-benz-v-class-vip/venue.jpg', alt: 'V-Class at a country venue' },
+      { src: '/fleet/mercedes-benz-v-class-vip/night.jpg', alt: 'V-Class at night' },
+      { src: '/fleet/mercedes-benz-v-class-vip/seaside.jpg', alt: 'V-Class on the seafront' },
+    ],
     status: 'live',
   },
   {
@@ -63,6 +81,8 @@ export const fleet = [
       { src: '/fleet/tesla-model-y-long-range-awd/side-profile.jpg', alt: 'Tesla Model Y in Diamond Black, side profile' },
       { src: '/fleet/tesla-model-y-long-range-awd/rear-three-quarter.jpg', alt: 'Tesla Model Y, rear three-quarter view' },
       { src: '/fleet/tesla-model-y-long-range-awd/rear-cabin.jpg', alt: 'Tesla Model Y rear cabin in white premium interior' },
+      { src: '/fleet/tesla-model-y-long-range-awd/front-three-quarter.jpg', alt: 'Tesla Model Y, front three-quarter view' },
+      { src: '/fleet/tesla-model-y-long-range-awd/church.jpg', alt: 'Tesla Model Y outside a church' },
     ],
     status: 'live',
   },
@@ -94,8 +114,14 @@ export const fleet = [
     notes: 'A second eight-seater, so larger parties can travel together.',
     summary: 'A second eight-seater, so larger parties and multi-vehicle events can travel together.',
     highlights: ['Up to 8 passengers', '8 cases plus carry-on'],
-    // TEMPORARY: photo borrowed from the old site — save a copy into public/fleet/ before the old hosting is cancelled.
-    image: 'https://www.ck-cars.co.uk/wp-content/uploads/2026/06/f6ba5c35-1805-4e34-93d1-676cfab8609c-1.jpeg',
+    image: '/fleet/ford-tourneo-custom-2022/front-three-quarter.jpg',
+    gallery: [
+      { src: '/fleet/ford-tourneo-custom-2022/front-three-quarter.jpg', alt: 'Ford Tourneo Custom (2022) outside a hotel' },
+      { src: '/fleet/ford-tourneo-custom-2022/front.jpg', alt: 'Ford Tourneo Custom, front view' },
+      { src: '/fleet/ford-tourneo-custom-2022/night.jpg', alt: 'Ford Tourneo Custom at night' },
+      { src: '/fleet/ford-tourneo-custom-2022/luggage.jpg', alt: 'Luggage space in the Ford Tourneo Custom' },
+      { src: '/fleet/ford-tourneo-custom-2022/mono.jpg', alt: 'Ford Tourneo Custom in black and white' },
+    ],
     status: 'live',
   },
   {

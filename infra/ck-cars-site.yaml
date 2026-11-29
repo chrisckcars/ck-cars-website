@@ -140,7 +140,12 @@ Resources:
         var APEX = '${ApexDomainName}';
         // Old addresses -> new addresses (301). Add more lines here as needed.
         var REDIRECTS = {
-          '/services-chauffeur/about-2/': '/home-3/about-us/'
+          '/services-chauffeur/about-2/': '/home-3/about-us/',
+          '/privacy-policy-2/': '/privacy-policy/',
+          '/chauffeur-in-leicestershire/': '/',
+          '/leicestershire-chauffeur/': '/',
+          '/chauffeur-leicester/': '/',
+          '/airport-transfers-leicestershire/': '/services-chauffeur/airport-transfers-leicestershire/'
         };
         function qs(q) {
           var parts = [];

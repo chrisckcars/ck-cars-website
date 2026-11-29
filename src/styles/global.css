@@ -277,3 +277,12 @@ details p { margin-top: .75rem; }
 .overlay__secondary a.btn:hover { color: #fff; }
 @media (max-width: 760px) { .overlay__close-label { display: none; } .overlay__close span[aria-hidden] { font-size: 2rem; } }
 .hero .ph__label strong { color: var(--silver); }
+
+/* Long-form text carried over from the old site */
+.prose { max-width: 720px; }
+.prose h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin: 2.2rem 0 .8rem; }
+.prose h3 { margin: 1.8rem 0 .6rem; }
+.prose ul, .prose ol { padding-left: 1.2rem; margin: 0 0 1.2rem; }
+.prose li { margin: .35rem 0; }
+.prose a { color: var(--accent); }
+.prose > :first-child { margin-top: 0; }

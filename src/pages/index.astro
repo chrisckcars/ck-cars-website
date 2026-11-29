@@ -6,10 +6,10 @@ import Placeholder from '../components/Placeholder.astro';
 import { site } from '../data/site.js';
 
 const services = [
-  { title: 'Corporate travel', text: 'Accounts, invoicing and one point of contact for your travellers.', href: '/corporate-travel/', photo: 'Chauffeur opening a rear door', img: '/fleet/mercedes-benz-s580e/rear-cabin.jpg', alt: 'Mercedes-Benz S580e rear cabin' },
-  { title: 'Airport transfers', text: 'Flights tracked. Met in arrivals. Every major UK airport.', href: '/services-chauffeur/airport-transfers-leicestershire/', photo: 'Airport meet and greet with name board' },
-  { title: 'Events', text: 'Royal Ascot, supercar meets and VIP days, with several cars if needed.', href: '/events/', photo: 'Event arrival', img: '/fleet/ford-tourneo-custom/front-three-quarter.jpg', alt: 'Ford Tourneo Custom group vehicle' },
-  { title: 'Weddings', text: 'A bespoke wedding car, planned around your day.', href: '/weddings/', photo: 'Wedding car with ribbons', img: '/fleet/ford-tourneo-custom/church.jpg', alt: 'CK Cars vehicle outside a church' },
+  { title: 'Corporate travel', text: 'Accounts, invoicing and one point of contact for your travellers.', href: '/corporate-travel/', photo: 'Chauffeur opening a rear door', img: '/fleet/bmw-i7-m70-xdrive/hotel.jpg', alt: 'BMW i7 outside a hotel' },
+  { title: 'Airport transfers', text: 'Flights tracked. Met in arrivals. Every major UK airport.', href: '/services-chauffeur/airport-transfers-leicestershire/', photo: 'Airport meet and greet with name board', img: '/fleet/ford-tourneo-custom-2022/luggage.jpg', alt: 'Luggage loaded for an airport transfer' },
+  { title: 'Events', text: 'Royal Ascot, supercar meets and VIP days, with several cars if needed.', href: '/events/', photo: 'Event arrival', img: '/fleet/mercedes-benz-v-class-vip/venue.jpg', alt: 'Mercedes-Benz V-Class at a venue' },
+  { title: 'Weddings', text: 'A bespoke wedding car, planned around your day.', href: '/weddings/', photo: 'Wedding car with ribbons', img: '/media/wedding-cars.jpg', alt: 'Wedding cars dressed with ribbons' },
 ];
 ---
 <Base description="Executive chauffeurs in Leicestershire and the Midlands. Corporate travel, airport transfers, events and weddings. Flagship cars, fixed prices.">
@@ -19,7 +19,7 @@ const services = [
     title="Executive travel, quietly done well."
     sub="Flagship cars. Vetted chauffeurs. Fixed prices, agreed before you travel."
     videoSrc={site.heroVideo}
-    image="/fleet/ford-tourneo-custom/church.jpg"
+    image={site.heroPoster}
     photoLabel="Home hero: BMW i7 or S-Class in a premium setting (landscape, wide)"
   />
 
@@ -83,10 +83,14 @@ const services = [
         <h2>What our clients say</h2>
       </div>
       <div class="grid grid--3">
-        {[1, 2, 3].map((n) => (
+        {[
+          ['I have used CK Cars to transport my business clients from East Midlands Airport to our offices in Nottingham for the last two years. I won’t be using anyone else.', 'Stuart Green'],
+          ['I always use CK Cars when going to meetings in London. It creates a good impression on my clients, lets me relax on the journey and is cheaper than the train.', 'Kate Lewis'],
+          ['Chris and Kelly came to my rescue when the supplier I usually use let me down. The speed of confirmation and the cleanliness of the cars is second to none.', 'Sophie Jones'],
+        ].map(([q, n]) => (
           <figure class="card" style="margin:0">
-            <blockquote class="quote">“Client testimonial {n} goes here.”</blockquote>
-            <figcaption class="small muted">Name, role, company — awaiting permission</figcaption>
+            <blockquote class="quote" style="font-size:1.25rem">“{q}”</blockquote>
+            <figcaption class="small muted">{n}</figcaption>
           </figure>
         ))}
       </div>
