@@ -20,11 +20,11 @@ const fmt = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long'
             <span class="vehicle__cat">{fmt(p.data.date)}</span>
             <h3>{p.data.title}</h3>
             <p>{p.data.description}</p>
-            <a class="more" href={`/blog/${p.id}/`}>Read more →</a>
+            <a class="link" href={`/blog/${p.id}/`}>Read more →</a>
           </div>
         </article>
       ))}
     </div>
   </section>
 </Base>
-<style>.more { color: var(--gold-dark); font-weight: 600; text-decoration: none; font-size: .9rem; margin-top: auto; }</style>
+<style>.link { color: var(--accent); font-weight: 600; text-decoration: none; font-size: .9rem; margin-top: auto; }</style>

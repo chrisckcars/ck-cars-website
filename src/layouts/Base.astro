@@ -1,19 +1,32 @@
 ---
 import '../styles/global.css';
-import { site, nav } from '../data/site.js';
-import { fleet } from '../data/fleet.js';
+import Wordmark from '../components/Wordmark.astro';
+import { site, menu, bookHref, clientLoginHref } from '../data/site.js';
 
 const { title, description = site.tagline, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} | CK Cars` : `CK Cars | ${site.tagline}`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
-const fleetLinks = fleet.map((v) => ({ label: v.name, href: `/home-3/${v.slug}/` }));
+const path = Astro.url.pathname;
 const year = new Date().getFullYear();
+const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : null;
 ---
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Theme: follow the device on first visit, then remember the visitor's choice. Runs before paint to avoid a flash. -->
+    <script is:inline>
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('ck-theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      })();
+    </script>
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1012" media="(prefers-color-scheme: dark)" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -38,49 +51,65 @@ const year = new Date().getFullYear();
     })} />
   </head>
   <body>
-    <div class="topbar">
-      <div class="wrap topbar__inner">
-        <span>{site.licence}</span>
-        <span><a href={site.phoneHref}>{site.phone}</a> · <a href={`mailto:${site.email}`}>{site.email}</a></span>
-      </div>
-    </div>
+    <a class="visually-hidden" href="#main">Skip to content</a>
     <header class="header">
       <div class="wrap header__inner">
-        <a href="/" class="brand" aria-label="CK Cars home">
-          <img src={site.img.logo} alt="CK Cars" width="180" height="60" />
-        </a>
-        <input type="checkbox" id="navtoggle" class="navtoggle" />
-        <label for="navtoggle" class="burger" aria-label="Menu"><span></span><span></span><span></span></label>
-        <nav class="nav">
-          {nav.map((item) => {
-            const children = item.children === 'fleet' ? fleetLinks : item.children;
-            return (
-              <div class={children ? 'nav__item has-sub' : 'nav__item'}>
-                <a href={item.href}>{item.label}</a>
-                {children && (
-                  <div class="sub">
-                    {children.map((c) => <a href={c.href}>{c.label}</a>)}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-          <a class="btn btn--gold nav__cta" href={site.bookingUrl} target="_blank" rel="noopener">Book Now</a>
-        </nav>
+        <div class="header__left">
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-open>
+            <span class="menu-btn__lines" aria-hidden="true"></span><span class="menu-btn__label">Menu</span>
+            <span class="visually-hidden">Open menu</span>
+          </button>
+        </div>
+        <Wordmark />
+        <div class="header__right">
+          <a class="client-link" href={clientLoginHref}>Client login</a>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch between light and dark mode">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <a class="btn btn--gold" href={bookHref}>Book<span class="btn--book-label">&nbsp;now</span></a>
+        </div>
       </div>
     </header>
 
-    <main><slot /></main>
+    <div class="overlay" id="site-menu" role="dialog" aria-modal="true" aria-label="Site menu" inert>
+      <div class="wrap overlay__top">
+        <button class="overlay__close" type="button" data-menu-close><span aria-hidden="true">×</span><span class="overlay__close-label">Close</span><span class="visually-hidden">Close menu</span></button>
+        <Wordmark />
+        <span></span>
+      </div>
+      <div class="wrap overlay__body">
+        <nav class="overlay__primary" aria-label="Main">
+          {menu.primary.map((item, i) => (
+            <a class="overlay__item" style={`--i:${i}`} href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>
+          ))}
+        </nav>
+        <div class="overlay__secondary">
+          {menu.secondary.map((item, i) =>
+            i === 0
+              ? <a class="btn btn--gold overlay__item" style={`--i:${i + 7}`} href={item.href}>{item.label}</a>
+              : <a class="overlay__item" style={`--i:${i + 7}`} href={item.href}>{item.label}</a>
+          )}
+          <div class="overlay__contact overlay__item" style="--i:12">
+            <a href={site.phoneHref}>{site.phone}</a>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+            {wa && <a href={wa}>WhatsApp</a>}
+          </div>
+        </div>
+      </div>
+    </div>
 
-    <section class="cta-band">
+    <main id="main"><slot /></main>
+
+    <section class="cta-band on-dark">
       <div class="wrap cta-band__inner">
         <div>
-          <h2>Ready when you are</h2>
-          <p>Fixed, upfront pricing. Available 24/7 by arrangement.</p>
+          <h2>Get a quote / Book now</h2>
+          <p>Fixed prices. Instant quotes online, or call {site.phone}.</p>
         </div>
         <div class="cta-band__actions">
-          <a class="btn btn--gold" href={site.bookingUrl} target="_blank" rel="noopener">Book Your Journey</a>
-          <a class="btn btn--ghost" href={site.phoneHref}>Call {site.phone}</a>
+          <a class="btn btn--gold" href={bookHref}>Get a quote</a>
+          <a class="btn btn--line" href={bookHref}>Book now</a>
         </div>
       </div>
     </section>
@@ -88,37 +117,100 @@ const year = new Date().getFullYear();
     <footer class="footer">
       <div class="wrap footer__grid">
         <div>
-          <img src={site.img.logoWhite} alt="CK Cars" width="160" height="54" loading="lazy" />
-          <p>{site.legalName}<br />{site.address}</p>
-          <p>{site.licence}</p>
+          <Wordmark />
+          <p>{site.area}</p>
+          <p class="small">{site.licence}</p>
         </div>
         <div>
           <h4>Services</h4>
-          <a href="/services-chauffeur/airport-transfers-leicestershire/">Airport Transfers</a>
-          <a href="/services-chauffeur/sports-events-chauffeur-service/">Sports &amp; Event Travel</a>
-          <a href="/services-chauffeur/#corporate">Corporate Travel</a>
-          <a href="/services-chauffeur/#weddings">Wedding Cars</a>
+          <a href="/corporate-travel/">Corporate travel</a>
+          <a href="/services-chauffeur/airport-transfers-leicestershire/">Airport transfers</a>
+          <a href="/events/">Events</a>
+          <a href="/weddings/">Weddings</a>
+          <a href="/our-fleet/">Fleet</a>
         </div>
         <div>
           <h4>Company</h4>
-          <a href="/home-3/about-us/">About Us</a>
-          <a href="/our-fleet/">Our Fleet</a>
+          <a href="/home-3/about-us/">About</a>
           <a href="/blog/">Blog</a>
           <a href="/frequently-asked-questions/">FAQ</a>
-          <a href="/client-login/">Client Login</a>
+          <a href={clientLoginHref}>Client login</a>
           <a href="/contact-2/">Contact</a>
         </div>
         <div>
-          <h4>Get in touch</h4>
+          <h4>Contact</h4>
           <a href={site.phoneHref}>{site.phone}</a>
           <a href={`mailto:${site.email}`}>{site.email}</a>
-          <p class="small">Payment by BACS, card or cash. Corporate accounts available, subject to status.</p>
+          {wa && <a href={wa}>WhatsApp</a>}
+          <a href={bookHref}>Get a quote / Book now</a>
         </div>
       </div>
       <div class="wrap footer__legal">
-        <span>© 2012–{year} {site.legalName}</span>
-        <span><a href="/terms-conditions/">Terms &amp; Conditions</a> · <a href="/privacy-policy/">Privacy Policy</a></span>
+        <span>© {year} {site.legalName}{site.companyNumber && ` · Company no. ${site.companyNumber}`}</span>
+        <span><a href="/privacy-policy/">Privacy</a> · <a href="/cookie-policy/">Cookies</a> · <a href="/terms-conditions/">Terms</a> · <a href="/legal/">Company details</a></span>
       </div>
     </footer>
+
+    <script>
+      // ----- Light / dark toggle -----
+      const root = document.documentElement;
+      const setTheme = (t: string, save: boolean) => {
+        root.setAttribute('data-theme', t);
+        if (save) { try { localStorage.setItem('ck-theme', t); } catch (e) {} }
+        window.dispatchEvent(new CustomEvent('ck-theme', { detail: t }));
+      };
+      document.querySelectorAll('[data-theme-toggle]').forEach((b) =>
+        b.addEventListener('click', () => setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true)),
+      );
+      // Until the visitor chooses, keep following the device setting.
+      const mq = window.matchMedia('(prefers-color-scheme: dark)');
+      mq.addEventListener?.('change', (e) => {
+        let saved = null;
+        try { saved = localStorage.getItem('ck-theme'); } catch (err) {}
+        if (!saved) setTheme(e.matches ? 'dark' : 'light', false);
+      });
+
+      // ----- Full-screen menu -----
+      const overlay = document.getElementById('site-menu')!;
+      const openBtn = document.querySelector<HTMLButtonElement>('[data-menu-open]')!;
+      const closeBtn = overlay.querySelector<HTMLButtonElement>('[data-menu-close]')!;
+      const open = () => {
+        overlay.removeAttribute('inert');
+        overlay.classList.add('is-open');
+        openBtn.setAttribute('aria-expanded', 'true');
+        root.style.overflow = 'hidden';
+        setTimeout(() => closeBtn.focus(), 50);
+      };
+      const close = () => {
+        overlay.classList.remove('is-open');
+        overlay.setAttribute('inert', '');
+        openBtn.setAttribute('aria-expanded', 'false');
+        root.style.overflow = '';
+        openBtn.focus();
+      };
+      openBtn.addEventListener('click', open);
+      closeBtn.addEventListener('click', close);
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && overlay.classList.contains('is-open')) close(); });
+      overlay.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { root.style.overflow = ''; }));
+
+      // ----- Content eases into view on scroll (skipped for reduced motion) -----
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduce && 'IntersectionObserver' in window) {
+        const els = document.querySelectorAll<HTMLElement>(
+          'main .section .wrap > *:not(.grid):not(.two-col):not(.strip), main .section .grid > *, main .section .two-col > *, main .section .strip > *',
+        );
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+        els.forEach((el) => {
+          const parent = el.parentElement;
+          if (parent && (parent.classList.contains('grid') || parent.classList.contains('strip'))) {
+            el.style.setProperty('--d', `${(Array.from(parent.children).indexOf(el) % 4) * 90}ms`);
+          }
+          el.classList.add('reveal');
+          io.observe(el);
+        });
+      }
+    </script>
   </body>
 </html>

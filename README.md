@@ -1,12 +1,16 @@
 # CK Cars website
 
-Static site built with Astro, hosted on AWS Amplify.
+Static site built with Astro. Hosted in a private S3 bucket behind CloudFront — see `infra/README.md`.
+Every push to `main` deploys automatically via GitHub Actions.
 
-- Business details, nav, booking links: `src/data/site.js`
-- Fleet: `src/data/fleet.js`
+Where to edit:
+
+- Business details, menu, booking widget settings: `src/data/site.js`
+- Fleet: `src/data/fleet.js` (photos go in `public/fleet/<vehicle>/`)
 - Airport town/route pages: `src/data/locations.js`
 - Club pages: `src/data/clubs.js`
+- Blog posts: `src/content/blog/` (copy `_TEMPLATE.md`)
+- Colours, light/dark themes: `src/styles/global.css`
 
-All page addresses match the old WordPress site so Google rankings carry over.
-
-Amplify build settings: build command `npm run build`, output directory `dist`.
+Placeholders still to fill are marked with `[square brackets]` on the pages and `TODO` in the data files.
+All old page addresses are kept so Google rankings carry over.

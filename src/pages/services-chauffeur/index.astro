@@ -1,36 +1,20 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
+const services = [
+  ['Corporate travel', 'Accounts, invoicing and one point of contact.', '/corporate-travel/'],
+  ['Airport transfers', 'Flights tracked, met in arrivals, every major UK airport.', '/services-chauffeur/airport-transfers-leicestershire/'],
+  ['Events', 'Royal Ascot, supercar meets, VIP days and match days.', '/events/'],
+  ['Weddings', 'Bespoke wedding cars, quoted individually.', '/weddings/'],
+];
 ---
-<Base title="Chauffeur Services" description="CK Cars chauffeur services: airport transfers, corporate travel, sports and event travel, executive travel and wedding cars across Leicestershire and the Midlands.">
-  <Hero eyebrow="Services" title="Chauffeur services for every occasion" sub="One standard of service, whatever the journey." crumbs={[{ label: 'Services' }]} />
+<Base title="Chauffeur Services" description="CK Cars chauffeur services: corporate travel, airport transfers, events and weddings across Leicestershire and the Midlands.">
+  <Hero eyebrow="Services" title="One standard, whatever the journey." photoLabel="Chauffeur with car (landscape, wide)" crumbs={[{ label: 'Services' }]} />
   <section class="section">
     <div class="wrap grid grid--2">
-      <div class="card">
-        <h3>Airport Transfers</h3>
-        <p>Transfers from Leicestershire and Derbyshire to every major UK airport. We track your flight, wait in arrivals with a name board and help with luggage.</p>
-        <a class="more" href="/services-chauffeur/airport-transfers-leicestershire/">View airport transfers →</a>
-      </div>
-      <div class="card" id="corporate">
-        <h3>Corporate Travel</h3>
-        <p>Client collections, roadshows, board meetings and multi-stop days. Monthly invoicing on corporate accounts, subject to status.</p>
-        <a class="more" href="/contact-2/">Open a corporate account →</a>
-      </div>
-      <div class="card">
-        <h3>Sports &amp; Event Travel</h3>
-        <p>Premier League fixtures, race days and hospitality packages — door to gate, with flexible return times.</p>
-        <a class="more" href="/services-chauffeur/sports-events-chauffeur-service/">View event travel →</a>
-      </div>
-      <div class="card">
-        <h3>Executive Travel</h3>
-        <p>Restaurants, theatre, appointments and private journeys. Pick-ups can be arranged using what3words for hard-to-find locations.</p>
-        <a class="more" href="/contact-2/">Request a quote →</a>
-      </div>
-      <div class="card" id="weddings">
-        <h3>Wedding Cars</h3>
-        <p>Bespoke wedding transport for the bride, bridal party and guests. Ribbons and dressing available on request. Every wedding is quoted individually.</p>
-        <a class="more" href="/contact-2/">Enquire about your date →</a>
-      </div>
+      {services.map(([t, d, h]) => (
+        <a class="card" href={h} style="text-decoration:none"><h3>{t}</h3><p>{d}</p><span class="link">Find out more →</span></a>
+      ))}
     </div>
   </section>
 </Base>

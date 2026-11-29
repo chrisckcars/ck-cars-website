@@ -17,14 +17,14 @@ import { clubs, clubBase } from '../../../data/clubs.js';
           <li>Fixed pricing agreed upfront</li>
         </ul>
       </div>
-      <aside class="aside">
+      <aside class="panel">
         <h3>Plan your match day</h3>
         <p>Tell us the fixture and group size for a fixed price.</p>
-        <a class="btn btn--gold" href="/contact-2/">Request a quote</a>
+        <a class="btn btn--gold" href="/book/">Get a quote / Book now</a>
       </aside>
     </div>
   </section>
-  <section class="section section--stone">
+  <section class="section section--alt">
     <div class="wrap">
       <h2>Clubs and stadiums we travel to</h2>
       <div class="linklist">{clubs.map((c) => <a href={`${clubBase}/${c.slug}/`}>{c.name}</a>)}</div>

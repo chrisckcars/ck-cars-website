@@ -1,0 +1,9 @@
+---
+// Text wordmark used until the logo files arrive (light and dark versions).
+// When they do: put them in public/brand/ and swap this for <img> tags.
+const { href = '/' } = Astro.props;
+---
+<a href={href} class="wordmark" aria-label="CK Cars — home">
+  <span class="wordmark__name">CK CARS</span>
+  <span class="wordmark__sub">Executive Chauffeurs</span>
+</a>

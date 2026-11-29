@@ -50,14 +50,14 @@ const nearby = (isTown ? towns : airports).filter((x) => x.slug !== item.slug);
           <li>Corporate accounts available</li>
         </ul>
       </div>
-      <aside class="aside">
+      <aside class="panel">
         <h3>{isTown ? `${item.name} airport transfer` : `Transfer to ${item.name}`}</h3>
         <p>Send us your flight details for a fixed price.</p>
-        <a class="btn btn--gold" href="/contact-2/">Request a quote</a>
+        <a class="btn btn--gold" href="/book/">Get a quote / Book now</a>
       </aside>
     </div>
   </section>
-  <section class="section section--stone">
+  <section class="section section--alt">
     <div class="wrap">
       <h2>Choose your vehicle</h2>
       <FleetGrid />

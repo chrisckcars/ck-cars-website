@@ -2,48 +2,53 @@
 export const site = {
   name: 'CK Cars',
   legalName: 'CK Cars Midlands Chauffeurs Limited',
-  tagline: 'Executive Chauffeur Service in Leicestershire & the Midlands',
+  tagline: 'Executive chauffeurs in Leicestershire and the Midlands',
   phone: '01530 542123',
   phoneHref: 'tel:+441530542123',
   email: 'info@ck-cars.co.uk',
+  // TODO: add the WhatsApp number in international format without + or spaces, e.g. '447700900123'
+  whatsapp: '',
   address: 'Coalville, Leicestershire',
-  licence: 'Licensed Operator with NWLDC (PHO5)',
+  area: 'Based in Coalville. We cover Leicestershire and the East Midlands, and travel UK-wide for airport transfers and events.',
+  licence: 'Licensed operator with North West Leicestershire District Council (PHO5)',
+  // TODO: company number and registered office for the footer and legal page
+  companyNumber: '',
+  registeredOffice: '',
   url: 'https://www.ck-cars.co.uk',
   // PREVIEW: keeps search engines out of the test site. Set to false at launch.
   preview: true,
-  // Existing booking system links (kept from the current site)
-  bookingUrl:
-    'https://cds-dogmatix.com/?CDSAPIKEY=d072d19b-bd16-47c7-a34d-dba5e2993b42&GUID=18acdf06-3e6b-4010-852e-bb31a8dca3ac',
-  webBookingUrl:
-    'https://www.cdserver1.com/WebBooking/WebBooking5.aspx?ID=18acdf06-3e6b-4010-852e-bb31a8dca3ac',
-  // TEMPORARY: images load from the current site. Move into /public before the old site is switched off.
-  img: {
-    logo: 'https://www.ck-cars.co.uk/wp-content/uploads/2024/04/CK-Midland-Chauffeurs.png',
-    logoWhite: 'https://www.ck-cars.co.uk/wp-content/uploads/2024/04/CK-Midland-Chauffeurs-white-01.png',
-    heroVideo: 'https://www.ck-cars.co.uk/wp-content/uploads/2024/10/CK-Cars-Drone.mp4',
-    hero: 'https://www.ck-cars.co.uk/wp-content/uploads/2026/03/pexels-tima-miroshnichenko-5717573.jpg',
+
+  // CDS booking widget. Styling is set through URL parameters (see /book/).
+  cds: {
+    widgetUrl:
+      'https://cds-dogmatix.com/?CDSAPIKEY=d072d19b-bd16-47c7-a34d-dba5e2993b42&GUID=18acdf06-3e6b-4010-852e-bb31a8dca3ac',
+    params: { COLOR: 'B8955A', PCOLOR: 'B8955A', EDGES: 'HARD', FONTSIZE: 'MEDIUM', RESIZE: 'TRUE' },
+    // TODO: CDS client portal link for existing account clients
+    clientPortalUrl: '',
   },
+
+  // Contact form endpoint (Lambda + SES behind CloudFront). Only works on the CloudFront site.
+  formEndpoint: '/api/contact',
 };
 
-export const nav = [
-  { label: 'Home', href: '/' },
-  { label: 'About', href: '/home-3/about-us/' },
-  {
-    label: 'Our Fleet',
-    href: '/our-fleet/',
-    children: 'fleet',
-  },
-  {
-    label: 'Services',
-    href: '/services-chauffeur/',
-    children: [
-      { label: 'Airport Transfers', href: '/services-chauffeur/airport-transfers-leicestershire/' },
-      { label: 'Sports & Event Travel', href: '/services-chauffeur/sports-events-chauffeur-service/' },
-      { label: 'Corporate Travel', href: '/services-chauffeur/#corporate' },
-      { label: 'Wedding Cars', href: '/services-chauffeur/#weddings' },
-    ],
-  },
-  { label: 'Blog', href: '/blog/' },
-  { label: 'FAQ', href: '/frequently-asked-questions/' },
-  { label: 'Contact', href: '/contact-2/' },
-];
+export const bookHref = '/book/';
+export const clientLoginHref = site.cds.clientPortalUrl || '/client-login/';
+
+// Full-screen menu
+export const menu = {
+  primary: [
+    { label: 'Corporate travel', href: '/corporate-travel/' },
+    { label: 'Airport transfers', href: '/services-chauffeur/airport-transfers-leicestershire/' },
+    { label: 'Events', href: '/events/' },
+    { label: 'Weddings', href: '/weddings/' },
+    { label: 'Fleet', href: '/our-fleet/' },
+    { label: 'About', href: '/home-3/about-us/' },
+    { label: 'Contact', href: '/contact-2/' },
+  ],
+  secondary: [
+    { label: 'Get a quote / Book now', href: bookHref },
+    { label: 'Client login', href: clientLoginHref },
+    { label: 'Blog', href: '/blog/' },
+    { label: 'FAQ', href: '/frequently-asked-questions/' },
+  ],
+};

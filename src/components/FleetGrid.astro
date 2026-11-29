@@ -1,29 +1,29 @@
 ---
 import { fleet } from '../data/fleet.js';
-const { limit } = Astro.props;
-const list = limit ? fleet.slice(0, limit) : fleet;
+import Placeholder from './Placeholder.astro';
+// strip: horizontal swipe row (home page). Otherwise a grid.
+const { strip = false } = Astro.props;
 ---
-<div class="grid grid--3">
-  {list.map((v) => (
+<div class={strip ? 'strip' : 'grid grid--3'}>
+  {fleet.map((v) => (
     <article class="vehicle">
       <div class="vehicle__img">
-        {v.image ? <img src={v.image} alt={v.name} loading="lazy" /> : <span>Photo coming soon</span>}
+        {v.image
+          ? <img src={v.image} alt={v.name} loading="lazy" />
+          : <Placeholder label={v.name} shot="Front three-quarter, landscape 3:2" />}
         {v.status === 'coming' && <span class="badge">{v.comingNote}</span>}
       </div>
       <div class="vehicle__body">
         <span class="vehicle__cat">{v.category}</span>
         <h3>{v.name}</h3>
-        <div class="vehicle__meta">
-          <span>Up to {v.passengers} passengers</span>
-          <span>{v.luggage} large cases</span>
-        </div>
-        <p>{v.summary}</p>
-        <a class="more" href={`/home-3/${v.slug}/`}>Full specification →</a>
+        <dl class="spec">
+          <dt>Passengers</dt><dd>Up to {v.passengers}{v.passengerNote && ` (${v.passengerNote})`}</dd>
+          <dt>Luggage</dt><dd>{v.luggage}</dd>
+          <dt>Best for</dt><dd>{v.bestFor}</dd>
+        </dl>
+        {!strip && <p class="vehicle__notes">{v.notes}</p>}
+        <a class="link" href={`/home-3/${v.slug}/`}>View vehicle →</a>
       </div>
     </article>
   ))}
 </div>
-
-<style>
-  .more { color: var(--gold-dark); font-weight: 600; text-decoration: none; font-size: .9rem; }
-</style>

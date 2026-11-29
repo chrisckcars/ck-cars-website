@@ -1,33 +1,30 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
-import { site } from '../data/site.js';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { site, bookHref } from '../data/site.js';
+const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : null;
 ---
-<Base title="Contact" description="Contact CK Cars for chauffeur bookings and quotes. Call 01530 542123 or email info@ck-cars.co.uk.">
-  <Hero eyebrow="Contact" title="Request a quote" sub="We'll come back to you with a fixed price." crumbs={[{ label: 'Contact' }]} />
+<Base title="Contact" description="Contact CK Cars. Call 01530 542123, email info@ck-cars.co.uk or WhatsApp us. Based in Coalville, covering Leicestershire, the East Midlands and UK-wide.">
+  <Hero eyebrow="Contact" title="Talk to us." sub="For an instant price, use our online quote." photoLabel="Car at dusk (landscape, wide)" crumbs={[{ label: 'Contact' }]} />
+
   <section class="section">
     <div class="wrap two-col">
       <div>
-        <div class="notice">Preview site: this form isn't connected yet. Please call or email for now.</div>
-        <form class="form" onsubmit="event.preventDefault(); alert('Preview only – form not yet connected.');">
-          <label>Name<input type="text" name="name" required /></label>
-          <label>Email<input type="email" name="email" required /></label>
-          <label>Phone<input type="tel" name="phone" /></label>
-          <label>Journey type
-            <select name="type">
-              <option>Airport transfer</option><option>Corporate travel</option><option>Sports / event</option><option>Wedding</option><option>Other</option>
-            </select>
-          </label>
-          <label>Date and time<input type="text" name="when" placeholder="e.g. 14 March, 06:30" /></label>
-          <label>Details<textarea name="details" rows="5" placeholder="Pick-up, destination, flight number, passengers, luggage"></textarea></label>
-          <button class="btn btn--dark" type="submit">Send enquiry</button>
-        </form>
+        <div class="grid grid--2" style="margin-bottom:3rem">
+          <div><span class="eyebrow">Phone</span><a href={site.phoneHref} style="font-size:1.3rem;text-decoration:none">{site.phone}</a></div>
+          <div><span class="eyebrow">Email</span><a href={`mailto:${site.email}`} style="font-size:1.3rem;text-decoration:none">{site.email}</a></div>
+          <div><span class="eyebrow">WhatsApp</span>{wa ? <a href={wa} style="font-size:1.3rem;text-decoration:none">Message us</a> : <span class="todo">[WhatsApp number to add]</span>}</div>
+          <div><span class="eyebrow">Area covered</span><p style="margin:0">{site.area}</p></div>
+        </div>
+        <span class="eyebrow">Send a message</span>
+        <h2>How can we help?</h2>
+        <EnquiryForm type="General" />
       </div>
-      <aside class="aside">
-        <h3>Speak to us</h3>
-        <p><a href={site.phoneHref}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
-        <p>{site.address}</p>
-        <a class="btn btn--gold" href={site.bookingUrl} target="_blank" rel="noopener">Book online</a>
+      <aside class="panel">
+        <h3>Need a price now?</h3>
+        <p>Get an instant quote and book online in a few taps.</p>
+        <a class="btn btn--gold" href={bookHref}>Get a quote / Book now</a>
       </aside>
     </div>
   </section>

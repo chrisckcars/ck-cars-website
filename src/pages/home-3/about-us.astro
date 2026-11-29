@@ -1,28 +1,53 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
+import Placeholder from '../../components/Placeholder.astro';
 import { site } from '../../data/site.js';
 ---
-<Base title="About Us" description="CK Cars is an executive chauffeur company based in Coalville, Leicestershire, serving corporate and private clients across the Midlands since 2012.">
-  <Hero eyebrow="About CK Cars" title="A Leicestershire chauffeur company, built on reliability" crumbs={[{ label: 'About Us' }]} />
+<Base title="About" description="CK Cars is an executive chauffeur company based in Coalville, Leicestershire. Meet Chris and the team, and see how we vet our chauffeurs.">
+  <Hero
+    eyebrow="About"
+    title="A small team with a high standard."
+    sub="Executive chauffeurs, based in Coalville, Leicestershire."
+    photoLabel="Team photo or Chris portrait (landscape, wide)"
+    crumbs={[{ label: 'About' }]}
+  />
+
   <section class="section">
     <div class="wrap two-col">
       <div>
-        <p class="lead">CK Cars has provided executive travel from our base in Coalville since 2012. We look after corporate clients, frequent flyers and private customers who expect a journey to run exactly to plan.</p>
-        <p>[Your story goes here — how the business started, what you stand for, and the team behind it.]</p>
-        <h3>What clients can expect</h3>
-        <ul class="ticks">
-          <li>Experienced, uniformed chauffeurs</li>
-          <li>Flagship vehicles, including fully electric options</li>
-          <li>Fixed pricing agreed before you travel</li>
-          <li>Discretion as standard</li>
-        </ul>
+        <span class="eyebrow">Chris and the team</span>
+        <h2>Run by a working chauffeur</h2>
+        <p class="lead">CK Cars is run by Chris, who still drives clients himself. That means the standard on every journey is one he sets in person.</p>
+        <p class="todo">[A few lines from Chris: how CK Cars started, what he cares about, and the team behind the bookings.]</p>
       </div>
-      <aside class="aside">
-        <h3>Licensed and insured</h3>
-        <p>{site.licence}.</p>
-        <a class="btn btn--gold" href="/contact-2/">Get in touch</a>
-      </aside>
+      <Placeholder label="Chris portrait" shot="Portrait 4:5" ratio="4 / 5" />
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="eyebrow">Standards</span>
+        <h2>Who drives you, and how</h2>
+      </div>
+      <div class="grid grid--3">
+        <div class="card">
+          <h3>Driver standards</h3>
+          <p>Uniformed, punctual and discreet. Routes planned in advance, cars valeted before every journey.</p>
+          <p class="todo small">[Confirm: dress code, experience required, any advanced driver training]</p>
+        </div>
+        <div class="card">
+          <h3>Vetting</h3>
+          <p>Every chauffeur is licensed for private hire and checked before driving for us.</p>
+          <p class="todo small">[Confirm: council private hire licence, DBS checks, DVLA licence checks and how often]</p>
+        </div>
+        <div class="card">
+          <h3>Licensed and insured</h3>
+          <p>{site.licence}.</p>
+          <p class="todo small">[Confirm: hire and reward insurance, public liability cover]</p>
+        </div>
+      </div>
     </div>
   </section>
 </Base>

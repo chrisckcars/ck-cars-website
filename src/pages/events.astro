@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Placeholder from '../components/Placeholder.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { clubs, clubBase } from '../data/clubs.js';
+---
+<Base title="Event Chauffeurs" description="Chauffeur travel for Royal Ascot, supercar meets, VIP days and sporting events. Multi-vehicle coordination and the Mercedes V-Class VIP.">
+  <Hero
+    eyebrow="Events"
+    title="Arrive together. Leave when you're ready."
+    sub="Royal Ascot, supercar meets, VIP days and match days."
+    photoLabel="Event arrival — Ascot or supercar meet (check permission)"
+    crumbs={[{ label: 'Events' }]}
+  />
+
+  <section class="section">
+    <div class="wrap grid grid--3">
+      <div class="card"><h3>Royal Ascot and race days</h3><p>Dropped as close to the gate as allowed, collected when the last race is run.</p></div>
+      <div class="card"><h3>Supercar meets</h3><p>A calm arrival and a car that looks the part alongside everything else on show.</p></div>
+      <div class="card"><h3>VIP and hospitality days</h3><p>Guests collected from home, hotel or airport and delivered on time.</p></div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap two-col">
+      <div>
+        <span class="eyebrow">Multi-vehicle coordination</span>
+        <h2>Several cars. One plan.</h2>
+        <p class="lead">For larger parties we coordinate every vehicle, so the group leaves together and arrives together.</p>
+        <ul class="ticks">
+          <li>One coordinator for every car on the day</li>
+          <li>Timings planned around the event schedule</li>
+          <li>Flexible return times</li>
+          <li>Executive saloons, the V-Class VIP and two eight-seat Tourneos</li>
+        </ul>
+      </div>
+      <div class="card">
+        <Placeholder label="Mercedes V-Class VIP — starlight headliner at dusk" ratio="4 / 3" />
+        <div style="padding-top:1.5rem">
+          <span class="eyebrow">Mercedes-Benz V-Class VIP</span>
+          <h3>The group car</h3>
+          <p>Six seats in conference layout, a starlight headliner and room for six cases.</p>
+          <a class="link" href="/home-3/mercedes-benz-v-class-vip/">View the V-Class →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="eyebrow">Past events</span>
+        <h2>Where we've been</h2>
+      </div>
+      <div class="grid grid--3">
+        {['Royal Ascot', 'Supercar meet', 'VIP day'].map((e) => <Placeholder label={`Past event: ${e}`} shot="Landscape 4:3 — check permission" ratio="4 / 3" />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <span class="eyebrow">Sport</span>
+      <h2>Match-day travel</h2>
+      <div class="linklist" style="margin-top:1.5rem">{clubs.map((c) => <a href={`${clubBase}/${c.slug}/`}>{c.name}</a>)}</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <span class="eyebrow">Plan your event</span>
+      <h2>Tell us about the day</h2>
+      <EnquiryForm type="Events" />
+    </div>
+  </section>
+</Base>

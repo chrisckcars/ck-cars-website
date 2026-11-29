@@ -1,15 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
-import Hero from '../components/Hero.astro';
-import { site } from '../data/site.js';
+import { site, bookHref } from '../data/site.js';
+const portal = site.cds.clientPortalUrl;
 ---
 <Base title="Client Login" description="Account clients: manage your CK Cars bookings online." noindex>
-  <Hero eyebrow="Account clients" title="Client login" crumbs={[{ label: 'Client Login' }]} />
   <section class="section">
-    <div class="wrap">
-      <p class="lead">Account clients can book and manage journeys through our online booking system.</p>
-      <a class="btn btn--dark" href={site.webBookingUrl} target="_blank" rel="noopener">Go to client booking</a>
-      <p class="small" style="color:var(--muted);margin-top:1rem">[Confirm the correct client login link from the current site.]</p>
+    <div class="wrap narrow">
+      <span class="eyebrow">Account clients</span>
+      <h1>Client login</h1>
+      <p class="lead">Book and manage journeys for your account through the CDS client portal.</p>
+      {portal
+        ? <a class="btn btn--gold" href={portal}>Go to the client portal</a>
+        : <p class="todo">[Client portal link to add — set clientPortalUrl in src/data/site.js and the header links go straight there.]</p>}
+      <p class="small muted" style="margin-top:2rem">Not an account client? <a href={bookHref}>Get a quote / Book now</a>.</p>
     </div>
   </section>
 </Base>

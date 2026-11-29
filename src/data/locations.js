@@ -39,4 +39,6 @@ export const airports = [
   })),
 ];
 
+export const airportCodes = {"Birmingham": "BHX", "Bristol": "BRS", "Cardiff": "CWL", "East Midlands": "EMA", "Edinburgh": "EDI", "Glasgow": "GLA", "Humberside": "HUY", "Leeds Bradford": "LBA", "Liverpool": "LPL", "London City": "LCY", "London Gatwick": "LGW", "London Heathrow": "LHR", "London Luton": "LTN", "London Stansted": "STN", "Manchester": "MAN", "Newcastle": "NCL", "Southampton": "SOU"};
+
 export const airportBase = '/services-chauffeur/airport-transfers-leicestershire';

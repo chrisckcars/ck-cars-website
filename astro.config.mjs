@@ -6,7 +6,6 @@ export default defineConfig({
   build: { format: 'directory' },
   // Old addresses that move to a new page. Pages built as instant redirects.
   redirects: {
-    '/home-3/tesla-model-y-long-range-awd/': '/our-fleet/',
     '/services-chauffeur/about-2/': '/home-3/about-us/',
   },
 });

@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Placeholder from '../components/Placeholder.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+---
+<Base title="Wedding Cars" description="Bespoke wedding cars in Leicestershire and the Midlands. Executive cars dressed for your day. Every wedding is quoted individually.">
+  <Hero
+    eyebrow="Weddings"
+    title="A wedding car, made around your day."
+    sub="Every wedding is bespoke, so every wedding is quoted individually."
+    photoLabel="Wedding car with ribbons (landscape, wide)"
+    crumbs={[{ label: 'Weddings' }]}
+    actions={false}
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="eyebrow">Gallery</span>
+        <h2>On the day</h2>
+      </div>
+      <div class="grid grid--3">
+        {['Wedding car with ribbons', 'Bride arriving at the ceremony', 'The couple leaving', 'Interior detail', 'Car at the venue', 'Chauffeur opening the door'].map((s) =>
+          <Placeholder label={s} ratio="4 / 3" />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap two-col">
+      <div>
+        <span class="eyebrow">What's included</span>
+        <h2>Everything planned before the day</h2>
+        <ul class="ticks">
+          <li>A uniformed chauffeur</li>
+          <li>Ribbons dressed in your colours</li>
+          <li>Cars for the bride, the couple and guests</li>
+          <li>A timetable agreed with you in advance</li>
+          <li>A car that is valeted and immaculate on arrival</li>
+        </ul>
+      </div>
+      <div>
+        <span class="eyebrow">Pricing</span>
+        <h2>Quoted for you</h2>
+        <p>Every wedding is different, so we don't publish prices. Tell us your date, venues and plans and we'll put together a quote.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <span class="eyebrow">Enquire</span>
+      <h2>Tell us about your wedding</h2>
+      <EnquiryForm type="Wedding" />
+    </div>
+  </section>
+</Base>

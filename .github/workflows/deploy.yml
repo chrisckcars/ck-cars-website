@@ -1,0 +1,62 @@
+name: Deploy to AWS
+
+# Builds the site and uploads it to the private S3 bucket, then clears the CloudFront cache.
+# Uses short-lived AWS credentials via GitHub OIDC — no access keys are stored in GitHub.
+# Needs these repository variables (Settings → Secrets and variables → Actions → Variables),
+# copied from the CloudFormation stack outputs: AWS_ROLE_ARN, S3_BUCKET, CF_DISTRIBUTION_ID, AWS_REGION.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # Skips quietly until the AWS stack exists and the variables are set.
+    if: ${{ vars.AWS_ROLE_ARN != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION || 'eu-west-2' }}
+
+      - name: Upload fingerprinted assets (cached for a year)
+        run: |
+          if [ -d dist/_astro ]; then
+            aws s3 sync dist/_astro "s3://${{ vars.S3_BUCKET }}/_astro" \
+              --cache-control "public, max-age=31536000, immutable"
+          fi
+
+      - name: Upload pages and media (cached briefly so updates show quickly)
+        run: |
+          aws s3 sync dist "s3://${{ vars.S3_BUCKET }}" --delete \
+            --exclude "_astro/*" \
+            --cache-control "public, max-age=300"
+
+      - name: Remove old fingerprinted assets
+        run: aws s3 sync dist/_astro "s3://${{ vars.S3_BUCKET }}/_astro" --delete --size-only
+
+      - name: Clear CloudFront cache
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "${{ vars.CF_DISTRIBUTION_ID }}" \
+            --paths "/*"

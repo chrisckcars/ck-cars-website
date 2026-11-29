@@ -1,0 +1,78 @@
+---
+// Enquiry form. Sends to AWS Lambda + SES via /api/contact (CloudFront site only).
+// Spam protection: hidden "honeypot" field, a minimum fill time, and a per-visitor rate limit in Lambda.
+import { site } from '../data/site.js';
+const { type = 'General', id = 'enquiry' } = Astro.props;
+---
+<form class="form" id={id} action={site.formEndpoint} method="post" data-enquiry novalidate>
+  <input type="hidden" name="type" value={type} />
+  <input type="hidden" name="ts" value="" />
+  <div class="hp" aria-hidden="true">
+    <label>Leave this field empty<input type="text" name="company_website" tabindex="-1" autocomplete="off" /></label>
+  </div>
+
+  <div class="form__row">
+    <label>Name<input type="text" name="name" autocomplete="name" required maxlength="100" /></label>
+    <label>Email<input type="email" name="email" autocomplete="email" required maxlength="200" /></label>
+  </div>
+  <div class="form__row">
+    <label>Phone<input type="tel" name="phone" autocomplete="tel" maxlength="40" /></label>
+    {type === 'Corporate' && <label>Company<input type="text" name="company" autocomplete="organization" maxlength="120" /></label>}
+    {type === 'Wedding' && <label>Wedding date<input type="date" name="date" /></label>}
+    {type === 'Events' && <label>Event and date<input type="text" name="date" maxlength="120" placeholder="e.g. Royal Ascot, 17 June" /></label>}
+    {type === 'General' && <label>Date of travel<input type="text" name="date" maxlength="120" placeholder="If you have one" /></label>}
+  </div>
+  {type === 'Wedding' && (
+    <div class="form__row">
+      <label>Ceremony and reception venues<input type="text" name="venue" maxlength="200" /></label>
+      <label>Cars needed<input type="text" name="vehicles" maxlength="120" placeholder="e.g. bride car + guest vehicle" /></label>
+    </div>
+  )}
+  {(type === 'Events' || type === 'Corporate') && (
+    <label>Passengers and vehicles<input type="text" name="vehicles" maxlength="120" placeholder="e.g. 12 guests, 3 cars" /></label>
+  )}
+  <label>Message<textarea name="message" rows="5" required maxlength="5000"></textarea></label>
+  <p class="small muted">We'll only use your details to reply to your enquiry. See our <a href="/privacy-policy/">privacy policy</a>.</p>
+  <div><button class="btn btn--gold" type="submit">Send enquiry</button></div>
+  <div class="form__status" role="status" aria-live="polite" hidden></div>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-enquiry]').forEach((form) => {
+    const ts = form.querySelector<HTMLInputElement>('input[name="ts"]')!;
+    ts.value = String(Date.now());
+    const status = form.querySelector<HTMLElement>('.form__status')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const show = (state: string, msg: string) => { status.hidden = false; status.dataset.state = state; status.textContent = msg; };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      const body = new URLSearchParams(new FormData(form) as any).toString();
+      button.disabled = true;
+      show('busy', 'Sending…');
+      try {
+        // CloudFront signs the request to Lambda; it needs a hash of the body to do so.
+        const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(body));
+        const hash = Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('');
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'content-type': 'application/x-www-form-urlencoded', accept: 'application/json', 'x-amz-content-sha256': hash },
+          body,
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          form.reset();
+          ts.value = String(Date.now());
+          show('ok', data.message || 'Thank you. We’ll be in touch shortly.');
+        } else {
+          show('error', data.message || 'Sorry, that didn’t send. Please call 01530 542123 or email info@ck-cars.co.uk.');
+        }
+      } catch {
+        show('error', 'Sorry, that didn’t send. Please call 01530 542123 or email info@ck-cars.co.uk.');
+      } finally {
+        button.disabled = false;
+      }
+    });
+  });
+</script>

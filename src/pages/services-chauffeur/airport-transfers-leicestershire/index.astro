@@ -1,40 +1,51 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import Hero from '../../../components/Hero.astro';
-import { towns, airports, airportBase } from '../../../data/locations.js';
+import { towns, airports, airportBase, airportCodes } from '../../../data/locations.js';
+
+// The airports named in the brief, in order. Other route pages stay live for Google.
+const main = ['East Midlands', 'Birmingham', 'London Luton', 'Manchester', 'London Heathrow', 'London Gatwick', 'London City',
+  'London Stansted', 'Leeds Bradford', 'Bristol', 'Liverpool', 'Newcastle', 'Glasgow', 'Edinburgh'];
+const byName = Object.fromEntries(airports.map((a) => [a.name, a]));
+const others = airports.filter((a) => !main.includes(a.name));
 ---
-<Base title="Airport Transfers Leicestershire" description="Executive airport transfers from Leicestershire and Derbyshire to East Midlands, Birmingham, Heathrow, Manchester and every major UK airport. Fixed prices and flight monitoring.">
-  <Hero eyebrow="Airport transfers" title="Airport transfers from Leicestershire" sub="Fixed prices, flight monitoring and meet &amp; greet at every major UK airport." crumbs={[{ label: 'Services', href: '/services-chauffeur/' }, { label: 'Airport Transfers' }]} />
+<Base title="Airport Transfers Leicestershire" description="Chauffeur airport transfers from Leicestershire to East Midlands, Birmingham, Heathrow, Manchester and every major UK airport. Meet and greet, flight tracking, fixed prices.">
+  <Hero
+    eyebrow="Airport transfers"
+    title="Every flight met. Every major UK airport."
+    sub="Meet and greet, flight tracking and fixed prices."
+    photoLabel="Airport meet and greet with name board (landscape, wide)"
+    crumbs={[{ label: 'Airport transfers' }]}
+  />
+
   <section class="section">
-    <div class="wrap two-col">
-      <div>
-        <p class="lead">Start or end your trip without the stress of parking, traffic or taxi queues. We monitor your flight in real time, so if you land early or late, your chauffeur is still there.</p>
-        <ul class="ticks">
-          <li>Real-time flight monitoring</li>
-          <li>Meet &amp; greet in arrivals with a name board</li>
-          <li>Fixed, upfront pricing</li>
-          <li>Space for heavy luggage, golf bags and ski kit</li>
-          <li>Early-morning and late-night flights covered</li>
-        </ul>
+    <div class="wrap grid grid--3">
+      <div class="card"><h3>Meet and greet</h3><p>Your chauffeur waits in arrivals with a name board and takes your luggage to the car.</p></div>
+      <div class="card"><h3>Flight tracking</h3><p>We follow your flight in real time. Land early or late, your chauffeur is there.</p></div>
+      <div class="card"><h3>Waiting time</h3><p>Time to clear passport control and collect bags is built in.</p><p class="todo small">[Confirm: free waiting time after landing, e.g. 45 minutes, and the charge after that]</p></div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="eyebrow">Airports</span>
+        <h2>Where we fly you from</h2>
       </div>
-      <aside class="aside">
-        <h3>Get a fixed price</h3>
-        <p>Tell us your pick-up, flight and passengers and we'll confirm your price.</p>
-        <a class="btn btn--gold" href="/contact-2/">Request a quote</a>
-      </aside>
+      <div class="linklist">
+        {main.map((n) => byName[n] && <a href={`${airportBase}/${byName[n].slug}/`}><span>{n}</span><span class="code">{airportCodes[n]}</span></a>)}
+      </div>
+      {others.length > 0 && (
+        <p class="small muted" style="margin-top:1.5rem">Also: {others.map((a, i) => <>{i > 0 && ', '}<a href={`${airportBase}/${a.slug}/`}>{a.name} ({airportCodes[a.name]})</a></>)}.</p>
+      )}
     </div>
   </section>
-  <section class="section section--stone">
-    <div class="wrap">
-      <h2>Airports we cover</h2>
-      <div class="linklist">{airports.map((a) => <a href={`${airportBase}/${a.slug}/`}>{a.name}</a>)}</div>
-    </div>
-  </section>
+
   <section class="section">
     <div class="wrap">
+      <span class="eyebrow">Collections</span>
       <h2>Towns we collect from</h2>
-      <p class="lead">Across Leicestershire and Derbyshire, including:</p>
-      <div class="linklist">{towns.map((t) => <a href={`${airportBase}/${t.slug}/`}>{t.name} airport transfers</a>)}</div>
+      <div class="linklist" style="margin-top:1.5rem">{towns.map((t) => <a href={`${airportBase}/${t.slug}/`}>{t.name}</a>)}</div>
     </div>
   </section>
 </Base>

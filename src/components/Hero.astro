@@ -1,26 +1,35 @@
 ---
-import { site } from '../data/site.js';
-const { title, sub, eyebrow, crumbs = [], short = true, image = site.img.hero, video = false, videoSrc } = Astro.props;
-const vsrc = videoSrc || site.img.heroVideo;
+import Placeholder from './Placeholder.astro';
+import { bookHref } from '../data/site.js';
+// image / videoSrc: real media. If neither is given, a labelled placeholder shows (photoLabel).
+const {
+  title, sub, eyebrow, crumbs = [], tall = false, image, videoSrc,
+  photoLabel = 'Page header image (landscape, wide)', actions = true,
+} = Astro.props;
 ---
-<section class={short ? 'hero hero--short' : 'hero'}>
-  {(video || videoSrc)
-    ? <video class="hero__media" autoplay muted loop playsinline poster={image}><source src={vsrc} type="video/mp4" /></video>
-    : <img class="hero__media" src={image} alt="" />}
+<section class={tall ? 'hero hero--tall' : 'hero'}>
+  {videoSrc
+    ? <video class="hero__media" autoplay muted loop playsinline poster={image}><source src={videoSrc} type="video/mp4" /></video>
+    : image
+      ? <img class="hero__media" src={image} alt="" />
+      : <Placeholder label={photoLabel} />}
+  <div class="hero__shade"></div>
   <div class="wrap">
     <div class="hero__inner">
       {crumbs.length > 0 && (
-        <div class="breadcrumb">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="/">Home</a>{crumbs.map((c) => <span> / {c.href ? <a href={c.href}>{c.label}</a> : c.label}</span>)}
-        </div>
+        </nav>
       )}
       {eyebrow && <span class="eyebrow">{eyebrow}</span>}
       <h1>{title}</h1>
       {sub && <p>{sub}</p>}
-      <div class="hero__actions">
-        <a class="btn btn--gold" href={site.bookingUrl} target="_blank" rel="noopener">Book Your Journey</a>
-        <a class="btn btn--ghost" href="/contact-2/">Request a Quote</a>
-      </div>
+      {actions && (
+        <div class="hero__actions">
+          <a class="btn btn--gold" href={bookHref}>Get a quote</a>
+          <a class="btn btn--line" href={bookHref}>Book now</a>
+        </div>
+      )}
     </div>
   </div>
 </section>

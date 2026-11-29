@@ -1,0 +1,450 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  CK Cars website. Private S3 bucket behind CloudFront (Origin Access Control), redirects and
+  index pages via a CloudFront Function, security headers, custom 404, contact form on
+  Lambda + SES with spam protection, and a GitHub Actions deploy role (no stored keys).
+  Deploy in eu-west-2 (London).
+
+Metadata:
+  AWS::CloudFormation::Interface:
+    ParameterGroups:
+      - Label: { default: 'Contact form' }
+        Parameters: [EnquiryToEmail, EnquiryFromEmail, CreateSesIdentity, RateLimitPerHour]
+      - Label: { default: 'Deploys from GitHub' }
+        Parameters: [GitHubRepo, CreateGitHubOIDCProvider]
+      - Label: { default: 'Custom domain — leave blank until launch' }
+        Parameters: [DomainName, ApexDomainName, CertificateArn]
+
+Parameters:
+  EnquiryToEmail:
+    Type: String
+    Default: info@ck-cars.co.uk
+    Description: Where website enquiries are delivered.
+  EnquiryFromEmail:
+    Type: String
+    Default: info@ck-cars.co.uk
+    Description: Address enquiries are sent from. Must be verified in SES.
+  CreateSesIdentity:
+    Type: String
+    AllowedValues: ['true', 'false']
+    Default: 'true'
+    Description: Create the SES identity for the From address (sends a verification email). Set false if it already exists in SES.
+  RateLimitPerHour:
+    Type: Number
+    Default: 5
+    MinValue: 1
+    Description: Maximum enquiries per visitor (IP address) per hour.
+  GitHubRepo:
+    Type: String
+    Default: chrisckcars/ck-cars-website
+    Description: owner/repo allowed to deploy (main branch only).
+  CreateGitHubOIDCProvider:
+    Type: String
+    AllowedValues: ['true', 'false']
+    Default: 'true'
+    Description: Set false if this AWS account already has a GitHub OIDC provider (token.actions.githubusercontent.com).
+  DomainName:
+    Type: String
+    Default: ''
+    Description: 'At launch: the main address, e.g. www.ck-cars.co.uk'
+  ApexDomainName:
+    Type: String
+    Default: ''
+    Description: 'At launch: the bare domain that redirects to the main address, e.g. ck-cars.co.uk'
+  CertificateArn:
+    Type: String
+    Default: ''
+    Description: 'At launch: ACM certificate ARN from us-east-1 covering both addresses.'
+
+Conditions:
+  HasDomain: !And
+    - !Not [!Equals [!Ref DomainName, '']]
+    - !Not [!Equals [!Ref ApexDomainName, '']]
+    - !Not [!Equals [!Ref CertificateArn, '']]
+  CreateOIDC: !Equals [!Ref CreateGitHubOIDCProvider, 'true']
+  CreateSes: !Equals [!Ref CreateSesIdentity, 'true']
+
+Resources:
+  # ---------- Website files: private bucket, only CloudFront can read ----------
+  SiteBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      OwnershipControls:
+        Rules: [{ ObjectOwnership: BucketOwnerEnforced }]
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: { SSEAlgorithm: AES256 }
+      VersioningConfiguration: { Status: Enabled }
+      LifecycleConfiguration:
+        Rules:
+          - Id: expire-old-versions
+            Status: Enabled
+            NoncurrentVersionExpiration: { NoncurrentDays: 30 }
+
+  SiteBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref SiteBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: AllowCloudFrontReadOnly
+            Effect: Allow
+            Principal: { Service: cloudfront.amazonaws.com }
+            Action: s3:GetObject
+            Resource: !Sub '${SiteBucket.Arn}/*'
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub 'arn:aws:cloudfront::${AWS::AccountId}:distribution/${Distribution}'
+
+  S3OriginAccessControl:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub '${AWS::StackName}-s3'
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  # ---------- Redirects, www handling and folder index pages ----------
+  ViewerRequestFunction:
+    Type: AWS::CloudFront::Function
+    Properties:
+      Name: !Sub '${AWS::StackName}-viewer-request'
+      AutoPublish: true
+      FunctionConfig:
+        Comment: Old-URL redirects, bare domain to www, and index.html for folders
+        Runtime: cloudfront-js-2.0
+      FunctionCode: !Sub |
+        var CANONICAL = '${DomainName}';
+        var APEX = '${ApexDomainName}';
+        // Old addresses -> new addresses (301). Add more lines here as needed.
+        var REDIRECTS = {
+          '/services-chauffeur/about-2/': '/home-3/about-us/'
+        };
+        function qs(q) {
+          var parts = [];
+          for (var k in q) {
+            var v = q[k];
+            if (v.multiValue) { v.multiValue.forEach(function (m) { parts.push(k + '=' + m.value); }); }
+            else { parts.push(k + '=' + v.value); }
+          }
+          return parts.length ? '?' + parts.join('&') : '';
+        }
+        function redirect(loc) {
+          return { statusCode: 301, statusDescription: 'Moved Permanently',
+            headers: { location: { value: loc }, 'cache-control': { value: 'max-age=3600' } } };
+        }
+        function handler(event) {
+          var req = event.request;
+          var uri = req.uri;
+          var host = req.headers.host ? req.headers.host.value : '';
+          if (APEX && CANONICAL && host === APEX) return redirect('https://' + CANONICAL + uri + qs(req.querystring));
+          var key = uri.charAt(uri.length - 1) === '/' ? uri : uri + '/';
+          if (REDIRECTS[key]) return redirect(REDIRECTS[key] + qs(req.querystring));
+          if (uri.charAt(uri.length - 1) === '/') {
+            req.uri = uri + 'index.html';
+          } else {
+            var last = uri.substring(uri.lastIndexOf('/') + 1);
+            if (last.indexOf('.') === -1) return redirect(uri + '/' + qs(req.querystring));
+          }
+          return req;
+        }
+
+  # ---------- Contact form: Lambda + SES, with per-visitor rate limit ----------
+  RateLimitTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{ AttributeName: pk, AttributeType: S }]
+      KeySchema: [{ AttributeName: pk, KeyType: HASH }]
+      TimeToLiveSpecification: { AttributeName: expires_at, Enabled: true }
+
+  SesFromIdentity:
+    Type: AWS::SES::EmailIdentity
+    Condition: CreateSes
+    Properties:
+      EmailIdentity: !Ref EnquiryFromEmail
+
+  ContactFunctionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lambda.amazonaws.com }
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: send-enquiries
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [ses:SendEmail]
+                Resource: !Sub 'arn:aws:ses:${AWS::Region}:${AWS::AccountId}:identity/*'
+              - Effect: Allow
+                Action: [dynamodb:UpdateItem]
+                Resource: !GetAtt RateLimitTable.Arn
+
+  ContactFunctionLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${ContactFunction}'
+      RetentionInDays: 30
+
+  ContactFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      Description: CK Cars website enquiry form -> SES email
+      Runtime: nodejs22.x
+      Handler: index.handler
+      Timeout: 10
+      MemorySize: 256
+      Role: !GetAtt ContactFunctionRole.Arn
+      Environment:
+        Variables:
+          TO_EMAIL: !Ref EnquiryToEmail
+          FROM_EMAIL: !Ref EnquiryFromEmail
+          TABLE: !Ref RateLimitTable
+          RATE_LIMIT_PER_HOUR: !Ref RateLimitPerHour
+      Code:
+        ZipFile: |
+          const { SESv2Client, SendEmailCommand } = require('@aws-sdk/client-sesv2');
+          const { DynamoDBClient, UpdateItemCommand } = require('@aws-sdk/client-dynamodb');
+          const ses = new SESv2Client({});
+          const ddb = new DynamoDBClient({});
+          const LIMIT = parseInt(process.env.RATE_LIMIT_PER_HOUR || '5', 10);
+          const line = (v, max) => String(v || '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, max);
+
+          exports.handler = async (event) => {
+            const h = {};
+            for (const [k, v] of Object.entries(event.headers || {})) h[k.toLowerCase()] = v;
+            const wantsJson = (h.accept || '').includes('application/json');
+            const reply = (status, ok, message) => wantsJson
+              ? { statusCode: status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' }, body: JSON.stringify({ ok, message }) }
+              : { statusCode: 303, headers: { location: ok ? '/enquiry-sent/' : '/contact-2/' } };
+
+            const method = event.requestContext && event.requestContext.http && event.requestContext.http.method;
+            if (method !== 'POST') return { statusCode: 405, body: 'Method not allowed' };
+
+            let raw = event.body || '';
+            if (event.isBase64Encoded) raw = Buffer.from(raw, 'base64').toString('utf8');
+            if (raw.length > 20000) return reply(413, false, 'Your message is too long. Please email us instead.');
+
+            let f = {};
+            if ((h['content-type'] || '').includes('application/json')) {
+              try { f = JSON.parse(raw); } catch (e) { return reply(400, false, 'Something went wrong. Please try again.'); }
+            } else {
+              f = Object.fromEntries(new URLSearchParams(raw));
+            }
+
+            // Spam traps: hidden field filled in, or form sent too fast / from a very old page.
+            // Bots get a normal-looking "thanks" so they learn nothing.
+            if (f.company_website) return reply(200, true, 'Thank you. We will be in touch shortly.');
+            if (f.ts) {
+              const age = Date.now() - Number(f.ts);
+              if (!(age >= 3000 && age <= 86400000)) return reply(200, true, 'Thank you. We will be in touch shortly.');
+            }
+
+            const name = line(f.name, 100);
+            const email = line(f.email, 200);
+            const message = String(f.message || '').trim().slice(0, 5000);
+            if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !message) {
+              return reply(400, false, 'Please add your name, a valid email address and a message.');
+            }
+
+            // Rate limit per visitor IP per hour.
+            const ip = (h['cloudfront-viewer-address'] || 'unknown').replace(/:\d+$/, '');
+            const hour = Math.floor(Date.now() / 3600000);
+            try {
+              const r = await ddb.send(new UpdateItemCommand({
+                TableName: process.env.TABLE,
+                Key: { pk: { S: `${ip}#${hour}` } },
+                UpdateExpression: 'ADD hits :one SET expires_at = :exp',
+                ExpressionAttributeValues: { ':one': { N: '1' }, ':exp': { N: String((hour + 2) * 3600) } },
+                ReturnValues: 'UPDATED_NEW',
+              }));
+              if (Number(r.Attributes.hits.N) > LIMIT) {
+                return reply(429, false, 'You have sent several messages already. Please call us on 01530 542123.');
+              }
+            } catch (e) {
+              console.error('Rate limit check failed', e);
+            }
+
+            const type = line(f.type, 40) || 'General';
+            const extras = [['Phone', f.phone], ['Company', f.company], ['Date', f.date], ['Venue', f.venue], ['Vehicles / passengers', f.vehicles]]
+              .filter(([, v]) => v && String(v).trim())
+              .map(([k, v]) => `${k}: ${line(v, 200)}`);
+            const text = [`Enquiry type: ${type}`, `Name: ${name}`, `Email: ${email}`, ...extras, '', message, '', '— Sent from the CK Cars website'].join('\n');
+
+            try {
+              await ses.send(new SendEmailCommand({
+                FromEmailAddress: process.env.FROM_EMAIL,
+                Destination: { ToAddresses: [process.env.TO_EMAIL] },
+                ReplyToAddresses: [email],
+                Content: { Simple: { Subject: { Data: `Website enquiry (${type}): ${name}` }, Body: { Text: { Data: text } } } },
+              }));
+            } catch (e) {
+              console.error('SES send failed', e);
+              return reply(502, false, 'Sorry, that did not send. Please call 01530 542123 or email info@ck-cars.co.uk.');
+            }
+            return reply(200, true, 'Thank you. We will be in touch shortly.');
+          };
+
+  ContactFunctionUrl:
+    Type: AWS::Lambda::Url
+    Properties:
+      TargetFunctionArn: !GetAtt ContactFunction.Arn
+      AuthType: AWS_IAM
+
+  LambdaOriginAccessControl:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub '${AWS::StackName}-lambda'
+        OriginAccessControlOriginType: lambda
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  ContactFunctionUrlPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref ContactFunction
+      Action: lambda:InvokeFunctionUrl
+      Principal: cloudfront.amazonaws.com
+      FunctionUrlAuthType: AWS_IAM
+      SourceArn: !Sub 'arn:aws:cloudfront::${AWS::AccountId}:distribution/${Distribution}'
+
+  ContactFunctionInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref ContactFunction
+      Action: lambda:InvokeFunction
+      Principal: cloudfront.amazonaws.com
+      SourceArn: !Sub 'arn:aws:cloudfront::${AWS::AccountId}:distribution/${Distribution}'
+
+  # ---------- CloudFront ----------
+  Distribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        Comment: CK Cars website
+        HttpVersion: http2and3
+        IPV6Enabled: true
+        PriceClass: PriceClass_100
+        DefaultRootObject: index.html
+        Aliases: !If [HasDomain, [!Ref DomainName, !Ref ApexDomainName], !Ref AWS::NoValue]
+        ViewerCertificate: !If
+          - HasDomain
+          - AcmCertificateArn: !Ref CertificateArn
+            SslSupportMethod: sni-only
+            MinimumProtocolVersion: TLSv1.2_2021
+          - CloudFrontDefaultCertificate: true
+        Origins:
+          - Id: site
+            DomainName: !GetAtt SiteBucket.RegionalDomainName
+            S3OriginConfig: { OriginAccessIdentity: '' }
+            OriginAccessControlId: !GetAtt S3OriginAccessControl.Id
+          - Id: contact-api
+            DomainName: !Select [2, !Split ['/', !GetAtt ContactFunctionUrl.FunctionUrl]]
+            CustomOriginConfig:
+              OriginProtocolPolicy: https-only
+              OriginSSLProtocols: [TLSv1.2]
+            OriginAccessControlId: !GetAtt LambdaOriginAccessControl.Id
+        DefaultCacheBehavior:
+          TargetOriginId: site
+          ViewerProtocolPolicy: redirect-to-https
+          Compress: true
+          AllowedMethods: [GET, HEAD]
+          CachedMethods: [GET, HEAD]
+          CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6          # Managed-CachingOptimized
+          ResponseHeadersPolicyId: 67f7725c-6f97-4210-82d7-5512b31e9d03  # Managed-SecurityHeadersPolicy
+          FunctionAssociations:
+            - EventType: viewer-request
+              FunctionARN: !GetAtt ViewerRequestFunction.FunctionMetadata.FunctionARN
+        CacheBehaviors:
+          - PathPattern: /api/*
+            TargetOriginId: contact-api
+            ViewerProtocolPolicy: https-only
+            Compress: true
+            AllowedMethods: [GET, HEAD, OPTIONS, PUT, POST, PATCH, DELETE]
+            CachedMethods: [GET, HEAD]
+            CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad          # Managed-CachingDisabled
+            OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac  # Managed-AllViewerExceptHostHeader
+            ResponseHeadersPolicyId: 67f7725c-6f97-4210-82d7-5512b31e9d03
+        CustomErrorResponses:
+          - { ErrorCode: 403, ResponseCode: 404, ResponsePagePath: /404.html, ErrorCachingMinTTL: 60 }
+          - { ErrorCode: 404, ResponseCode: 404, ResponsePagePath: /404.html, ErrorCachingMinTTL: 60 }
+
+  # ---------- GitHub Actions deploys (short-lived credentials, no stored keys) ----------
+  GitHubOIDCProvider:
+    Type: AWS::IAM::OIDCProvider
+    Condition: CreateOIDC
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList: [sts.amazonaws.com]
+      ThumbprintList: [6938fd4d98bab03faadb97b34396831e3780aea1, 1c58a3a8518e8759bf075b76b750d4f2df264fcd]
+
+  DeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      Description: Lets GitHub Actions (main branch of the website repo) upload the site and clear the CloudFront cache
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !If
+                - CreateOIDC
+                - !Ref GitHubOIDCProvider
+                - !Sub 'arn:aws:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com'
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub: !Sub 'repo:${GitHubRepo}:ref:refs/heads/main'
+      Policies:
+        - PolicyName: deploy-site
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [s3:ListBucket]
+                Resource: !GetAtt SiteBucket.Arn
+              - Effect: Allow
+                Action: [s3:PutObject, s3:DeleteObject, s3:GetObject]
+                Resource: !Sub '${SiteBucket.Arn}/*'
+              - Effect: Allow
+                Action: [cloudfront:CreateInvalidation]
+                Resource: !Sub 'arn:aws:cloudfront::${AWS::AccountId}:distribution/${Distribution}'
+
+Outputs:
+  SiteUrl:
+    Description: The site on CloudFront (before the domain is switched over)
+    Value: !Sub 'https://${Distribution.DomainName}'
+  CloudFrontDomain:
+    Description: Point ck-cars.co.uk DNS here at launch
+    Value: !GetAtt Distribution.DomainName
+  S3Bucket:
+    Description: GitHub variable S3_BUCKET
+    Value: !Ref SiteBucket
+  DistributionId:
+    Description: GitHub variable CF_DISTRIBUTION_ID
+    Value: !Ref Distribution
+  DeployRoleArn:
+    Description: GitHub variable AWS_ROLE_ARN
+    Value: !GetAtt DeployRole.Arn
+  Region:
+    Description: GitHub variable AWS_REGION
+    Value: !Ref AWS::Region

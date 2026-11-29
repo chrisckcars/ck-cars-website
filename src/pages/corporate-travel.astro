@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { site } from '../data/site.js';
+---
+<Base title="Corporate Travel" description="Corporate chauffeur accounts in Leicestershire and the Midlands. Monthly invoicing, a dedicated contact, roadshows and executive travel.">
+  <Hero
+    eyebrow="Corporate travel"
+    title="A chauffeur account your business can rely on."
+    sub="One point of contact. Monthly invoicing. The same standard on every journey."
+    photoLabel="Chauffeur opening a rear door for an executive (landscape, wide)"
+    crumbs={[{ label: 'Corporate travel' }]}
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="eyebrow">Account benefits</span>
+        <h2>Built for PAs and travel bookers</h2>
+      </div>
+      <div class="grid grid--3">
+        <div class="card"><h3>Monthly invoicing</h3><p>One consolidated invoice each month, subject to status. No card details needed on the day.</p></div>
+        <div class="card"><h3>A dedicated contact</h3><p>One person who knows your travellers, their preferences and their diaries.</p></div>
+        <div class="card"><h3>Book in seconds</h3><p>Book and manage journeys online through your client login, or simply call us.</p></div>
+        <div class="card"><h3>Fixed prices</h3><p>Every journey priced before it happens. No surge pricing.</p></div>
+        <div class="card"><h3>Discretion</h3><p>Vetted, uniformed chauffeurs. Conversations in the car stay in the car.</p></div>
+        <div class="card"><h3>Electric options</h3><p>Fully electric BMW i7 and Tesla Model Y for your sustainability reporting.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap two-col">
+      <div>
+        <span class="eyebrow">Invoicing and payment terms</span>
+        <h2>Simple to pay, simple to reconcile</h2>
+        <ul class="ticks">
+          <li>Corporate accounts available, subject to status</li>
+          <li>Payment by BACS or card</li>
+          <li class="todo">[Confirm payment terms, e.g. 30 days from invoice]</li>
+          <li class="todo">[Confirm: purchase order / cost-centre references on invoices?]</li>
+        </ul>
+      </div>
+      <div>
+        <span class="eyebrow">Roadshows and multi-stop days</span>
+        <h2>The whole day, planned</h2>
+        <p>Investor roadshows, site visits and client days with several stops. Your chauffeur waits between meetings and adjusts as the day changes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two-col">
+      <div>
+        <span class="eyebrow">Open an account</span>
+        <h2>Tell us about your travel</h2>
+        <EnquiryForm type="Corporate" />
+      </div>
+      <aside class="panel">
+        <h3>Prefer to talk?</h3>
+        <p>Call us and we'll set up your account.</p>
+        <a class="btn btn--gold" href={site.phoneHref}>Call {site.phone}</a>
+        <a class="btn btn--line" href={`mailto:${site.email}`}>Email us</a>
+      </aside>
+    </div>
+  </section>
+</Base>

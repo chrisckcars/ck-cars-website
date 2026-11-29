@@ -1,12 +1,14 @@
 ---
-// Legal pages and the 5 existing blog posts, kept at their current addresses.
+// Legal pages, the enquiry confirmation page, and the 5 existing blog posts (kept at their current addresses).
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
+import { site } from '../data/site.js';
 
 export function getStaticPaths() {
   const legal = [
-    ['terms-conditions', 'Terms & Conditions'],
     ['privacy-policy', 'Privacy Policy'],
+    ['cookie-policy', 'Cookie Policy'],
+    ['terms-conditions', 'Terms & Conditions'],
   ];
   const posts = [
     ['leicestershire-chauffeur', 'Leicestershire Chauffeur'],
@@ -17,21 +19,49 @@ export function getStaticPaths() {
   ];
   return [
     ...legal.map(([page, title]) => ({ params: { page }, props: { title, kind: 'legal' } })),
+    { params: { page: 'legal' }, props: { title: 'Company Details', kind: 'company' } },
+    { params: { page: 'enquiry-sent' }, props: { title: 'Message Sent', kind: 'sent' } },
     ...posts.map(([page, title]) => ({ params: { page }, props: { title, kind: 'post' } })),
   ];
 }
 const { title, kind } = Astro.props;
+const isLegal = kind === 'legal' || kind === 'company';
 ---
-<Base title={title} description={kind === 'legal' ? `CK Cars ${title}.` : `${title} — CK Cars executive chauffeur service, Coalville, Leicestershire.`}>
-  <Hero eyebrow={kind === 'legal' ? 'Legal' : 'Article'} title={title} crumbs={[{ label: title }]} />
+<Base title={title} description={isLegal ? `${site.legalName} — ${title}.` : `${title} — CK Cars executive chauffeurs, Coalville, Leicestershire.`} noindex={kind === 'sent'}>
+  {kind === 'post'
+    ? <Hero eyebrow="Article" title={title} crumbs={[{ label: 'Blog', href: '/blog/' }, { label: title }]} />
+    : <section class="section" style="padding-bottom:0"><div class="wrap narrow"><span class="eyebrow">{isLegal ? 'Legal' : 'Thank you'}</span><h1>{title}</h1></div></section>}
   <section class="section">
-    <div class="wrap" style="max-width:820px">
-      {kind === 'legal'
-        ? <div class="notice">[Your existing {title} wording will be copied across here word for word before launch.]</div>
-        : <>
-            <div class="notice">[Existing article text to be copied across. These five posts target the same searches as the main pages — decide whether to keep, merge or redirect them.]</div>
-            <p><a href="/services-chauffeur/">See all our chauffeur services →</a></p>
-          </>}
+    <div class="wrap narrow">
+      {kind === 'legal' && <p class="todo">[{title} wording to be copied across word for word before launch.{title === 'Cookie Policy' && ' Note for the rewrite: the site itself sets no tracking cookies. It remembers the light/dark choice in the browser, and the booking widget and Google Maps may set their own.'}]</p>}
+      {kind === 'legal' && <p class="small muted">{site.legalName} trades as CK Cars.</p>}
+      {kind === 'company' && (
+        <>
+          <dl class="spec" style="font-size:1rem">
+            <dt>Company</dt><dd>{site.legalName}</dd>
+            <dt>Trading as</dt><dd>CK Cars</dd>
+            <dt>Company number</dt><dd>{site.companyNumber || <span class="todo">[to add]</span>}</dd>
+            <dt>Registered office</dt><dd>{site.registeredOffice || <span class="todo">[to add]</span>}</dd>
+            <dt>Licence</dt><dd>{site.licence}</dd>
+            <dt>Contact</dt><dd>{site.phone} · {site.email}</dd>
+          </dl>
+          <div class="linklist" style="margin-top:2rem">
+            <a href="/privacy-policy/">Privacy policy</a><a href="/cookie-policy/">Cookie policy</a><a href="/terms-conditions/">Terms and conditions</a>
+          </div>
+        </>
+      )}
+      {kind === 'sent' && (
+        <>
+          <p class="lead">Thank you. Your message is with us and we'll be in touch shortly.</p>
+          <a class="btn btn--line" href="/">Back to the home page</a>
+        </>
+      )}
+      {kind === 'post' && (
+        <>
+          <p class="todo">[Existing article text to be copied across. These five posts target the same searches as the main pages — decide whether to keep, merge or redirect them.]</p>
+          <p><a class="link" href="/blog/">All posts →</a></p>
+        </>
+      )}
     </div>
   </section>
 </Base>
