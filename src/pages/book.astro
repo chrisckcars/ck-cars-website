@@ -11,32 +11,83 @@ const themeParams = Object.fromEntries(
 );
 ---
 <Base title="Get a Quote / Book Now" description="Get an instant chauffeur quote and book online with CK Cars, Leicestershire.">
-  <section class="section" style="padding-bottom:2rem">
-    <div class="wrap narrow">
+  <section class="book-hero on-dark">
+    <img class="book-hero__img" src="/fleet/bmw-i7-m70-xdrive/rear-seats-wide.jpg" alt="" />
+    <div class="book-hero__shade"></div>
+    <div class="wrap book-hero__inner">
       <span class="eyebrow">Get a quote / Book now</span>
       <h1>Your journey, priced in seconds.</h1>
-      <p class="lead">Enter your journey for an instant quote. Book and pay online, or save the quote for later.</p>
-      <p class="small muted">Existing account client? <a href={clientLoginHref}>Log in to the client portal</a>.</p>
+      <p>Instant fixed price. Book and pay online, or save the quote for later.</p>
     </div>
   </section>
 
-  <section style="padding-bottom:4rem">
-    <div class="wrap narrow">
-      <iframe
-        id="cds-widget"
-        class="widget-frame"
-        title="CK Cars booking and quote"
-        data-src={widgetBase}
-        data-theme-light={themeParams.LIGHT}
-        data-theme-dark={themeParams.DARK}
-        allow="payment; geolocation"
-        loading="eager"
-      ></iframe>
-      <noscript><p><a href={widgetBase + themeParams.LIGHT}>Open the booking form</a></p></noscript>
-      <p class="small muted" style="margin-top:1rem">Form not showing? <a id="cds-open" href={widgetBase + themeParams.LIGHT} target="_blank" rel="noopener">Open the booking form in a new window</a>.</p>
-      <p class="small muted" style="margin-top:2rem">Prefer to talk? Call <a href={site.phoneHref}>{site.phone}</a> or email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  <section class="book">
+    <div class="wrap book__grid">
+      <div class="book__widget">
+        <div class="book__card">
+          <div class="book__loading" id="cds-loading">Loading the booking form…</div>
+          <iframe
+            id="cds-widget"
+            class="widget-frame"
+            title="CK Cars booking and quote"
+            data-src={widgetBase}
+            data-theme-light={themeParams.LIGHT}
+            data-theme-dark={themeParams.DARK}
+            allow="payment; geolocation"
+            loading="eager"
+          ></iframe>
+        </div>
+        <noscript><p><a href={widgetBase + themeParams.LIGHT}>Open the booking form</a></p></noscript>
+        <p class="small muted" style="margin-top:1rem">Form not showing? <a id="cds-open" href={widgetBase + themeParams.LIGHT} target="_blank" rel="noopener">Open the booking form in a new window</a>.</p>
+      </div>
+
+      <aside class="book__side">
+        <div class="panel">
+          <h3>Every booking includes</h3>
+          <ul class="book__list">
+            <li>A fixed price, agreed before you travel</li>
+            <li>Flight tracking on airport collections</li>
+            <li>One hour of free waiting after landing</li>
+            <li>DBS-checked, council-licensed chauffeurs</li>
+            <li>A car valeted before every journey</li>
+          </ul>
+          <p class="small" style="margin-top:1.5rem">Prefer to talk?</p>
+          <a class="btn btn--gold" href={site.phoneHref}>Call {site.phone}</a>
+          <a class="btn btn--line" href={`mailto:${site.email}`}>Email us</a>
+          <p class="small" style="margin:1.5rem 0 0">Account client? <a href={clientLoginHref} style="color:#fff">Log in to the client portal</a>.</p>
+        </div>
+        <img class="book__photo" src="/fleet/mercedes-benz-v-class-vip/front-three-quarter.jpg" alt="Mercedes-Benz V-Class VIP" loading="lazy" />
+      </aside>
     </div>
   </section>
+
+  <style>
+    .book-hero { position: relative; background: var(--ink); color: #fff; overflow: hidden; }
+    .book-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .book-hero__shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,15,17,.9) 0%, rgba(14,15,17,.55) 60%, rgba(14,15,17,.35) 100%); }
+    .book-hero__inner { position: relative; padding: 4.5rem 0 7rem; max-width: 1180px; }
+    .book-hero h1 { color: #fff; max-width: 640px; }
+    .book-hero p { color: #e3e0d8; max-width: 520px; font-size: 1.1rem; }
+    .book-hero .eyebrow { color: var(--silver); }
+    .book { padding: 0 0 5rem; }
+    .book__grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 2rem; align-items: start; margin-top: -4.5rem; position: relative; }
+    .book__card { position: relative; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--brand); box-shadow: 0 24px 60px rgba(0,0,0,.18); padding: 1.25rem; min-height: 760px; }
+    .book__loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: .95rem; letter-spacing: .04em; }
+    .book__card .widget-frame { position: relative; }
+    .book__side { display: grid; gap: 1.5rem; position: sticky; top: 100px; }
+    .book__side .panel { position: static; }
+    .book__list { list-style: none; padding: 0; margin: 1rem 0 0; }
+    .book__list li { padding: .55rem 0 .55rem 1.6rem; position: relative; border-bottom: 1px solid #2a2c31; font-size: .95rem; }
+    .book__list li::before { content: ''; position: absolute; left: 2px; top: 1rem; width: 10px; height: 5px; border-left: 1.5px solid #8ec5ad; border-bottom: 1.5px solid #8ec5ad; transform: rotate(-45deg); }
+    .book__photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    @media (max-width: 900px) {
+      .book__grid { grid-template-columns: 1fr; margin-top: -3rem; }
+      .book__side { position: static; }
+      .book__card { padding: .5rem; }
+      .book__photo { display: none; }
+      .book-hero__inner { padding: 3rem 0 5rem; }
+    }
+  </style>
 
   <!-- CDS resize script: lets the widget grow to fit, which fixes scrolling on phones -->
   <script is:inline src="https://www.cdserver1.com/Scripts/iframeResizer.min.js"></script>
@@ -50,6 +101,8 @@ const themeParams = Object.fromEntries(
         var t = theme === 'dark' ? 'DARK' : 'LIGHT';
         if (t === current) return;
         current = t;
+        var loading = document.getElementById('cds-loading');
+        if (loading) { loading.style.display = 'grid'; frame.addEventListener('load', function () { loading.style.display = 'none'; }, { once: true }); }
         frame.src = base + '&THEME=' + t + (frame.getAttribute(t === 'DARK' ? 'data-theme-dark' : 'data-theme-light') || '');
         var open = document.getElementById('cds-open');
         if (open) open.href = frame.src;
