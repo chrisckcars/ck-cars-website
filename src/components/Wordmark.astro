@@ -1,9 +1,21 @@
 ---
-// Text wordmark used until the logo files arrive (light and dark versions).
-// When they do: put them in public/brand/ and swap this for <img> tags.
-const { href = '/' } = Astro.props;
+// Logo. variant 'header': CK monogram + name (swaps with light/dark mode).
+// variant 'full': full logo with tagline, for always-dark areas (footer).
+// alwaysDark: use the dark-background version regardless of theme (menu overlay).
+const { href = '/', variant = 'header', alwaysDark = false } = Astro.props;
 ---
-<a href={href} class="wordmark" aria-label="CK Cars — home">
-  <span class="wordmark__name">CK CARS</span>
-  <span class="wordmark__sub">Executive Chauffeurs</span>
-</a>
+{variant === 'full' ? (
+  <a href={href} class="logo-full" aria-label="CK Cars — home">
+    <img src="/brand/logo-dark.png" alt="CK Cars — Discreet. Punctual. Immaculate." width="140" height="214" />
+  </a>
+) : (
+  <a href={href} class="wordmark" aria-label="CK Cars — home">
+    {alwaysDark
+      ? <img class="wordmark__mono" src="/brand/monogram-dark.png" alt="" width="34" height="48" />
+      : <>
+          <img class="wordmark__mono logo-for-light" src="/brand/monogram-light.png" alt="" width="34" height="48" />
+          <img class="wordmark__mono logo-for-dark" src="/brand/monogram-dark.png" alt="" width="34" height="48" />
+        </>}
+    <span class="wordmark__name">CK CARS</span>
+  </a>
+)}

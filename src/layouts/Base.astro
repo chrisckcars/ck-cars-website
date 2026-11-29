@@ -30,6 +30,9 @@ const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : null;
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/brand/monogram-light.png" media="(prefers-color-scheme: light)" />
+    <link rel="icon" type="image/png" href="/brand/monogram-dark.png" media="(prefers-color-scheme: dark)" />
+    <meta property="og:image" content={new URL('/brand/logo-dark.png', site.url).href} />
     {(noindex || site.preview) && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -46,6 +49,7 @@ const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : null;
       url: site.url,
       telephone: site.phone,
       email: site.email,
+      logo: new URL('/brand/logo-light.png', site.url).href,
       address: { '@type': 'PostalAddress', addressLocality: 'Coalville', addressRegion: 'Leicestershire', addressCountry: 'GB' },
       areaServed: ['Leicestershire', 'Derbyshire', 'East Midlands'],
     })} />
@@ -75,7 +79,7 @@ const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : null;
     <div class="overlay" id="site-menu" role="dialog" aria-modal="true" aria-label="Site menu" inert>
       <div class="wrap overlay__top">
         <button class="overlay__close" type="button" data-menu-close><span aria-hidden="true">×</span><span class="overlay__close-label">Close</span><span class="visually-hidden">Close menu</span></button>
-        <Wordmark />
+        <Wordmark alwaysDark />
         <span></span>
       </div>
       <div class="wrap overlay__body">
@@ -117,7 +121,7 @@ const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : null;
     <footer class="footer">
       <div class="wrap footer__grid">
         <div>
-          <Wordmark />
+          <Wordmark variant="full" />
           <p>{site.area}</p>
           <p class="small">{site.licence}</p>
         </div>
@@ -146,7 +150,7 @@ const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : null;
         </div>
       </div>
       <div class="wrap footer__legal">
-        <span>© {year} {site.legalName}{site.companyNumber && ` · Company no. ${site.companyNumber}`}</span>
+        <span>© {year} {site.legalName} · Registered in England and Wales no. {site.companyNumber}</span>
         <span><a href="/privacy-policy/">Privacy</a> · <a href="/cookie-policy/">Cookies</a> · <a href="/terms-conditions/">Terms</a> · <a href="/legal/">Company details</a></span>
       </div>
     </footer>

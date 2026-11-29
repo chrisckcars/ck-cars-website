@@ -40,9 +40,12 @@ const isLegal = kind === 'legal' || kind === 'company';
           <dl class="spec" style="font-size:1rem">
             <dt>Company</dt><dd>{site.legalName}</dd>
             <dt>Trading as</dt><dd>CK Cars</dd>
-            <dt>Company number</dt><dd>{site.companyNumber || <span class="todo">[to add]</span>}</dd>
-            <dt>Registered office</dt><dd>{site.registeredOffice || <span class="todo">[to add]</span>}</dd>
-            <dt>Licence</dt><dd>{site.licence}</dd>
+            <dt>Registered in</dt><dd>England and Wales</dd>
+            <dt>Company number</dt><dd>{site.companyNumber}</dd>
+            <dt>Registered office</dt><dd>{site.registeredOffice}</dd>
+            <dt>Operator licence</dt><dd>{site.licence}</dd>
+            <dt>Operating centre</dt><dd>{site.operatingCentre}</dd>
+            <dt>Payment</dt><dd>{site.payment}</dd>
             <dt>Contact</dt><dd>{site.phone} · {site.email}</dd>
           </dl>
           <div class="linklist" style="margin-top:2rem">

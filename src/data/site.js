@@ -6,14 +6,17 @@ export const site = {
   phone: '01530 542123',
   phoneHref: 'tel:+441530542123',
   email: 'info@ck-cars.co.uk',
-  // TODO: add the WhatsApp number in international format without + or spaces, e.g. '447700900123'
-  whatsapp: '',
+  // WhatsApp: international format, no + or spaces
+  whatsapp: '441530542123',
   address: 'Coalville, Leicestershire',
   area: 'Based in Coalville. We cover Leicestershire and the East Midlands, and travel UK-wide for airport transfers and events.',
   licence: 'Licensed operator with North West Leicestershire District Council (PHO5)',
-  // TODO: company number and registered office for the footer and legal page
-  companyNumber: '',
-  registeredOffice: '',
+  companyNumber: '14977425',
+  registeredOffice: 'Lonsdale House, High Street, Lutterworth, Leicestershire, LE17 4AD',
+  operatingCentre: '20 Wyggeston Road, Coalville, Leicestershire, LE67 3RE',
+  payment: 'Card or bank transfer. Corporate account facilities available, subject to status.',
+  airportWaiting: 'One hour of free waiting after landing. Your chauffeur enters the arrivals hall 20–40 minutes after landing, depending on the airport.',
+  vetting: 'Every chauffeur holds a full enhanced DBS check and is licensed by North West Leicestershire District Council.',
   url: 'https://www.ck-cars.co.uk',
   // PREVIEW: keeps search engines out of the test site. Set to false at launch.
   preview: true,
@@ -22,9 +25,15 @@ export const site = {
   cds: {
     widgetUrl:
       'https://cds-dogmatix.com/?CDSAPIKEY=d072d19b-bd16-47c7-a34d-dba5e2993b42&GUID=18acdf06-3e6b-4010-852e-bb31a8dca3ac',
-    params: { COLOR: 'B8955A', PCOLOR: 'B8955A', EDGES: 'HARD', FONTSIZE: 'MEDIUM', RESIZE: 'TRUE' },
-    // TODO: CDS client portal link for existing account clients
-    clientPortalUrl: '',
+    // Shared settings. FONTSIZE MEDIUM stops iPhones zooming in on fields.
+    params: { EDGES: 'HARD', FONTSIZE: 'MEDIUM', RESIZE: 'TRUE' },
+    // Colours per theme, matched to the site (hex without #). COLOR = buttons/highlights, PCOLOR = price label.
+    // Light uses the deeper gold so white button text stays readable; dark uses the site's button gold.
+    themes: {
+      LIGHT: { COLOR: '8A6A35', PCOLOR: '8A6A35' },
+      DARK: { COLOR: 'B8955A', PCOLOR: 'CFAE74' },
+    },
+    clientPortalUrl: 'https://www.cdserver1.com/clientportal2/login.aspx?ID=231',
   },
 
   // Contact form endpoint (Lambda + SES behind CloudFront). Only works on the CloudFront site.

@@ -15,11 +15,11 @@ When you book, we take your flight number. That's all we need — there's no nee
 
 ## While you're in the air
 
-We track your flight in real time. If you land early, your chauffeur is already there. If you're delayed, we adjust your collection time to match.
+We track your flight in real time. If you land early, your chauffeur is already there. If you're delayed, we adjust your collection time to match. You also get one hour of free waiting after landing.
 
 ## When you land
 
-Your chauffeur waits in the arrivals hall with a name board. They'll help with your luggage and walk you to the car, which will be valeted and at a comfortable temperature.
+Your chauffeur enters the arrivals hall 20–40 minutes after you land, depending on the airport, and waits with a name board. They'll help with your luggage and walk you to the car, which will be valeted and at a comfortable temperature.
 
 ## The journey home
 

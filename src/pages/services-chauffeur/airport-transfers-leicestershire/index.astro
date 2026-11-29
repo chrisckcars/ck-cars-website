@@ -2,6 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import Hero from '../../../components/Hero.astro';
 import { towns, airports, airportBase, airportCodes } from '../../../data/locations.js';
+import { site } from '../../../data/site.js';
 
 // The airports named in the brief, in order. Other route pages stay live for Google.
 const main = ['East Midlands', 'Birmingham', 'London Luton', 'Manchester', 'London Heathrow', 'London Gatwick', 'London City',
@@ -22,7 +23,7 @@ const others = airports.filter((a) => !main.includes(a.name));
     <div class="wrap grid grid--3">
       <div class="card"><h3>Meet and greet</h3><p>Your chauffeur waits in arrivals with a name board and takes your luggage to the car.</p></div>
       <div class="card"><h3>Flight tracking</h3><p>We follow your flight in real time. Land early or late, your chauffeur is there.</p></div>
-      <div class="card"><h3>Waiting time</h3><p>Time to clear passport control and collect bags is built in.</p><p class="todo small">[Confirm: free waiting time after landing, e.g. 45 minutes, and the charge after that]</p></div>
+      <div class="card"><h3>Waiting time</h3><p>{site.airportWaiting}</p></div>
     </div>
   </section>
 

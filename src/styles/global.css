@@ -93,11 +93,17 @@ p { margin: 0 0 1em; }
   .header .btn { padding: .65rem .9rem; }
 }
 
-/* Wordmark (until logo files arrive) */
-.wordmark { text-decoration: none; color: var(--heading); text-align: center; line-height: 1; }
-.wordmark__name { display: block; font-family: var(--serif); font-size: 1.7rem; font-weight: 600; letter-spacing: .28em; padding-left: .28em; }
-.wordmark__sub { display: block; font-size: .56rem; letter-spacing: .34em; text-transform: uppercase; color: var(--muted); margin-top: .3rem; padding-left: .34em; }
-.on-dark .wordmark, .footer .wordmark, .overlay .wordmark { color: #fff; }
+/* Logo */
+.wordmark { display: inline-flex; align-items: center; gap: .8rem; text-decoration: none; color: var(--heading); line-height: 1; }
+.wordmark__mono { height: 48px; width: auto; }
+.wordmark__name { font-family: var(--serif); font-size: 1.55rem; font-weight: 500; letter-spacing: .26em; }
+.logo-for-dark { display: none; }
+[data-theme='dark'] .logo-for-dark { display: block; }
+[data-theme='dark'] .logo-for-light { display: none; }
+.overlay .wordmark, .on-dark .wordmark { color: #fff; }
+.logo-full img { width: 140px; height: auto; }
+@media (max-width: 760px) { .wordmark__name { font-size: 1.15rem; letter-spacing: .2em; } .wordmark__mono { height: 40px; } .wordmark { gap: .55rem; } }
+@media (max-width: 380px) { .wordmark__name { display: none; } }
 
 /* Theme toggle */
 .theme-toggle { width: 40px; height: 40px; display: inline-grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--heading); cursor: pointer; transition: border-color .3s, color .3s; }
@@ -249,8 +255,7 @@ details p { margin-top: .75rem; }
 .footer h4 { color: #fff; font-family: var(--sans); font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; margin: 0 0 1.1rem; font-weight: 600; }
 .footer a { display: block; text-decoration: none; padding: .22rem 0; }
 .footer a:hover { color: #fff; }
-.footer .wordmark { text-align: left; display: inline-block; margin-bottom: 1.2rem; }
-.footer .wordmark__name, .footer .wordmark__sub { padding-left: 0; }
+.footer .logo-full { display: inline-block; margin-bottom: 1.4rem; }
 .footer__legal { border-top: 1px solid #25272b; margin-top: 3.5rem; padding-top: 1.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-size: .78rem; }
 .footer__legal a { display: inline; }
 
