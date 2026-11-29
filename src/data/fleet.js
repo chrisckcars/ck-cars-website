@@ -58,9 +58,11 @@ export const fleet = [
     notes: 'Long Range All-Wheel Drive. Fully electric. Diamond Black with a black and white premium interior. 19" Crossflow wheels.',
     summary: 'Fully electric and practical, with generous luggage space. A calm, efficient choice for airport runs and everyday executive travel.',
     highlights: ['Long Range All-Wheel Drive', '100% electric', 'Diamond Black with black and white premium interior', '19" Crossflow wheels'],
-    image: '/fleet/tesla-model-y-long-range-awd/rear-three-quarter.jpg',
+    image: '/fleet/tesla-model-y-long-range-awd/side-profile.jpg',
     gallery: [
-      { src: '/fleet/tesla-model-y-long-range-awd/rear-three-quarter.jpg', alt: 'Tesla Model Y in Diamond Black, rear three-quarter view' },
+      { src: '/fleet/tesla-model-y-long-range-awd/side-profile.jpg', alt: 'Tesla Model Y in Diamond Black, side profile' },
+      { src: '/fleet/tesla-model-y-long-range-awd/rear-three-quarter.jpg', alt: 'Tesla Model Y, rear three-quarter view' },
+      { src: '/fleet/tesla-model-y-long-range-awd/rear-cabin.jpg', alt: 'Tesla Model Y rear cabin in white premium interior' },
     ],
     status: 'live',
   },

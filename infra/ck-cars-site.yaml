@@ -9,7 +9,7 @@ Metadata:
   AWS::CloudFormation::Interface:
     ParameterGroups:
       - Label: { default: 'Contact form' }
-        Parameters: [EnquiryToEmail, EnquiryFromEmail, CreateSesIdentity, RateLimitPerHour]
+        Parameters: [EnquiryToEmail, EnquiryFromEmail, EnquiryFromName, CreateSesIdentity, SesDomain, RateLimitPerHour]
       - Label: { default: 'Deploys from GitHub' }
         Parameters: [GitHubRepo, GitHubRepoWithIds, CreateGitHubOIDCProvider]
       - Label: { default: 'Custom domain — leave blank until launch' }
@@ -24,6 +24,14 @@ Parameters:
     Type: String
     Default: info@ck-cars.co.uk
     Description: Address enquiries are sent from. Must be verified in SES.
+  EnquiryFromName:
+    Type: String
+    Default: CK Cars Website
+    Description: Name shown as the sender of enquiry emails.
+  SesDomain:
+    Type: String
+    Default: ck-cars.co.uk
+    Description: Domain to verify in SES with DKIM, so enquiry emails show as verified. Leave blank to skip.
   CreateSesIdentity:
     Type: String
     AllowedValues: ['true', 'false']
@@ -67,6 +75,7 @@ Conditions:
     - !Not [!Equals [!Ref CertificateArn, '']]
   CreateOIDC: !Equals [!Ref CreateGitHubOIDCProvider, 'true']
   CreateSes: !Equals [!Ref CreateSesIdentity, 'true']
+  HasSesDomain: !Not [!Equals [!Ref SesDomain, '']]
 
 Resources:
   # ---------- Website files: private bucket, only CloudFront can read ----------
@@ -177,6 +186,15 @@ Resources:
     Properties:
       EmailIdentity: !Ref EnquiryFromEmail
 
+  # Verifies the whole domain with DKIM. Add the three CNAME records from the Outputs tab at your DNS provider.
+  SesDomainIdentity:
+    Type: AWS::SES::EmailIdentity
+    Condition: HasSesDomain
+    Properties:
+      EmailIdentity: !Ref SesDomain
+      DkimSigningAttributes:
+        NextSigningKeyLength: RSA_2048_BIT
+
   ContactFunctionRole:
     Type: AWS::IAM::Role
     Properties:
@@ -219,6 +237,7 @@ Resources:
         Variables:
           TO_EMAIL: !Ref EnquiryToEmail
           FROM_EMAIL: !Ref EnquiryFromEmail
+          FROM_NAME: !Ref EnquiryFromName
           TABLE: !Ref RateLimitTable
           RATE_LIMIT_PER_HOUR: !Ref RateLimitPerHour
       Code:
@@ -293,7 +312,7 @@ Resources:
 
             try {
               await ses.send(new SendEmailCommand({
-                FromEmailAddress: process.env.FROM_EMAIL,
+                FromEmailAddress: process.env.FROM_NAME ? `"${process.env.FROM_NAME}" <${process.env.FROM_EMAIL}>` : process.env.FROM_EMAIL,
                 Destination: { ToAddresses: [process.env.TO_EMAIL] },
                 ReplyToAddresses: [email],
                 Content: { Simple: { Subject: { Data: `Website enquiry (${type}): ${name}` }, Body: { Text: { Data: text } } } },
@@ -454,3 +473,15 @@ Outputs:
   Region:
     Description: GitHub variable AWS_REGION
     Value: !Ref AWS::Region
+  DkimRecord1:
+    Condition: HasSesDomain
+    Description: 'DNS record 1 (CNAME): name -> value'
+    Value: !Sub '${SesDomainIdentity.DkimDNSTokenName1} -> ${SesDomainIdentity.DkimDNSTokenValue1}'
+  DkimRecord2:
+    Condition: HasSesDomain
+    Description: 'DNS record 2 (CNAME): name -> value'
+    Value: !Sub '${SesDomainIdentity.DkimDNSTokenName2} -> ${SesDomainIdentity.DkimDNSTokenValue2}'
+  DkimRecord3:
+    Condition: HasSesDomain
+    Description: 'DNS record 3 (CNAME): name -> value'
+    Value: !Sub '${SesDomainIdentity.DkimDNSTokenName3} -> ${SesDomainIdentity.DkimDNSTokenValue3}'

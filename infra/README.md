@@ -52,7 +52,7 @@ The stack asked SES to verify `info@ck-cars.co.uk`. Open that inbox, find the em
 1. **Certificate**: switch the console region to **US East (N. Virginia)** → Certificate Manager → Request → public certificate for `ck-cars.co.uk` and `www.ck-cars.co.uk`, DNS validation. Add the two CNAME records it shows at your DNS provider. Wait for **Issued**, copy the ARN.
 2. **Update the stack** (back in London): CloudFormation → ck-cars-site → Update → Use current template → fill in DomainName `www.ck-cars.co.uk`, ApexDomainName `ck-cars.co.uk`, CertificateArn.
 3. **DNS**: point `www` (CNAME) and the bare domain (ALIAS/ANAME, or Route 53 alias) at the **CloudFrontDomain** output.
-4. **SES for real**: verify the whole domain in SES (adds DKIM records to DNS) and request **production access** (SES → Account dashboard). Takes about a day.
+4. **SES**: the stack verifies ck-cars.co.uk for email — add the three DkimRecord CNAMEs from the Outputs tab at your DNS provider (can be done any time, and stops the "unverified sender" warning).
 5. In `src/data/site.js` set `preview: false` so Google can index the site.
 6. Delete the Amplify app — it's no longer needed.
 7. Keep the old hosting until the new site is tested, then cancel it.
