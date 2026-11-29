@@ -1,6 +1,6 @@
 ---
 import Placeholder from './Placeholder.astro';
-import { bookHref } from '../data/site.js';
+import { site, bookHref } from '../data/site.js';
 // image / videoSrc: real media. If neither is given, a labelled placeholder shows (photoLabel).
 const {
   title, sub, eyebrow, crumbs = [], tall = false, image, videoSrc, slides = [],
@@ -32,8 +32,8 @@ const four = slides.length > 1 ? [0, 1, 2, 3].map((i) => slides[i % slides.lengt
       {sub && <p>{sub}</p>}
       {actions && (
         <div class="hero__actions">
-          <a class="btn btn--gold" href={bookHref}>Get a quote</a>
-          <a class="btn btn--line" href={bookHref}>Book now</a>
+          <a class="btn btn--gold" href={bookHref}>Get a quote / Book now</a>
+          <a class="btn btn--line" href={site.phoneHref}>Call {site.phone}</a>
         </div>
       )}
     </div>
