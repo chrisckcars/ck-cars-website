@@ -77,13 +77,13 @@ const extraShots = v.slug === 'mercedes-benz-v-class-vip' ? ['Starlight headline
     </div>
   </section>
 
-  {v.videos && v.videos.length > 1 && (
+  {(v.films || (v.videos && v.videos.length > 1)) && (
     <section class="section section--alt">
       <div class="wrap">
         <span class="eyebrow">Film</span>
         <h2>Take a closer look</h2>
         <div class="grid grid--2" style="margin-top:1.5rem">
-          {v.videos.map((vid) => (
+          {(v.films || v.videos).map((vid) => (
             <figure style="margin:0">
               <video controls muted playsinline preload="none" poster={vid.poster} style="width:100%;aspect-ratio:16/9;background:#000">
                 <source src={vid.src} type="video/mp4" />
