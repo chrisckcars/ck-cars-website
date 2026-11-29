@@ -11,7 +11,7 @@ const platforms = Object.values(site.reviews).filter((p) => p.url);
         : <p class="review-card__score muted small">Reviews from our clients</p>}
       <div class="review-card__links">
         <a class="link" href={p.url} target="_blank" rel="noopener">Read our reviews →</a>
-        {p.leave && <a class="link" href={p.leave} target="_blank" rel="noopener">Leave a review</a>}
+        {p.leave && p.leave !== p.url && <a class="link" href={p.leave} target="_blank" rel="noopener">Leave a review</a>}
       </div>
     </div>
   ))}
