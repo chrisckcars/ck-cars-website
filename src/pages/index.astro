@@ -3,12 +3,13 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import FleetGrid from '../components/FleetGrid.astro';
 import Placeholder from '../components/Placeholder.astro';
+import { site } from '../data/site.js';
 
 const services = [
-  { title: 'Corporate travel', text: 'Accounts, invoicing and one point of contact for your travellers.', href: '/corporate-travel/', photo: 'Chauffeur opening a rear door' },
+  { title: 'Corporate travel', text: 'Accounts, invoicing and one point of contact for your travellers.', href: '/corporate-travel/', photo: 'Chauffeur opening a rear door', img: '/fleet/mercedes-benz-s580e/rear-cabin.jpg', alt: 'Mercedes-Benz S580e rear cabin' },
   { title: 'Airport transfers', text: 'Flights tracked. Met in arrivals. Every major UK airport.', href: '/services-chauffeur/airport-transfers-leicestershire/', photo: 'Airport meet and greet with name board' },
-  { title: 'Events', text: 'Royal Ascot, supercar meets and VIP days, with several cars if needed.', href: '/events/', photo: 'Event arrival' },
-  { title: 'Weddings', text: 'A bespoke wedding car, planned around your day.', href: '/weddings/', photo: 'Wedding car with ribbons' },
+  { title: 'Events', text: 'Royal Ascot, supercar meets and VIP days, with several cars if needed.', href: '/events/', photo: 'Event arrival', img: '/fleet/ford-tourneo-custom/front-three-quarter.jpg', alt: 'Ford Tourneo Custom group vehicle' },
+  { title: 'Weddings', text: 'A bespoke wedding car, planned around your day.', href: '/weddings/', photo: 'Wedding car with ribbons', img: '/fleet/ford-tourneo-custom/church.jpg', alt: 'CK Cars vehicle outside a church' },
 ];
 ---
 <Base description="Executive chauffeurs in Leicestershire and the Midlands. Corporate travel, airport transfers, events and weddings. Flagship cars, fixed prices.">
@@ -17,6 +18,8 @@ const services = [
     eyebrow="Leicestershire · The Midlands · UK-wide"
     title="Executive travel, quietly done well."
     sub="Flagship cars. Vetted chauffeurs. Fixed prices, agreed before you travel."
+    videoSrc={site.heroVideo}
+    image="/fleet/ford-tourneo-custom/church.jpg"
     photoLabel="Home hero: BMW i7 or S-Class in a premium setting (landscape, wide)"
   />
 
@@ -29,7 +32,7 @@ const services = [
       <div class="grid grid--4">
         {services.map((s) => (
           <a class="card card--service" href={s.href} style="text-decoration:none">
-            <Placeholder label={s.photo} />
+            {s.img ? <img src={s.img} alt={s.alt} loading="lazy" style="aspect-ratio:4/3;width:100%;object-fit:cover" /> : <Placeholder label={s.photo} />}
             <div class="card__body">
               <h3>{s.title}</h3>
               <p>{s.text}</p>

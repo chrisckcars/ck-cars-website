@@ -12,6 +12,8 @@ export const fleet = [
     notes: 'Fully electric. Rear theatre screen. Swarovski crystal exterior lights.',
     summary: 'Our flagship. Fully electric, near-silent and beautifully finished, with a rear theatre screen for the journey.',
     highlights: ['100% electric — zero tailpipe emissions', 'Rear theatre screen', 'Swarovski crystal exterior lights', 'Quiet, refined cabin'],
+    // TEMPORARY: photo borrowed from the old site — save a copy into public/fleet/ before the old hosting is cancelled.
+    image: 'https://www.ck-cars.co.uk/wp-content/uploads/2026/06/IMG_6717.jpeg',
     status: 'live',
   },
   {
@@ -24,6 +26,11 @@ export const fleet = [
     notes: 'Plug-in hybrid. Classic S-Class comfort.',
     summary: 'The benchmark executive saloon. Silent electric running in town and classic S-Class comfort on the motorway.',
     highlights: ['Plug-in hybrid — silent electric running in town', 'Classic S-Class rear comfort', 'Ideal for corporate travel'],
+    image: '/fleet/mercedes-benz-s580e/rear-cabin.jpg',
+    gallery: [
+      { src: '/fleet/mercedes-benz-s580e/rear-cabin.jpg', alt: 'Mercedes-Benz S580e rear cabin in cream leather' },
+      { src: '/fleet/mercedes-benz-s580e/front-cabin.jpg', alt: 'Mercedes-Benz S580e front cabin and dashboard' },
+    ],
     status: 'live',
   },
   {
@@ -36,6 +43,8 @@ export const fleet = [
     notes: 'Starlight headliner. Conference seating.',
     summary: 'Room for six, with conference seating and a starlight headliner. Ideal when the group should arrive together.',
     highlights: ['Starlight headliner', 'Conference seating', 'Up to 6 passengers and 6 cases'],
+    // TEMPORARY: photo borrowed from the old site — save a copy into public/fleet/ before the old hosting is cancelled.
+    image: 'https://www.ck-cars.co.uk/wp-content/uploads/2026/06/IMG_9331-1.jpeg',
     status: 'live',
   },
   {
@@ -49,6 +58,10 @@ export const fleet = [
     notes: 'Long Range All-Wheel Drive. Fully electric. Diamond Black with a black and white premium interior. 19" Crossflow wheels.',
     summary: 'Fully electric and practical, with generous luggage space. A calm, efficient choice for airport runs and everyday executive travel.',
     highlights: ['Long Range All-Wheel Drive', '100% electric', 'Diamond Black with black and white premium interior', '19" Crossflow wheels'],
+    image: '/fleet/tesla-model-y-long-range-awd/rear-three-quarter.jpg',
+    gallery: [
+      { src: '/fleet/tesla-model-y-long-range-awd/rear-three-quarter.jpg', alt: 'Tesla Model Y in Diamond Black, rear three-quarter view' },
+    ],
     status: 'live',
   },
   {
@@ -61,6 +74,12 @@ export const fleet = [
     notes: 'Our newest group vehicle.',
     summary: 'Our newest group vehicle. Eight seats and room for everyone’s luggage.',
     highlights: ['Up to 8 passengers', '8 cases plus carry-on', 'Our newest group vehicle'],
+    image: '/fleet/ford-tourneo-custom/front-three-quarter.jpg',
+    gallery: [
+      { src: '/fleet/ford-tourneo-custom/front-three-quarter.jpg', alt: 'Ford Tourneo Custom in black, front three-quarter view' },
+      { src: '/fleet/ford-tourneo-custom/church.jpg', alt: 'Ford Tourneo Custom outside a church at sunset' },
+      { src: '/fleet/ford-tourneo-custom/front.jpg', alt: 'Ford Tourneo Custom, front view' },
+    ],
     status: 'live',
   },
   {
@@ -73,6 +92,8 @@ export const fleet = [
     notes: 'A second eight-seater, so larger parties can travel together.',
     summary: 'A second eight-seater, so larger parties and multi-vehicle events can travel together.',
     highlights: ['Up to 8 passengers', '8 cases plus carry-on'],
+    // TEMPORARY: photo borrowed from the old site — save a copy into public/fleet/ before the old hosting is cancelled.
+    image: 'https://www.ck-cars.co.uk/wp-content/uploads/2026/06/f6ba5c35-1805-4e34-93d1-676cfab8609c-1.jpeg',
     status: 'live',
   },
   {

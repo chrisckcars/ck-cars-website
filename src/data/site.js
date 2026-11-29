@@ -36,6 +36,10 @@ export const site = {
     clientPortalUrl: 'https://www.cdserver1.com/clientportal2/login.aspx?ID=231',
   },
 
+  // TEMPORARY: drone film borrowed from the old site. Save a copy into public/media/ before the old hosting is cancelled
+  // (a reshoot with the blue i7 is planned).
+  heroVideo: 'https://www.ck-cars.co.uk/wp-content/uploads/2024/10/CK-Cars-Drone.mp4',
+
   // Contact form endpoint (Lambda + SES behind CloudFront). Only works on the CloudFront site.
   formEndpoint: '/api/contact',
 };
