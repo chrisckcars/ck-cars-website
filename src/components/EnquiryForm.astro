@@ -3,6 +3,7 @@
 // Spam protection: hidden "honeypot" field, a minimum fill time, and a per-visitor rate limit in Lambda.
 import { site } from '../data/site.js';
 const { type = 'General', id = 'enquiry' } = Astro.props;
+const today = new Date().toISOString().slice(0, 10);
 ---
 <form class="form" id={id} action={site.formEndpoint} method="post" data-enquiry novalidate>
   <input type="hidden" name="type" value={type} />
@@ -18,9 +19,9 @@ const { type = 'General', id = 'enquiry' } = Astro.props;
   <div class="form__row">
     <label>Phone<input type="tel" name="phone" autocomplete="tel" maxlength="40" /></label>
     {type === 'Corporate' && <label>Company<input type="text" name="company" autocomplete="organization" maxlength="120" /></label>}
-    {type === 'Wedding' && <label>Wedding date<input type="date" name="date" /></label>}
-    {type === 'Events' && <label>Event and date<input type="text" name="date" maxlength="120" placeholder="e.g. Royal Ascot, 17 June" /></label>}
-    {type === 'General' && <label>Date of travel<input type="text" name="date" maxlength="120" placeholder="If you have one" /></label>}
+    {type === 'Wedding' && <label>Wedding date<input type="date" name="date" min={today} /></label>}
+    {type === 'Events' && <label>Event date<input type="date" name="date" min={today} /></label>}
+    {type === 'General' && <label>Date of travel<input type="date" name="date" min={today} /></label>}
   </div>
   {type === 'Wedding' && (
     <div class="form__row">
@@ -28,6 +29,7 @@ const { type = 'General', id = 'enquiry' } = Astro.props;
       <label>Cars needed<input type="text" name="vehicles" maxlength="120" placeholder="e.g. bride car + guest vehicle" /></label>
     </div>
   )}
+  {type === 'Events' && <label>Event<input type="text" name="venue" maxlength="200" placeholder="e.g. Royal Ascot" /></label>}
   {(type === 'Events' || type === 'Corporate') && (
     <label>Passengers and vehicles<input type="text" name="vehicles" maxlength="120" placeholder="e.g. 12 guests, 3 cars" /></label>
   )}
@@ -38,6 +40,9 @@ const { type = 'General', id = 'enquiry' } = Astro.props;
 </form>
 
 <script>
+  document.querySelectorAll<HTMLInputElement>('[data-enquiry] input[type="date"]').forEach((el) =>
+    el.addEventListener('click', () => { try { el.showPicker(); } catch {} }),
+  );
   document.querySelectorAll<HTMLFormElement>('[data-enquiry]').forEach((form) => {
     const ts = form.querySelector<HTMLInputElement>('input[name="ts"]')!;
     ts.value = String(Date.now());
@@ -48,7 +53,12 @@ const { type = 'General', id = 'enquiry' } = Astro.props;
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!form.checkValidity()) { form.reportValidity(); return; }
-      const body = new URLSearchParams(new FormData(form) as any).toString();
+      const data = new FormData(form);
+      // Send dates in UK format (dd.mm.yy) rather than the browser's yyyy-mm-dd
+      const d = String(data.get('date') || '');
+      const m = d.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (m) data.set('date', `${m[3]}.${m[2]}.${m[1].slice(2)}`);
+      const body = new URLSearchParams(data as any).toString();
       button.disabled = true;
       show('busy', 'Sending…');
       try {

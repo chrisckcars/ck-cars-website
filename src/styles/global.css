@@ -286,3 +286,5 @@ details p { margin-top: .75rem; }
 .prose li { margin: .35rem 0; }
 .prose a { color: var(--accent); }
 .prose > :first-child { margin-top: 0; }
+.form input[type='date'] { min-height: 3.1rem; cursor: pointer; }
+[data-theme='dark'] .form input[type='date']::-webkit-calendar-picker-indicator { filter: invert(1); }
