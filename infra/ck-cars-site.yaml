@@ -11,7 +11,7 @@ Metadata:
       - Label: { default: 'Contact form' }
         Parameters: [EnquiryToEmail, EnquiryFromEmail, CreateSesIdentity, RateLimitPerHour]
       - Label: { default: 'Deploys from GitHub' }
-        Parameters: [GitHubRepo, CreateGitHubOIDCProvider]
+        Parameters: [GitHubRepo, GitHubRepoWithIds, CreateGitHubOIDCProvider]
       - Label: { default: 'Custom domain — leave blank until launch' }
         Parameters: [DomainName, ApexDomainName, CertificateArn]
 
@@ -38,6 +38,10 @@ Parameters:
     Type: String
     Default: chrisckcars/ck-cars-website
     Description: owner/repo allowed to deploy (main branch only).
+  GitHubRepoWithIds:
+    Type: String
+    Default: chrisckcars@362062757/ck-cars-website@1474753495
+    Description: The same repo as GitHub now identifies it, with owner and repo ID numbers (owner@id/repo@id).
   CreateGitHubOIDCProvider:
     Type: String
     AllowedValues: ['true', 'false']
@@ -413,7 +417,9 @@ Resources:
             Condition:
               StringEquals:
                 token.actions.githubusercontent.com:aud: sts.amazonaws.com
-                token.actions.githubusercontent.com:sub: !Sub 'repo:${GitHubRepo}:ref:refs/heads/main'
+                token.actions.githubusercontent.com:sub:
+                  - !Sub 'repo:${GitHubRepo}:ref:refs/heads/main'
+                  - !Sub 'repo:${GitHubRepoWithIds}:ref:refs/heads/main'
       Policies:
         - PolicyName: deploy-site
           PolicyDocument:
