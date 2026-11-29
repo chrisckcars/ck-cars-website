@@ -28,10 +28,10 @@ export const site = {
     // Shared settings. FONTSIZE MEDIUM stops iPhones zooming in on fields.
     params: { EDGES: 'HARD', FONTSIZE: 'MEDIUM', RESIZE: 'TRUE' },
     // Colours per theme, matched to the site (hex without #). COLOR = buttons/highlights, PCOLOR = price label.
-    // Light uses the deeper gold so white button text stays readable; dark uses the site's button gold.
+    // Logo green for buttons in both modes (white text stays readable); prices in the site's accent green.
     themes: {
-      LIGHT: { COLOR: '8A6A35', PCOLOR: '8A6A35' },
-      DARK: { COLOR: 'B8955A', PCOLOR: 'CFAE74' },
+      LIGHT: { COLOR: '2D6A54', PCOLOR: '24584A' },
+      DARK: { COLOR: '2D6A54', PCOLOR: '8EC5AD' },
     },
     clientPortalUrl: 'https://www.cdserver1.com/clientportal2/login.aspx?ID=231',
   },
