@@ -4,6 +4,12 @@
 import { site } from '../data/site.js';
 const { type = 'General', id = 'enquiry' } = Astro.props;
 const today = new Date().toISOString().slice(0, 10);
+const placeholder = {
+  Corporate: 'For an account: roughly how often you travel and who will book. For a booking: date, pick-up, destination, passengers and any flight number.',
+  Wedding: 'Times, number of guests, and anything special you have in mind.',
+  Events: 'Pick-up location, timings and anything else we should know.',
+  General: 'Pick-up, destination, number of passengers and any flight number.',
+}[type];
 ---
 <form class="form" id={id} action={site.formEndpoint} method="post" data-enquiry novalidate>
   <input type="hidden" name="type" value={type} />
@@ -30,10 +36,21 @@ const today = new Date().toISOString().slice(0, 10);
     </div>
   )}
   {type === 'Events' && <label>Event<input type="text" name="venue" maxlength="200" placeholder="e.g. Royal Ascot" /></label>}
-  {(type === 'Events' || type === 'Corporate') && (
+  {type === 'Corporate' && (
+    <label>What would you like to do?
+      <select name="reason" required>
+        <option value="">Please choose…</option>
+        <option>Open an account for future bookings</option>
+        <option>Make a booking now</option>
+        <option>Get a quote</option>
+        <option>General enquiry</option>
+      </select>
+    </label>
+  )}
+  {type === 'Events' && (
     <label>Passengers and vehicles<input type="text" name="vehicles" maxlength="120" placeholder="e.g. 12 guests, 3 cars" /></label>
   )}
-  <label>Message<textarea name="message" rows="5" required maxlength="5000"></textarea></label>
+  <label>Message<textarea name="message" rows="5" required maxlength="5000" placeholder={placeholder}></textarea></label>
   <p class="small muted">We'll only use your details to reply to your enquiry. See our <a href="/privacy-policy/">privacy policy</a>.</p>
   <div><button class="btn btn--gold" type="submit">Send enquiry</button></div>
   <div class="form__status" role="status" aria-live="polite" hidden></div>
@@ -54,6 +71,8 @@ const today = new Date().toISOString().slice(0, 10);
       e.preventDefault();
       if (!form.checkValidity()) { form.reportValidity(); return; }
       const data = new FormData(form);
+      const reason = String(data.get('reason') || '');
+      if (reason) { data.set('message', `Request: ${reason}\n\n${data.get('message') || ''}`); data.delete('reason'); }
       // Send dates in UK format (dd.mm.yy) rather than the browser's yyyy-mm-dd
       const d = String(data.get('date') || '');
       const m = d.match(/^(\d{4})-(\d{2})-(\d{2})$/);
