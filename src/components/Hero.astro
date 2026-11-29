@@ -3,12 +3,18 @@ import Placeholder from './Placeholder.astro';
 import { bookHref } from '../data/site.js';
 // image / videoSrc: real media. If neither is given, a labelled placeholder shows (photoLabel).
 const {
-  title, sub, eyebrow, crumbs = [], tall = false, image, videoSrc,
+  title, sub, eyebrow, crumbs = [], tall = false, image, videoSrc, slides = [],
   photoLabel = 'Page header image (landscape, wide)', actions = true,
 } = Astro.props;
+// Slideshow uses exactly 4 slots (repeats photos if fewer)
+const four = slides.length > 1 ? [0, 1, 2, 3].map((i) => slides[i % slides.length]) : [];
 ---
 <section class={tall ? 'hero hero--tall' : 'hero'}>
-  {videoSrc
+  {four.length
+    ? <div class="hero__slides" aria-hidden="true">
+        {four.map((src, i) => <img class="hero__media hero__slide" src={src} alt="" loading={i === 0 ? 'eager' : 'lazy'} style={`--i:${i}`} />)}
+      </div>
+    : videoSrc
     ? <video class="hero__media" autoplay muted loop playsinline poster={image}><source src={videoSrc} type="video/mp4" /></video>
     : image
       ? <img class="hero__media" src={image} alt="" />

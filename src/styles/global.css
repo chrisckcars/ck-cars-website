@@ -288,3 +288,16 @@ details p { margin-top: .75rem; }
 .prose > :first-child { margin-top: 0; }
 .form input[type='date'] { min-height: 3.1rem; cursor: pointer; }
 [data-theme='dark'] .form input[type='date']::-webkit-calendar-picker-indicator { filter: invert(1); }
+
+/* Hero slideshow: 4 photos crossfade with a slow zoom (24s loop). Reduced motion shows the first photo still. */
+.hero__slides { position: absolute; inset: 0; }
+.hero__slide { opacity: 0; animation: heroSlide 24s linear infinite; animation-delay: calc(var(--i) * 6s - 1s); will-change: opacity, transform; }
+.hero__slide:first-child { opacity: 1; }
+@keyframes heroSlide {
+  0% { opacity: 0; transform: scale(1.02); }
+  5% { opacity: 1; }
+  25% { opacity: 1; }
+  30% { opacity: 0; transform: scale(1.1); }
+  100% { opacity: 0; transform: scale(1.1); }
+}
+@media (prefers-reduced-motion: reduce) { .hero__slide { animation: none !important; } .hero__slide:not(:first-child) { display: none; } }
