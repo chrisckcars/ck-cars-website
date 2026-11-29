@@ -147,6 +147,7 @@ const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : null;
           <a href={`mailto:${site.email}`}>{site.email}</a>
           {wa && <a href={wa}>WhatsApp</a>}
           <a href={bookHref}>Get a quote / Book now</a>
+          {Object.values(site.reviews).filter((p) => p.url).map((p) => <a href={p.url} target="_blank" rel="noopener">{p.label} reviews</a>)}
         </div>
       </div>
       <div class="wrap footer__legal">

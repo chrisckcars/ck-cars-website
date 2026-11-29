@@ -40,6 +40,14 @@ export const site = {
   heroVideo: '/media/ck-cars-drone.mp4',
   heroPoster: '/media/ck-cars-drone-poster.jpg',
 
+  // Review platforms. Leave a url empty to hide that platform.
+  reviews: {
+    trustpilot: { label: 'Trustpilot', score: '4.6', count: 42, url: 'https://uk.trustpilot.com/review/ck-cars.co.uk', leave: 'https://uk.trustpilot.com/evaluate/ck-cars.co.uk' },
+    google: { label: 'Google', url: 'https://g.page/r/CdvtvIXvizxEEAE', leave: 'https://g.page/r/CdvtvIXvizxEEAE/review' },
+    // TODO: Facebook page link
+    facebook: { label: 'Facebook', url: '', leave: '' },
+  },
+
   // Contact form endpoint (Lambda + SES behind CloudFront). Only works on the CloudFront site.
   formEndpoint: '/api/contact',
 };

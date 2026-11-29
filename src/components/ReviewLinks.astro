@@ -1,0 +1,24 @@
+---
+import { site } from '../data/site.js';
+const platforms = Object.values(site.reviews).filter((p) => p.url);
+---
+<div class="reviews">
+  {platforms.map((p) => (
+    <div class="card review-card">
+      <span class="eyebrow">{p.label}</span>
+      {p.score
+        ? <p class="review-card__score"><span class="review-card__stars" aria-hidden="true">★</span> <strong>{p.score}</strong> / 5 <span class="muted small">· {p.count} reviews</span></p>
+        : <p class="review-card__score muted small">Reviews from our clients</p>}
+      <div class="review-card__links">
+        <a class="link" href={p.url} target="_blank" rel="noopener">Read our reviews →</a>
+        {p.leave && <a class="link" href={p.leave} target="_blank" rel="noopener">Leave a review</a>}
+      </div>
+    </div>
+  ))}
+</div>
+<style>
+  .reviews { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); margin-top: 1.5rem; }
+  .review-card__score { font-size: 1.05rem; color: var(--heading); margin: 0 0 1.2rem; }
+  .review-card__stars { color: var(--brand); letter-spacing: .1em; }
+  .review-card__links { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: auto; }
+</style>

@@ -4,6 +4,7 @@ import Hero from '../components/Hero.astro';
 import FleetGrid from '../components/FleetGrid.astro';
 import Placeholder from '../components/Placeholder.astro';
 import { site } from '../data/site.js';
+import ReviewLinks from '../components/ReviewLinks.astro';
 
 const services = [
   { title: 'Corporate travel', text: 'Accounts, invoicing and one point of contact for your travellers.', href: '/corporate-travel/', photo: 'Chauffeur opening a rear door', img: '/fleet/bmw-i7-m70-xdrive/hotel.jpg', alt: 'BMW i7 outside a hotel' },
@@ -94,9 +95,7 @@ const services = [
           </figure>
         ))}
       </div>
-      <div class="logos" style="margin-top:2rem">
-        {[1, 2, 3, 4, 5].map((n) => <Placeholder label={`Client logo ${n}`} />)}
-      </div>
+      <ReviewLinks />
     </div>
   </section>
 </Base>
