@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
+import ClientLogos from '../components/ClientLogos.astro';
 import FleetGrid from '../components/FleetGrid.astro';
 import Placeholder from '../components/Placeholder.astro';
 import { site } from '../data/site.js';
@@ -23,6 +24,8 @@ const services = [
     image={site.heroPoster}
     photoLabel="Home hero: BMW i7 or S-Class in a premium setting (landscape, wide)"
   />
+
+  <ClientLogos />
 
   <section class="section">
     <div class="wrap">

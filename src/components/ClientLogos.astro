@@ -1,0 +1,33 @@
+---
+import { site, clients } from '../data/site.js';
+const { title = 'Trusted by', alt = false } = Astro.props;
+const show = clients.filter((c) => c.approved || site.preview);
+---
+{show.length > 0 && (
+  <section class={alt ? 'logos section--alt' : 'logos'} aria-label={title}>
+    <div class="wrap">
+      <p class="eyebrow logos__title">{title}</p>
+      <ul class="logos__row">
+        {show.map((c) => {
+          const w = Math.round(46 * Math.sqrt(c.ratio));
+          const h = Math.round(w / c.ratio);
+          return (
+            <li>
+              <span class="logos__mark" role="img" aria-label={c.name}
+                style={`width:${w}px;height:${h}px;-webkit-mask-image:url(/clients/${c.file}.png);mask-image:url(/clients/${c.file}.png)`}></span>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+)}
+<style>
+  .logos { padding: clamp(2.5rem, 5vw, 4rem) 0; border-bottom: 1px solid var(--line); }
+  .logos__title { text-align: center; display: block; margin-bottom: 1.8rem; }
+  .logos__row { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2rem clamp(1.8rem, 3vw, 3rem); }
+  .logos__mark { display: block; background: var(--muted); opacity: .8; -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; transition: opacity .3s, background-color .3s; }
+  .logos li:hover .logos__mark { opacity: 1; background: var(--brand); }
+  :global([data-theme='dark']) .logos__mark { background: var(--silver); opacity: .7; }
+  :global([data-theme='dark']) .logos li:hover .logos__mark { background: var(--accent); opacity: 1; }
+</style>
