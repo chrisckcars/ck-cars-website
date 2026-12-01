@@ -2,13 +2,14 @@
 // Enquiry form. Sends to AWS Lambda + SES via /api/contact (CloudFront site only).
 // Spam protection: hidden "honeypot" field, a minimum fill time, and a per-visitor rate limit in Lambda.
 import { site } from '../data/site.js';
-const { type = 'General', id = 'enquiry' } = Astro.props;
+const { type = 'General', id = 'enquiry', tours = [] } = Astro.props;
 const today = new Date().toISOString().slice(0, 10);
 const placeholder = {
   Corporate: 'For an account: roughly how often you travel and who will book. For a booking: date, pick-up, destination, passengers and any flight number.',
   Wedding: 'Times, number of guests, and anything special you have in mind.',
   Events: 'Pick-up location, timings and anything else we should know.',
   General: 'Pick-up, destination, number of passengers and any flight number.',
+  Tours: 'Where to collect you from, and anything you would like to add or skip.',
 }[type];
 ---
 <form class="form" id={id} action={site.formEndpoint} method="post" data-enquiry novalidate>
@@ -27,7 +28,7 @@ const placeholder = {
     {type === 'Corporate' && <label>Company<input type="text" name="company" autocomplete="organization" maxlength="120" /></label>}
     {type === 'Wedding' && <label>Wedding date<input type="date" name="date" min={today} /></label>}
     {type === 'Events' && <label>Event date<input type="date" name="date" min={today} /></label>}
-    {type === 'General' && <label>Date of travel<input type="date" name="date" min={today} /></label>}
+    {(type === 'General' || type === 'Tours') && <label>{type === 'Tours' ? 'Preferred date' : 'Date of travel'}<input type="date" name="date" min={today} /></label>}
   </div>
   {type === 'Wedding' && (
     <div class="form__row">
@@ -46,6 +47,18 @@ const placeholder = {
         <option>General enquiry</option>
       </select>
     </label>
+  )}
+  {type === 'Tours' && (
+    <div class="form__row">
+      <label>Which tour?
+        <select name="reason" required>
+          <option value="">Please choose…</option>
+          {tours.map((t) => <option>{t}</option>)}
+          <option>A bespoke day</option>
+        </select>
+      </label>
+      <label>Number of guests<input type="number" name="vehicles" min="1" max="16" /></label>
+    </div>
   )}
   {type === 'Events' && (
     <label>Passengers and vehicles<input type="text" name="vehicles" maxlength="120" placeholder="e.g. 12 guests, 3 cars" /></label>
@@ -72,7 +85,7 @@ const placeholder = {
       if (!form.checkValidity()) { form.reportValidity(); return; }
       const data = new FormData(form);
       const reason = String(data.get('reason') || '');
-      if (reason) { data.set('message', `Request: ${reason}\n\n${data.get('message') || ''}`); data.delete('reason'); }
+      if (reason) { data.set('message', `${data.get('type') === 'Tours' ? 'Tour' : 'Request'}: ${reason}\n\n${data.get('message') || ''}`); data.delete('reason'); }
       // Send dates in UK format (dd.mm.yy) rather than the browser's yyyy-mm-dd
       const d = String(data.get('date') || '');
       const m = d.match(/^(\d{4})-(\d{2})-(\d{2})$/);

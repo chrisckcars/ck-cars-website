@@ -1,0 +1,166 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { site } from '../data/site.js';
+
+// Planned days. Timings are a guide — every tour can be adjusted.
+const tours = [
+  {
+    id: 'richard-iii',
+    eyebrow: 'Full day · History',
+    title: 'Richard III: the last Plantagenet king',
+    image: '/fleet/mercedes-benz-s580e/front-three-quarter.jpg',
+    intro:
+      'In 2012 the remains of England’s last king to die in battle were found beneath a Leicester car park. This day follows his story from the city where he was laid to rest to the fields where he fell.',
+    stops: [
+      ['Morning', 'King Richard III Visitor Centre, Leicester', 'Built around the site of the Greyfriars church where the king lay for more than 500 years. The exhibition tells the story of his life, death and remarkable rediscovery.'],
+      ['Late morning', 'Leicester Cathedral', 'Directly opposite the Visitor Centre, the cathedral is where King Richard was reburied in 2015 — one of the few places outside Westminster or Windsor to see the tomb of an English monarch.'],
+      ['Lunch', 'Market Bosworth', 'A short drive west to this handsome market town for lunch at one of its country pubs or cafés.'],
+      ['Afternoon', 'Bosworth Battlefield Heritage Centre', 'Where the Battle of Bosworth ended the Wars of the Roses in 1485 and began the Tudor age. Explore the exhibition and walk the battlefield trail across the countryside.'],
+    ],
+    note: 'The tomb isn’t accessible during services, so we plan the morning around the cathedral’s timetable.',
+  },
+  {
+    id: 'pies-and-stilton',
+    eyebrow: 'Full day · Food',
+    title: 'Pork pies, Stilton and the Vale of Belvoir',
+    image: '/fleet/mercedes-benz-v-class-vip/cotswolds.jpg',
+    intro:
+      'Leicestershire and the Vale of Belvoir are home to two of England’s most famous foods. A relaxed day of tasting, shopping and countryside, finishing with afternoon tea at a castle.',
+    stops: [
+      ['Morning', 'Ye Olde Pork Pie Shoppe, Melton Mowbray', 'Dickinson & Morris have baked pork pies on Nottingham Street since 1851 — the home of the authentic Melton Mowbray pork pie. Time to browse the town’s food shops too.'],
+      ['Late morning', 'Colston Bassett Dairy', 'Across the Vale of Belvoir to one of the smallest Stilton dairies in the country, making cheese since 1913. Its shop sells Stilton and Shropshire Blue straight from the dairy.'],
+      ['Lunch', 'A Vale of Belvoir village pub', 'A long lunch in one of the villages that make up Stilton country.'],
+      ['Afternoon', 'Belvoir Castle', 'The Duke of Rutland’s home above the Vale, often credited as the birthplace of afternoon tea. Explore the gardens and Retail Village, then sit down to tea.'],
+    ],
+    note: 'Colston Bassett’s shop is closed on Sundays and Saturday afternoons, so this tour runs Monday to Saturday.',
+  },
+  {
+    id: 'rutland-stamford',
+    eyebrow: 'Full day · Country houses',
+    title: 'Rutland and Stamford',
+    image: '/fleet/bmw-i7-m70-xdrive/holland-cooper.jpg',
+    intro:
+      'England’s smallest county and one of its finest stone towns. Lakeside views, a Norman hall like no other, and the greatest Elizabethan house in England.',
+    stops: [
+      ['Morning', 'Rutland Water', 'A scenic drive around the reservoir, with a stop at the shoreline and the half-submerged Normanton Church.'],
+      ['Late morning', 'Oakham Castle', 'A remarkable 12th-century Norman great hall, its walls hung with more than 230 ceremonial horseshoes left by royalty and peers on their first visit to Oakham.'],
+      ['Lunch', 'Stamford', 'Lunch in the honey-stone streets of one of England’s best-preserved Georgian towns.'],
+      ['Afternoon', 'Burghley House', 'The great Elizabethan house built by William Cecil, with magnificent state rooms and award-winning gardens.'],
+    ],
+    note: 'Burghley House opens from mid-March to early November and is closed on Fridays. Out of season we swap in a walking tour of Stamford.',
+  },
+];
+
+const more = [
+  ['Ashby and the National Forest', 'Ashby de la Zouch Castle and the woodland around our home town of Coalville.'],
+  ['Calke Abbey and Kedleston Hall', 'Two of the East Midlands’ great country houses, just over the Derbyshire border.'],
+  ['Nottingham and Sherwood', 'The city, its castle and the forest of Robin Hood.'],
+  ['The Peak District', 'Chatsworth, Bakewell and the Hope Valley for a longer day out.'],
+];
+---
+<Base title="Chauffeur Tours of Leicestershire" description="Chauffeur-driven day tours of Leicestershire and the East Midlands: Richard III and Bosworth, Melton Mowbray pork pies and Stilton, Rutland and Burghley House.">
+  <Hero
+    eyebrow="Tours"
+    title="Leicestershire and the East Midlands, at your own pace."
+    sub="Planned days out with your own chauffeur. No parking, no timetables, no rushing."
+    image="/fleet/mercedes-benz-v-class-vip/cotswolds.jpg"
+    crumbs={[{ label: 'Tours' }]}
+    actions={false}
+  />
+
+  <section class="section">
+    <div class="wrap two-col">
+      <div>
+        <span class="eyebrow">How it works</span>
+        <h2>Your day, your pace</h2>
+        <p class="lead">We collect you from home, your hotel or the station, and your chauffeur stays with you all day. Linger where you like and skip what you don’t. Each tour below is a starting point — we’ll shape it around you.</p>
+      </div>
+      <ul class="ticks">
+        <li>Collection from home, hotel, station or airport</li>
+        <li>Your chauffeur stays with you throughout</li>
+        <li>A fixed price agreed before the day</li>
+        <li>Routes, timings and lunch stops planned for you</li>
+        <li>Executive saloons for two, or the V-Class for up to six</li>
+      </ul>
+    </div>
+  </section>
+
+  {tours.map((t, i) => (
+    <section class={i % 2 === 0 ? 'section section--alt' : 'section'} id={t.id}>
+      <div class="wrap tour">
+        <div class="tour__media">
+          <img src={t.image} alt="" loading="lazy" />
+        </div>
+        <div>
+          <span class="eyebrow">{t.eyebrow}</span>
+          <h2>{t.title}</h2>
+          <p class="lead">{t.intro}</p>
+          <ol class="tour__stops">
+            {t.stops.map(([when, where, what]) => (
+              <li>
+                <span class="tour__when">{when}</span>
+                <h3>{where}</h3>
+                <p>{what}</p>
+              </li>
+            ))}
+          </ol>
+          <p class="small muted">{t.note}</p>
+          <a class="btn btn--gold" href="#tour-enquiry">Enquire about this tour</a>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="eyebrow">Make it your own</span>
+        <h2>Or plan a bespoke day</h2>
+        <p class="lead">Tell us what you enjoy and we’ll put together a day around it. A few more ideas:</p>
+      </div>
+      <div class="grid grid--4">
+        {more.map(([t, d]) => <div class="card"><h3>{t}</h3><p>{d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="tour-enquiry">
+    <div class="wrap two-col">
+      <div>
+        <span class="eyebrow">Enquire</span>
+        <h2>Plan your tour</h2>
+        <EnquiryForm type="Tours" tours={tours.map((t) => t.title)} />
+      </div>
+      <aside class="panel">
+        <h3>Good to know</h3>
+        <ul class="book__list" style="list-style:none;padding:0">
+          <li>Tours usually run 7–9 hours</li>
+          <li>Entry tickets, meals and shopping aren’t included</li>
+          <li>Ideal for visitors, celebrations and corporate hospitality</li>
+        </ul>
+        <a class="btn btn--gold" href={site.phoneHref}>Call {site.phone}</a>
+      </aside>
+    </div>
+  </section>
+
+  <style>
+    .tour { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+    .tour__media { position: sticky; top: 110px; }
+    .tour__media img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+    .tour__stops { list-style: none; padding: 0; margin: 2rem 0 1.5rem; border-left: 1px solid var(--line); }
+    .tour__stops li { position: relative; padding: 0 0 1.6rem 1.8rem; }
+    .tour__stops li::before { content: ''; position: absolute; left: -5px; top: .45rem; width: 9px; height: 9px; border-radius: 50%; background: var(--brand); }
+    .tour__stops h3 { font-size: 1.3rem; margin: .2rem 0 .4rem; }
+    .tour__stops p { color: var(--muted); margin: 0; }
+    .tour__when { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+    .book__list li { padding: .55rem 0 .55rem 1.6rem; position: relative; border-bottom: 1px solid #2a2c31; font-size: .95rem; }
+    .book__list li::before { content: ''; position: absolute; left: 2px; top: 1rem; width: 10px; height: 5px; border-left: 1.5px solid #8ec5ad; border-bottom: 1.5px solid #8ec5ad; transform: rotate(-45deg); }
+    @media (max-width: 860px) {
+      .tour { grid-template-columns: 1fr; }
+      .tour__media { position: static; }
+      .tour__media img { aspect-ratio: 3 / 2; }
+    }
+  </style>
+</Base>

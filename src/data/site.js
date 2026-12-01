@@ -61,6 +61,7 @@ export const menu = {
     { label: 'Airport transfers', href: '/services-chauffeur/airport-transfers-leicestershire/' },
     { label: 'Events', href: '/events/' },
     { label: 'Weddings', href: '/weddings/' },
+    { label: 'Tours', href: '/tours/' },
     { label: 'Fleet', href: '/our-fleet/' },
     { label: 'About', href: '/home-3/about-us/' },
     { label: 'Contact', href: '/contact-2/' },
