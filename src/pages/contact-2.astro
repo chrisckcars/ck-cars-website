@@ -3,7 +3,14 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 import { site, bookHref } from '../data/site.js';
+import { towns, airports, airportBase, airportCodes } from '../data/locations.js';
 const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : null;
+const quotes = [
+  ['Chris and Kelly came to my rescue when the supplier I usually use let me down. The speed of confirmation and the cleanliness of the cars is second to none.', 'Sophie Jones'],
+  ['I have used CK Cars to transport my business clients from East Midlands Airport to our offices in Nottingham for the last two years. I won’t be using anyone else.', 'Stuart Green'],
+];
+// Wide view of the region around Coalville. No pin, so no exact address is shown.
+const mapSrc = 'https://www.openstreetmap.org/export/embed.html?bbox=-1.80%2C52.50%2C-0.95%2C52.98&layer=mapnik';
 ---
 <Base title="Contact CK Cars, Chauffeurs in Coalville" description="Contact CK Cars. Call 01530 542123, email info@ck-cars.co.uk or WhatsApp us. Based in Coalville, covering Leicestershire, the East Midlands and UK-wide.">
   <Hero eyebrow="Contact" title="Talk to us." sub="For an instant price, use our online quote." image="/fleet/mercedes-benz-v-class-vip/night.jpg" photoLabel="Car at dusk (landscape, wide)" crumbs={[{ label: 'Contact' }]} />
@@ -29,4 +36,66 @@ const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : null;
       </aside>
     </div>
   </section>
+
+  <section class="section section--alt">
+    <div class="wrap two-col">
+      <div>
+        <span class="eyebrow">Where we cover</span>
+        <h2>Based in Coalville, covering the Midlands and beyond</h2>
+        <p>We are based in Coalville in North West Leicestershire, close to the M1 and East Midlands Airport. From here we cover Leicester, Loughborough, Derby, Nottingham and the towns and villages in between every week, and travel UK-wide for airport transfers, corporate travel and events.</p>
+        <p>Airport transfers from towns we regularly serve:</p>
+        <div class="linklist">{towns.map((t) => <a href={`${airportBase}/${t.slug}/`}>{t.name}</a>)}</div>
+      </div>
+      <div>
+        <iframe class="contact-map" src={mapSrc} title="Map of the area around Coalville, Leicestershire" loading="lazy" referrerpolicy="no-referrer"></iframe>
+        <p class="small muted" style="margin-top:.5rem">Map © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> contributors</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="eyebrow">Airports</span>
+        <h2>Every major UK airport</h2>
+      </div>
+      <div class="linklist">{airports.map((a) => <a href={`${airportBase}/${a.slug}/`}><span>{a.name}</span><span class="code">{airportCodes[a.name]}</span></a>)}</div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="eyebrow">What clients say</span>
+        <h2>Quick to answer, quick to confirm</h2>
+      </div>
+      <div class="grid grid--2">
+        {quotes.map(([q, n]) => (
+          <figure class="card" style="margin:0">
+            <blockquote class="quote" style="font-size:1.25rem">“{q}”</blockquote>
+            <figcaption class="small muted">{n}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <span class="eyebrow">Company details</span>
+      <h2>Licensed and registered</h2>
+      <ul class="ticks">
+        <li><strong>Company:</strong> {site.legalName}, trading as {site.name}</li>
+        <li><strong>Registered in England and Wales:</strong> company number {site.companyNumber}</li>
+        <li><strong>Registered office:</strong> {site.registeredOffice}</li>
+        <li><strong>Licence:</strong> {site.licence}</li>
+        <li><strong>Chauffeurs:</strong> {site.vetting}</li>
+        <li><strong>Payment:</strong> {site.payment}</li>
+      </ul>
+    </div>
+  </section>
+
+  <style>
+    .contact-map { width: 100%; aspect-ratio: 4 / 3; border: 1px solid var(--line); display: block; }
+  </style>
 </Base>
