@@ -7,7 +7,7 @@ export default defineConfig({
   // sitemap-index.xml for Google. Leaves out pages that shouldn't be in search, and redirect stubs.
   integrations: [
     sitemap({
-      filter: (page) => !/\/(thank-you|enquiry-sent|client-login|404)\/?$/.test(page)
+      filter: (page) => !/\/(thank-you|enquiry-sent|client-login|review|404)\/?$/.test(page)
         && !/\/(services-chauffeur\/about-2|privacy-policy-2|chauffeur-in-leicestershire|leicestershire-chauffeur|chauffeur-leicester|airport-transfers-leicestershire)\/$/.test(new URL(page).pathname.replace(/^\/services-chauffeur\/airport-transfers-leicestershire\/$/, '/keep/')),
     }),
   ],

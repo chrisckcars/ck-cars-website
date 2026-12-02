@@ -1,0 +1,63 @@
+---
+// Short link for review requests: https://www.ck-cars.co.uk/review/
+// Add ?n=Name to greet the customer by name, e.g. /review/?n=Sarah (works with a WhatsApp template's dynamic URL button).
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site.js';
+
+const options = [
+  { key: 'google', name: 'Google', note: 'Helps local customers find us. If you only do one, this is the one.', href: site.reviews.google.leave },
+  { key: 'trustpilot', name: 'Trustpilot', note: 'Read by corporate clients checking us out.', href: site.reviews.trustpilot.leave },
+  { key: 'facebook', name: 'Facebook', note: 'Recommend us to friends and family.', href: site.reviews.facebook.leave },
+];
+---
+<Base title="Leave a Review" description="Thank you for travelling with CK Cars. Leave us a review on Google, Trustpilot or Facebook." noindex>
+  <section class="section review">
+    <div class="wrap narrow">
+      <span class="eyebrow">Thank you for travelling with us</span>
+      <h1><span data-greet>How was your journey?</span></h1>
+      <p class="lead">We're a small, local business and every review makes a real difference. It takes about a minute.</p>
+
+      <ul class="review__list">
+        {options.map((o, i) => (
+          <li>
+            <a class={`review__btn${i === 0 ? ' review__btn--main' : ''}`} href={o.href} target="_blank" rel="noopener">
+              <span>
+                <strong>Review us on {o.name}</strong>
+                <small>{o.note}</small>
+              </span>
+              <span class="review__arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <p class="small muted">Something not right? We'd rather hear it directly so we can put it right. Call <a href={site.phoneHref}>{site.phone}</a> or email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      try {
+        var n = new URLSearchParams(location.search).get('n');
+        if (!n) return;
+        n = n.replace(/[^\p{L}\p{M}' -]/gu, '').trim().slice(0, 30);
+        if (!n) return;
+        n = n.charAt(0).toUpperCase() + n.slice(1);
+        document.querySelector('[data-greet]').textContent = 'Thank you, ' + n + '. How was your journey?';
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    .review h1 { margin-bottom: .8rem; }
+    .review__list { list-style: none; padding: 0; margin: 2rem 0; display: grid; gap: .9rem; }
+    .review__btn { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.2rem 1.4rem; border: 1px solid var(--line); text-decoration: none; color: inherit; transition: border-color .25s, background .25s; }
+    .review__btn strong { display: block; font-size: 1.15rem; margin-bottom: .2rem; }
+    .review__btn small { color: var(--muted); font-size: .92rem; }
+    .review__btn:hover { border-color: var(--brand); }
+    .review__btn--main { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .review__btn--main small { color: rgba(255, 255, 255, .8); }
+    .review__btn--main:hover { background: var(--accent); }
+    .review__arrow { font-size: 1.4rem; }
+  </style>
+</Base>
