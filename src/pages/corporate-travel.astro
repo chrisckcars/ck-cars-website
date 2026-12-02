@@ -4,25 +4,45 @@ import Hero from '../components/Hero.astro';
 import ClientLogos from '../components/ClientLogos.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 import { site } from '../data/site.js';
+
+const faqs = [
+  ['How do we open a corporate account?', 'Fill in the form below or call us on 01530 542123. We take a few details about your business and your travel, then set up your account and client logins. Account facilities are subject to status.'],
+  ['How is invoicing handled?', 'However suits your finance team: monthly, per job, per project or per passenger. We can add cost centres, PO numbers or any other reference to every invoice. Payment is by card or bank transfer.'],
+  ['Can our PAs and bookers manage journeys themselves?', 'Yes. Each booker gets a client login to book new journeys and view or change existing ones. You can also call, email or WhatsApp us.'],
+  ['Are your chauffeurs vetted?', 'Every chauffeur has a full enhanced DBS check and is licensed by North West Leicestershire District Council. We are a licensed private hire operator with the same council.'],
+  ['What happens if a flight is delayed?', 'We track every flight and adjust the pickup time to match. You get one hour of free waiting after the flight lands.'],
+  ['Do you cover areas outside Leicestershire?', 'Yes. We cover Leicestershire and the East Midlands, including Derby and Nottingham, and travel UK-wide for airport transfers, roadshows and events.'],
+  ['Do you have electric cars?', 'Yes. The BMW i7 and Tesla Model Y are fully electric, and the Mercedes-Benz S580e is a plug-in hybrid.'],
+];
 ---
-<Base title="Corporate Travel" description="Corporate chauffeur accounts in Leicestershire and the Midlands. Monthly invoicing, a dedicated contact, roadshows and executive travel.">
+<Base title="Corporate Chauffeur Service Leicestershire & Midlands" description="Corporate chauffeur service in Leicestershire and the Midlands. Business accounts, flexible invoicing, airport transfers, roadshows and engineer travel.">
   <Hero
-    eyebrow="Corporate travel"
-    title="A chauffeur account your business can rely on."
-    sub="One point of contact. Monthly invoicing. The same standard on every journey."
+    eyebrow="Corporate accounts"
+    title="Corporate chauffeur service in Leicestershire and the Midlands"
+    sub="One point of contact. Invoicing your way. The same standard on every journey."
     image="/media/chauffeurs.jpg"
     photoLabel="Chauffeur opening a rear door for an executive (landscape, wide)"
     crumbs={[{ label: 'Corporate travel' }]}
   />
 
   <section class="section">
+    <div class="wrap narrow">
+      <span class="eyebrow">Business travel, handled</span>
+      <h2>Your people, where they need to be, ready to work</h2>
+      <p>CK Cars runs executive chauffeur accounts for businesses across Leicestershire, Derbyshire, Nottinghamshire and the wider Midlands. We are based in Coalville, close to the M1 and East Midlands Airport, so we reach most of the region quickly and travel UK-wide whenever your team needs us.</p>
+      <p>Our clients range from national retailers and housebuilders to engineering firms, manufacturers and professional services. What they have in common is that their people's time matters. A chauffeur turns a two-hour motorway drive into two hours of calls, emails or rest, and your traveller arrives ready for the meeting rather than recovering from the journey.</p>
+      <p>We are a family-run business, founded and run by Chris and Kelly. You deal with the people who own the cars and employ the chauffeurs, not a call centre or a booking app.</p>
+    </div>
+  </section>
+
+  <section class="section section--alt">
     <div class="wrap">
       <div class="section__head">
         <span class="eyebrow">Account benefits</span>
         <h2>Built for PAs and travel bookers</h2>
       </div>
       <div class="grid grid--3">
-        <div class="card"><h3>Monthly invoicing</h3><p>One consolidated invoice each month, subject to status. No card details needed on the day.</p></div>
+        <div class="card"><h3>Invoicing your way</h3><p>Monthly, per job, per project or per passenger, subject to status. Cost centres, PO numbers or any reference you need on every invoice.</p></div>
         <div class="card"><h3>A dedicated contact</h3><p>One person who knows your travellers, their preferences and their diaries.</p></div>
         <div class="card"><h3>Book in seconds</h3><p>Book and manage journeys online through your client login, or simply call us.</p></div>
         <div class="card"><h3>Fixed prices</h3><p>Every journey priced before it happens. No surge pricing.</p></div>
@@ -34,7 +54,47 @@ import { site } from '../data/site.js';
 
   <ClientLogos title="Trusted by businesses including" />
 
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="eyebrow">What businesses use us for</span>
+        <h2>Corporate journeys we run every week</h2>
+      </div>
+      <div class="grid grid--3">
+        <div class="card"><h3>Airport transfers</h3><p>To and from East Midlands, Birmingham, Manchester, every London airport and beyond. We track the flight, and you get an hour's free waiting after landing so nobody rushes passport control.</p></div>
+        <div class="card"><h3>Client and site visits</h3><p>Door-to-door travel for directors, sales teams and visiting clients. Your chauffeur waits between meetings, so a day of visits runs to your timetable.</p></div>
+        <div class="card"><h3>Travelling engineers</h3><p>Service and project engineers moved to plants and sites around the country, with room for luggage and kit. They can rest on the way out and work on the way back.</p></div>
+        <div class="card"><h3>Roadshows and multi-stop days</h3><p>Investor roadshows, client days and site tours with several stops. The whole day planned in advance and adjusted as it changes.</p></div>
+        <div class="card"><h3>Group and team travel</h3><p>Ford Tourneo Customs carry up to 8 with luggage, and the Mercedes V-Class VIP up to 6 in VIP comfort. Ideal for conferences, away days and site tours.</p></div>
+        <div class="card"><h3>Visiting VIPs</h3><p>Overseas guests, board members and important clients met at the airport or station and looked after throughout their visit.</p></div>
+      </div>
+    </div>
+  </section>
+
   <section class="section section--alt">
+    <div class="wrap two-col">
+      <div>
+        <span class="eyebrow">The right car for the journey</span>
+        <h2>An executive fleet, kept immaculate</h2>
+        <p>The fully electric BMW i7 M70 and the Mercedes-Benz S580e plug-in hybrid are our flagship executive saloons for up to three passengers. The Tesla Model Y is an efficient, fully electric option for everyday business journeys. For groups, the Mercedes V-Class VIP and two Ford Tourneo Customs carry up to six and eight.</p>
+        <p>Electric and hybrid journeys can help with your company's sustainability reporting. Tell us your priorities and we will suggest the right vehicle for each trip.</p>
+        <a class="btn btn--line" href="/our-fleet/">See the full fleet</a>
+      </div>
+      <div>
+        <span class="eyebrow">How booking works</span>
+        <h2>Set up once, then book in seconds</h2>
+        <ul class="ticks">
+          <li>Tell us about your travel and we set up your account</li>
+          <li>Your bookers get a client login to book, view and manage journeys online</li>
+          <li>Or call, email or WhatsApp us on 01530 542123</li>
+          <li>Every journey is priced and confirmed before it happens</li>
+          <li>Invoices arrive in the format your finance team needs</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
     <div class="wrap two-col">
       <div>
         <span class="eyebrow">Invoicing and payment terms</span>
@@ -50,6 +110,14 @@ import { site } from '../data/site.js';
         <h2>The whole day, planned</h2>
         <p>Investor roadshows, site visits and client days with several stops. Your chauffeur waits between meetings and adjusts as the day changes.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap narrow">
+      <span class="eyebrow">Corporate FAQ</span>
+      <h2>Questions from travel bookers</h2>
+      {faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
     </div>
   </section>
 
