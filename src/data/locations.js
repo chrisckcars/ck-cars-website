@@ -28,7 +28,7 @@ export const towns = [
 ];
 
 // Home market first.
-export const countyOrder = ['Leicestershire & Rutland', 'Nottinghamshire', 'Staffordshire', 'Derbyshire'];
+export const countyOrder = ['Leicestershire & Rutland', 'Nottinghamshire', 'Staffordshire', 'Warwickshire', 'Derbyshire'];
 export const townsByCounty = countyOrder.map((county) => ({
   county,
   towns: towns.filter((t) => t.county === county).sort((a, b) => a.name.localeCompare(b.name)),
