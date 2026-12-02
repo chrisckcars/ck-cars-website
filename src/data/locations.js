@@ -1,5 +1,7 @@
 // Airport transfer pages. Slugs match the current site so Google rankings carry over.
 // verified: true = address confirmed live on the current site.
+import { newTowns } from './towns-new.js';
+
 const slugify = (s) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
 const townNames = [
@@ -8,15 +10,30 @@ const townNames = [
   'Swadlincote', 'Tutbury', 'Willington',
 ];
 
-export const towns = [
+const legacyTowns = [
   ...townNames.map((name) => ({
     name,
+    county: name === 'Tutbury' ? 'Staffordshire' : 'Derbyshire',
     title: `Airport Transfer ${name}`,
     slug: slugify(`Airport Transfer ${name}`),
     verified: name === 'Derby',
   })),
-  { name: 'Etwall', title: 'Airport Transfers Etwall', slug: 'airport-transfers-etwall', verified: false },
+  { name: 'Etwall', county: 'Derbyshire', title: 'Airport Transfers Etwall', slug: 'airport-transfers-etwall', verified: false },
 ];
+
+// New towns get richer titles and their own local copy (see towns-new.js).
+export const towns = [
+  ...newTowns.map((t) => ({ ...t, title: `Chauffeur & Airport Transfers ${t.name}`, slug: slugify(`Airport Transfer ${t.name}`) })),
+  ...legacyTowns,
+];
+
+// Home market first.
+export const countyOrder = ['Leicestershire & Rutland', 'Nottinghamshire', 'Staffordshire', 'Derbyshire'];
+export const townsByCounty = countyOrder.map((county) => ({
+  county,
+  towns: towns.filter((t) => t.county === county).sort((a, b) => a.name.localeCompare(b.name)),
+}));
+export const townByName = Object.fromEntries(towns.map((t) => [t.name, t]));
 
 const airportNames = [
   'Bristol', 'Cardiff', 'East Midlands', 'Edinburgh', 'Glasgow', 'Humberside', 'Leeds Bradford',

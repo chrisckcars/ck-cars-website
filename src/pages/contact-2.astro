@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 import { site, bookHref } from '../data/site.js';
+import TownsByCounty from '../components/TownsByCounty.astro';
 import { towns, airports, airportBase, airportCodes } from '../data/locations.js';
 const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : null;
 const quotes = [
@@ -43,8 +44,8 @@ const mapSrc = 'https://www.openstreetmap.org/export/embed.html?bbox=-1.80%2C52.
         <span class="eyebrow">Where we cover</span>
         <h2>Based in Coalville, covering the Midlands and beyond</h2>
         <p>We are based in Coalville in North West Leicestershire, close to the M1 and East Midlands Airport. From here we cover Leicester, Loughborough, Derby, Nottingham and the towns and villages in between every week, and travel UK-wide for airport transfers, corporate travel and events.</p>
-        <p>Airport transfers from towns we regularly serve:</p>
-        <div class="linklist">{towns.map((t) => <a href={`${airportBase}/${t.slug}/`}>{t.name}</a>)}</div>
+        <p>Chauffeur and airport transfers from towns across the region:</p>
+        <TownsByCounty />
       </div>
       <div>
         <iframe class="contact-map" src={mapSrc} title="Map of the area around Coalville, Leicestershire" loading="lazy" referrerpolicy="no-referrer"></iframe>

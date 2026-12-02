@@ -2,6 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import Hero from '../../../components/Hero.astro';
 import FleetGrid from '../../../components/FleetGrid.astro';
+import TownsByCounty from '../../../components/TownsByCounty.astro';
 import { towns, airports, airportBase } from '../../../data/locations.js';
 import Legacy from '../../../components/Legacy.astro';
 import legacy from '../../../data/legacy.json';
@@ -14,14 +15,18 @@ export function getStaticPaths() {
 }
 const { kind, item } = Astro.props;
 const isTown = kind === 'town';
-const heading = isTown ? `Airport transfers from ${item.name}` : `Leicestershire to ${item.name} Airport`;
+const heading = isTown && item.intro ? `Chauffeur and airport transfers in ${item.name}` : isTown ? `Airport transfers from ${item.name}` : `Leicestershire to ${item.name} Airport`;
 const desc = isTown
   ? `Executive airport transfers from ${item.name} to East Midlands, Birmingham, Manchester, Heathrow and all major UK airports. Fixed prices, flight monitoring, uniformed chauffeurs.`
   : `Chauffeur airport transfers from Leicestershire to ${item.name} Airport. Fixed upfront pricing, real-time flight monitoring and meet & greet.`;
 const legacyMd = legacy.pages[item.slug];
+const rich = isTown && item.intro;
+const airportBySlugName = Object.fromEntries(airports.map((a) => [a.name, a]));
+const clubBase = '/services-chauffeur/sports-events-chauffeur-service';
+const nearbyTowns = rich ? item.nearby.map((n) => towns.find((t) => t.name === n)).filter(Boolean) : [];
 const nearby = (isTown ? towns : airports).filter((x) => x.slug !== item.slug);
 ---
-<Base title={item.title} description={desc}>
+<Base title={item.title} description={rich ? item.description : desc}>
   <Hero
     eyebrow="Airport transfers"
     image={isTown ? "/fleet/mercedes-benz-s580e/rear-cabin.jpg" : "/fleet/bmw-i7-m70-xdrive/hotel.jpg"}
@@ -31,7 +36,37 @@ const nearby = (isTown ? towns : airports).filter((x) => x.slug !== item.slug);
   />
   <section class="section">
     <div class="wrap two-col">
-      {legacyMd ? <div><Legacy md={legacyMd} /></div> : (<div>
+      {rich ? (<div>
+        {item.intro.map((p, i) => <p class={i === 0 ? 'lead' : undefined}>{p}</p>)}
+        <h2>Airport transfers from {item.name}</h2>
+        <ul class="ticks">
+          {item.airports.map(([name, note]) => {
+            const a = airportBySlugName[name];
+            return <li>{a ? <a href={`${airportBase}/${a.slug}/`}><strong>{name}</strong></a> : <strong>{name}</strong>}. {note}</li>;
+          })}
+        </ul>
+        <p>Every airport transfer includes flight tracking, one hour of free waiting after landing and a meet and greet in arrivals.</p>
+        <h2>Business travel in {item.name}</h2>
+        <p>{item.business}</p>
+        <p><a href="/corporate-travel/">Corporate accounts and invoicing →</a></p>
+        {item.occasions && <>
+          <h2>Weddings, events and occasions</h2>
+          <p>{item.occasions}</p>
+          <p>
+            {item.club && <><a href={`${clubBase}/${item.club}/`}>Football travel →</a>&ensp;</>}
+            <a href="/weddings/">Wedding cars →</a>&ensp;<a href="/events/">Event chauffeurs →</a>
+          </p>
+        </>}
+        <h3>What's included</h3>
+        <ul class="ticks">
+          <li>Door-to-door collection at a fixed price</li>
+          <li>Uniformed, DBS-checked chauffeur, licensed by North West Leicestershire District Council</li>
+          <li>Car valeted before every journey</li>
+          <li>Help with luggage</li>
+          <li>Payment by card or bank transfer, or on a corporate account</li>
+        </ul>
+        {nearbyTowns.length > 0 && <p class="small muted">Nearby: {nearbyTowns.map((t, i) => <>{i > 0 && ', '}<a href={`${airportBase}/${t.slug}/`}>{t.name}</a></>)}</p>}
+      </div>) : legacyMd ? <div><Legacy md={legacyMd} /></div> : (<div>
         {isTown ? (
           <>
             <p class="lead">Travelling from {item.name}? CK Cars collects from your door and takes you straight to the terminal, with fixed pricing agreed before you travel.</p>
@@ -56,8 +91,9 @@ const nearby = (isTown ? towns : airports).filter((x) => x.slug !== item.slug);
         </ul>
       </div>)}
       <aside class="panel">
-        <h3>{isTown ? `${item.name} airport transfer` : `Transfer to ${item.name}`}</h3>
-        <p>Send us your flight details for a fixed price.</p>
+        <h3>{isTown ? `Chauffeur in ${item.name}` : `Transfer to ${item.name}`}</h3>
+        <p>{rich ? 'Get an instant fixed price online, or call us to talk it through.' : 'Send us your flight details for a fixed price.'}</p>
+        {rich && <a class="btn btn--line" href="tel:+441530542123">Call 01530 542123</a>}
         <a class="btn btn--gold" href="/book/">Get a quote / Book now</a>
       </aside>
     </div>
@@ -71,7 +107,7 @@ const nearby = (isTown ? towns : airports).filter((x) => x.slug !== item.slug);
   <section class="section">
     <div class="wrap">
       <h2>{isTown ? 'Other towns we cover' : 'Other airports we cover'}</h2>
-      <div class="linklist">{nearby.map((n) => <a href={`${airportBase}/${n.slug}/`}>{n.name}</a>)}</div>
+      {isTown ? <TownsByCounty exclude={item.slug} /> : <div class="linklist">{nearby.map((n) => <a href={`${airportBase}/${n.slug}/`}>{n.name}</a>)}</div>}
     </div>
   </section>
 </Base>

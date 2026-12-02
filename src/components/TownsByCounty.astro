@@ -1,0 +1,17 @@
+---
+// Town pages grouped by county, home market first.
+import { townsByCounty, airportBase } from '../data/locations.js';
+const { exclude } = Astro.props;
+---
+<div class="county-groups">
+  {townsByCounty.map(({ county, towns }) => (
+    <div class="county-group">
+      <h3 class="eyebrow">{county}</h3>
+      <div class="linklist">{towns.filter((t) => t.slug !== exclude).map((t) => <a href={`${airportBase}/${t.slug}/`}>{t.name}</a>)}</div>
+    </div>
+  ))}
+</div>
+<style>
+  .county-group + .county-group { margin-top: 2rem; }
+  .county-group h3.eyebrow { font-family: inherit; margin: 0 0 .25rem; }
+</style>

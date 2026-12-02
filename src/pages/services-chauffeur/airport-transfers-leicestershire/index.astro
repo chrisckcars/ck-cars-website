@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import Hero from '../../../components/Hero.astro';
+import TownsByCounty from '../../../components/TownsByCounty.astro';
 import { towns, airports, airportBase, airportCodes } from '../../../data/locations.js';
 import { site } from '../../../data/site.js';
 
@@ -47,7 +48,7 @@ const others = airports.filter((a) => !main.includes(a.name));
     <div class="wrap">
       <span class="eyebrow">Collections</span>
       <h2>Towns we collect from</h2>
-      <div class="linklist" style="margin-top:1.5rem">{towns.map((t) => <a href={`${airportBase}/${t.slug}/`}>{t.name}</a>)}</div>
+      <div style="margin-top:1.5rem"><TownsByCounty /></div>
     </div>
   </section>
 </Base>
