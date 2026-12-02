@@ -3,11 +3,34 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Placeholder from '../components/Placeholder.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
+
+const cars = [
+  ['BMW i7 M70', 'For the bride', 'Fully electric, near-silent and wonderfully smooth, with a spacious rear cabin, Merino leather and an illuminated glass roof. Room for the bride and her father, or the couple after the ceremony.', 'Up to 3 passengers', '/home-3/bmw-i7-m70-xdrive/'],
+  ['Mercedes-Benz S580e', 'For the couple', 'The classic choice for a modern wedding. A flagship saloon with a hushed, beautifully finished cabin for the journey from ceremony to reception.', 'Up to 3 passengers', '/home-3/mercedes-benz-s580e/'],
+  ['Mercedes-Benz V-Class VIP', 'For the bridesmaids', 'Six VIP seats and a starlight headliner. Room for the whole bridal party to travel together, dresses and all.', 'Up to 6 passengers', '/home-3/mercedes-benz-v-class-vip/'],
+  ['Ford Tourneo Custom', 'For family and guests', 'Two eight-seaters for the groom and groomsmen, close family, or guests moving between hotel, ceremony and reception.', 'Up to 8 passengers', '/our-fleet/'],
+];
+
+const venues = [
+  'Stapleford Park', 'Prestwold Hall', 'Beaumanor Hall', 'Quorn Country Hotel', 'Kilworth House',
+  'Hothorpe Hall', 'Donington Manor', 'Breadsall Priory', 'Hoar Cross Hall', 'Catthorpe Manor',
+];
+
+const faqs = [
+  ['How far ahead should we book?', 'As soon as you have your date and venues. Summer Saturdays are the first to go, and each car can only be at one wedding at a time.'],
+  ['Can we see the car before the day?', 'Yes, ask us when you enquire and we will arrange a time to see the car you are considering.'],
+  ['Are ribbons included?', 'Yes. Every wedding car is dressed with ribbons, and we match them to your colours. Just tell us your scheme when you book.'],
+  ['Can you carry the whole bridal party?', 'Yes. The Mercedes V-Class VIP seats six and our Ford Tourneo Customs seat eight, so bridesmaids, groomsmen and close family can travel together. Many couples book a mix of cars.'],
+  ['Will the chauffeur wait for photographs?', 'Yes. We build time for photographs into the timetable we agree with you, at the house, the ceremony and the reception.'],
+  ['Do you cover venues outside Leicestershire?', 'Yes. We cover Leicestershire, Derbyshire, Nottinghamshire and the wider Midlands, and travel further for weddings when you need us.'],
+  ['How do we pay?', 'By card or bank transfer. Your quote sets out the full price before you book.'],
+  ['Can you take us to the airport for our honeymoon?', 'Yes. We run airport transfers to every major UK airport, with flight tracking and an hour of free waiting when you land on the way home.'],
+];
 ---
 <Base title="Wedding Car Hire Leicestershire & East Midlands" description="Bespoke wedding cars in Leicestershire and the Midlands. Executive cars dressed for your day. Every wedding is quoted individually.">
   <Hero
-    eyebrow="Weddings"
-    title="A wedding car, made around your day."
+    eyebrow="A wedding car, made around your day"
+    title="Wedding car hire in Leicestershire and the Midlands"
     sub="Every wedding is bespoke, so every wedding is quoted individually."
     image="/media/wedding-cars.jpg"
     photoLabel="Wedding car with ribbons (landscape, wide)"
@@ -16,6 +39,16 @@ import EnquiryForm from '../components/EnquiryForm.astro';
   />
 
   <section class="section">
+    <div class="wrap narrow">
+      <span class="eyebrow">Modern wedding cars</span>
+      <h2>Arrive calm, unhurried and exactly on time</h2>
+      <p>Your wedding car is one of the few parts of the day you'll actually sit in, and it should feel as special as everything else. CK Cars provides chauffeur-driven executive wedding cars across Leicestershire, Derbyshire, Nottinghamshire and the wider Midlands, from our base in Coalville.</p>
+      <p>We are not a vintage car hire firm. Our cars are modern flagships, including the fully electric BMW i7 and the Mercedes-Benz S-Class. They are quiet, comfortable and reliable, with no worries about the weather, the heating or whether the car will start. Each one is dressed in ribbons in your colours and driven by an experienced, uniformed chauffeur who knows how to keep the morning calm.</p>
+      <p>Every wedding is planned with you in advance. We agree a timetable, check the routes and timings between your venues, and look after the details so you don't have to think about them on the day.</p>
+    </div>
+  </section>
+
+  <section class="section section--alt">
     <div class="wrap">
       <div class="section__head">
         <span class="eyebrow">Gallery</span>
@@ -34,7 +67,74 @@ import EnquiryForm from '../components/EnquiryForm.astro';
     </div>
   </section>
 
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="eyebrow">Choosing your cars</span>
+        <h2>The right car for every part of the wedding party</h2>
+      </div>
+      <div class="grid grid--2">
+        {cars.map(([name, role, text, cap, href]) => (
+          <div class="card">
+            <span class="eyebrow">{role}</span>
+            <h3>{name}</h3>
+            <p>{text}</p>
+            <p class="small muted">{cap} · <a href={href}>View the car</a></p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <section class="section section--alt">
+    <div class="wrap two-col">
+      <div>
+        <span class="eyebrow">Journeys we cover</span>
+        <h2>From the morning to the going-away car</h2>
+        <ul class="ticks">
+          <li>The bride and her father, from home to the ceremony</li>
+          <li>Bridesmaids and the bridal party</li>
+          <li>The groom and groomsmen</li>
+          <li>The newlyweds, from the ceremony to the reception</li>
+          <li>Close family and guests between hotel, ceremony and reception</li>
+          <li>The couple's evening departure</li>
+          <li>Airport transfers for the honeymoon</li>
+        </ul>
+      </div>
+      <div>
+        <span class="eyebrow">How the day works</span>
+        <h2>Planned in advance, calm on the day</h2>
+        <ol class="ticks">
+          <li><strong>Enquire.</strong> Tell us your date, venues and who needs to travel.</li>
+          <li><strong>Your quote.</strong> We suggest the cars and send a full price.</li>
+          <li><strong>The timetable.</strong> We agree pick-up times, routes and time for photographs.</li>
+          <li><strong>The day.</strong> Your chauffeur arrives in good time, with the car dressed in your colours.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <span class="eyebrow">Our chauffeurs</span>
+      <h2>Chauffeurs you can trust with the day</h2>
+      <p>Every CK Cars chauffeur holds a full enhanced DBS check and is licensed by North West Leicestershire District Council, and we are a licensed private hire operator with the same council. Our chauffeurs are smartly uniformed and know the venues and routes across the region. Their job on the day is simple: keep you on time, keep you comfortable, and stay discreetly in the background.</p>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="eyebrow">Wedding venues</span>
+        <h2>Venues across Leicestershire and the Midlands</h2>
+        <p>We take couples to wedding venues, churches and register offices across the region. Venues we can take you to include:</p>
+      </div>
+      <div class="linklist">{venues.map((v) => <span>{v}</span>)}</div>
+      <p class="small muted" style="margin-top:1.5rem">Your venue not listed? We cover the whole of the Midlands and beyond. Just ask.</p>
+    </div>
+  </section>
+
+  <section class="section">
     <div class="wrap two-col">
       <div>
         <span class="eyebrow">What's included</span>
@@ -50,8 +150,17 @@ import EnquiryForm from '../components/EnquiryForm.astro';
       <div>
         <span class="eyebrow">Pricing</span>
         <h2>Quoted for you</h2>
-        <p>Every wedding is different, so we don't publish prices. Tell us your date, venues and plans and we'll put together a quote.</p>
+        <p>Every wedding is different, so we don't publish prices. The price depends on how many cars you need, how long you need them, and the distance between your venues.</p>
+        <p>Tell us your date, venues and plans and we'll put together a quote. The price is agreed in full before you book.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap narrow">
+      <span class="eyebrow">Wedding FAQ</span>
+      <h2>Questions couples ask us</h2>
+      {faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
     </div>
   </section>
 

@@ -1,6 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site, clientLoginHref } from '../data/site.js';
+import { airports, airportBase, airportCodes } from '../data/locations.js';
+
+const faqs = [
+  ['Is the online price fixed?', 'Yes. The price you see is the price you pay for the journey as booked.'],
+  ['What if my flight is delayed?', 'Add your flight number when you book. We track the flight and adjust the pickup time, and you get one hour of free waiting after landing.'],
+  ['How do I pay?', site.payment],
+  ['Can I book a return journey?', 'Yes. Add the return when you book, or book it separately later.'],
+  ['Are your chauffeurs vetted?', site.vetting],
+  ['I book for my company. Is there an account option?', 'Yes. Account clients book and manage journeys through the client portal and can be invoiced monthly, per job or per project. See corporate travel for details.'],
+];
 
 // Build the CDS widget URL. THEME is set in the browser to match light/dark mode.
 const base = new URL(site.cds.widgetUrl);
@@ -10,13 +20,13 @@ const themeParams = Object.fromEntries(
   Object.entries(site.cds.themes).map(([t, p]) => [t, Object.entries(p).map(([k, v]) => `&${k}=${v}`).join('')]),
 );
 ---
-<Base title="Chauffeur Quote & Online Booking" description="Get an instant chauffeur quote and book online with CK Cars, Leicestershire.">
+<Base title="Book a Chauffeur Online: Instant Fixed-Price Quote" description="Get an instant fixed-price chauffeur quote and book online with CK Cars. Airport transfers and executive travel from Leicestershire and the Midlands.">
   <section class="book-hero on-dark">
     <img class="book-hero__img" src="/fleet/bmw-i7-m70-xdrive/rear-seats-wide.jpg" alt="" />
     <div class="book-hero__shade"></div>
     <div class="wrap book-hero__inner">
       <span class="eyebrow">Get a quote / Book now</span>
-      <h1>Your journey, priced in seconds.</h1>
+      <h1>Book a chauffeur online. Your price in seconds.</h1>
       <p>Instant fixed price. Book and pay online, or save the quote for later.</p>
     </div>
   </section>
@@ -58,6 +68,55 @@ const themeParams = Object.fromEntries(
         </div>
         <img class="book__photo" src="/fleet/mercedes-benz-v-class-vip/front-three-quarter.jpg" alt="Mercedes-Benz V-Class VIP" loading="lazy" />
       </aside>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap two-col">
+      <div>
+        <span class="eyebrow">How online booking works</span>
+        <h2>Five simple steps</h2>
+        <ol class="ticks">
+          <li><strong>Your journey.</strong> Enter the pick-up and drop-off addresses, plus any stops along the way, and the date and time.</li>
+          <li><strong>Choose your car.</strong> See a fixed price for each vehicle, from the Tesla Model Y to the BMW i7 and the eight-seat Ford Tourneo.</li>
+          <li><strong>Your details.</strong> Add the lead passenger, the number of passengers and bags, your flight number for airport collections, and any special requests.</li>
+          <li><strong>Book or save.</strong> Book and pay now, or save the quote and come back to it later.</li>
+          <li><strong>Confirmation.</strong> You receive your booking confirmation by email.</li>
+        </ol>
+      </div>
+      <div>
+        <span class="eyebrow">Better by phone</span>
+        <h2>When to call us instead</h2>
+        <p>The online form is built for point-to-point journeys and airport transfers. For anything more involved, a quick call or WhatsApp is the fastest way to get it right:</p>
+        <ul class="ticks">
+          <li>Weddings and proms</li>
+          <li>Events with several vehicles, such as Royal Ascot</li>
+          <li>Full days, roadshows and wait-and-return journeys</li>
+          <li>Journeys within the next few hours</li>
+        </ul>
+        <a class="btn btn--gold" href={site.phoneHref}>Call {site.phone}</a>
+        <a class="btn btn--line" href={`https://wa.me/${site.whatsapp}`}>WhatsApp us</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="eyebrow">Airport transfers</span>
+        <h2>Book a transfer to any major UK airport</h2>
+        <p>We collect from homes, offices and hotels across Leicestershire and the Midlands. Choose an airport for journey details.</p>
+      </div>
+      <div class="linklist">{airports.map((a) => <a href={`${airportBase}/${a.slug}/`}><span>{a.name}</span><span class="code">{airportCodes[a.name]}</span></a>)}</div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap narrow">
+      <span class="eyebrow">Booking FAQ</span>
+      <h2>Before you book</h2>
+      {faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+      <p class="small muted" style="margin-top:1.5rem">More answers on our <a href="/frequently-asked-questions/">FAQ page</a>. Booking for a business? See <a href="/corporate-travel/">corporate travel</a>.</p>
     </div>
   </section>
 

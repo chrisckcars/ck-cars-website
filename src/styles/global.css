@@ -194,6 +194,7 @@ p { margin: 0 0 1em; }
 .ticks li::before { content: ''; position: absolute; left: 2px; top: 1.15rem; width: 11px; height: 6px; border-left: 1.5px solid var(--brand); border-bottom: 1.5px solid var(--brand); transform: rotate(-45deg); }
 .linklist { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0 2rem; }
 .linklist a { text-decoration: none; padding: .75rem 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 1rem; }
+.linklist > span { padding: .75rem 0; border-bottom: 1px solid var(--line); display: block; }
 .linklist a:hover { color: var(--accent); }
 .linklist .code { color: var(--muted); font-size: .8rem; letter-spacing: .1em; }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.5rem; }
