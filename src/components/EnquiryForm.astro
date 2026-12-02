@@ -10,6 +10,7 @@ const placeholder = {
   Events: 'Pick-up location, timings and anything else we should know.',
   General: 'Pick-up, destination, number of passengers and any flight number.',
   Tours: 'Where to collect you from, and anything you would like to add or skip.',
+  Affiliate: 'Tell us about your business, the work you would like to pass to us (airport runs, events, overflow) and roughly how often.',
 }[type];
 ---
 <form class="form" id={id} action={site.formEndpoint} method="post" data-enquiry novalidate>
@@ -25,7 +26,7 @@ const placeholder = {
   </div>
   <div class="form__row">
     <label>Phone<input type="tel" name="phone" autocomplete="tel" maxlength="40" /></label>
-    {type === 'Corporate' && <label>Company<input type="text" name="company" autocomplete="organization" maxlength="120" /></label>}
+    {(type === 'Corporate' || type === 'Affiliate') && <label>Company<input type="text" name="company" autocomplete="organization" maxlength="120" /></label>}
     {type === 'Wedding' && <label>Wedding date<input type="date" name="date" min={today} /></label>}
     {type === 'Events' && <label>Event date<input type="date" name="date" min={today} /></label>}
     {(type === 'General' || type === 'Tours') && <label>{type === 'Tours' ? 'Preferred date' : 'Date of travel'}<input type="date" name="date" min={today} /></label>}

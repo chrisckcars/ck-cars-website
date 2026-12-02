@@ -1,0 +1,118 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import FleetGrid from '../components/FleetGrid.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { site } from '../data/site.js';
+
+const faqs = [
+  ['Are you licensed to take subcontracted work?', `Yes. We are a licensed private hire operator with North West Leicestershire District Council (PHO5), and every chauffeur holds a full enhanced DBS check and a council licence.`],
+  ['Can you work under our brand?', 'Yes. We can use your company name or your client\'s name on the name board, and your client is your client. We don\'t market to them or hand out our own details.'],
+  ['How are jobs priced?', 'Trade rates are agreed with you in advance, so you can quote your client with confidence. Every job is confirmed in writing before it runs.'],
+  ['How do you invoice?', 'Per job or monthly, subject to status, with your booking reference on every invoice. Payment by card or bank transfer.'],
+  ['How much notice do you need?', 'The more the better, especially for events and busy dates. For short-notice work, call or WhatsApp us and we will tell you straight away whether we can cover it.'],
+  ['Which areas do you cover?', 'Our base is Coalville, close to the M1 and East Midlands Airport. We cover Leicestershire, Nottinghamshire, Derbyshire, Staffordshire and the wider Midlands, and travel UK-wide for airport transfers, roadshows and events.'],
+];
+---
+<Base title="Chauffeur Affiliate & Subcontract Partner, East Midlands" description="Licensed chauffeur affiliate in Leicestershire and the East Midlands. Airport collections at East Midlands and Birmingham, events, overflow and white-label work for operators and agencies.">
+  <Hero
+    eyebrow="For operators, agencies and travel managers"
+    title="Your chauffeur partner in the East Midlands"
+    sub="Licensed, vetted and ready to work under your brand."
+    image="/fleet/bmw-i7-m70-xdrive/hotel.jpg"
+    crumbs={[{ label: 'Affiliate partners' }]}
+  />
+
+  <section class="section">
+    <div class="wrap narrow">
+      <span class="eyebrow">Affiliate and subcontract work</span>
+      <h2>When your clients travel to the Midlands, we look after them</h2>
+      <p>CK Cars works with chauffeur companies, private hire operators, travel management companies, event agencies and concierge services across the UK and abroad. When your client lands at East Midlands or Birmingham, has meetings in Leicester, Nottingham or Derby, or needs cars for an event in the region, we deliver the job to your standard and hand them back to you happy.</p>
+      <p>We are based in Coalville, close to the M1 and East Midlands Airport, so we can cover the region quickly without long dead mileage. We are a family-run business, so you deal directly with the people who own the cars and employ the chauffeurs.</p>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="eyebrow">What we cover</span>
+        <h2>Work we take on for partners</h2>
+      </div>
+      <div class="grid grid--3">
+        <div class="card"><h3>Airport collections</h3><p>Meet and greet at East Midlands, Birmingham, Manchester and the London airports, with flight tracking and an hour's free waiting after landing.</p></div>
+        <div class="card"><h3>Local executive travel</h3><p>Door-to-door journeys, client visits and station transfers for your clients across Leicestershire, Nottinghamshire, Derbyshire and Staffordshire.</p></div>
+        <div class="card"><h3>Overflow and busy dates</h3><p>Extra cars when you are fully booked, or when one of your own vehicles is off the road.</p></div>
+        <div class="card"><h3>Events</h3><p>Multi-vehicle work for race meetings, sporting fixtures, conferences and private events, including Royal Ascot.</p></div>
+        <div class="card"><h3>Roadshows and multi-day work</h3><p>Chauffeurs at your client's disposal for full days, multi-stop schedules and longer itineraries.</p></div>
+        <div class="card"><h3>Group transport</h3><p>Mercedes V-Class VIP for up to 6, and Ford Tourneo Customs for up to 8 with luggage.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two-col">
+      <div>
+        <span class="eyebrow">Working under your brand</span>
+        <h2>Your client stays your client</h2>
+        <ul class="ticks">
+          <li>Name boards with your company name or your client's name</li>
+          <li>No CK Cars marketing to your clients</li>
+          <li>Uniformed chauffeurs and valeted vehicles on every job</li>
+          <li>Every job confirmed in writing before it runs</li>
+          <li>Your booking reference on every invoice</li>
+        </ul>
+      </div>
+      <div>
+        <span class="eyebrow">Licensed and vetted</span>
+        <h2>The standard you'd expect of your own team</h2>
+        <ul class="ticks">
+          <li>{site.licence}</li>
+          <li>{site.vetting}</li>
+          <li>Executive fleet including the fully electric BMW i7 and the Mercedes-Benz S580e</li>
+          <li>Registered company: {site.legalName}, company number {site.companyNumber}</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="eyebrow">The fleet</span>
+        <h2>Vehicles available to partners</h2>
+      </div>
+      <FleetGrid />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <span class="eyebrow">How it works</span>
+      <h2>Simple to work with</h2>
+      <ul class="ticks">
+        <li><strong>Get in touch.</strong> Tell us about your business and the work you'd like to pass on, and we'll agree trade rates.</li>
+        <li><strong>Send a job.</strong> Email, call or WhatsApp us with the details, passenger name and any flight number.</li>
+        <li><strong>We confirm.</strong> You get written confirmation of the job and price.</li>
+        <li><strong>We deliver.</strong> Your client is looked after from pickup to drop-off.</li>
+        <li><strong>We invoice you.</strong> Per job or monthly, with your reference on every invoice.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap narrow">
+      <span class="eyebrow">Partner FAQ</span>
+      <h2>Questions from operators</h2>
+      {faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+    </div>
+  </section>
+
+  <section class="section" id="partner-enquiry">
+    <div class="wrap narrow">
+      <span class="eyebrow">Become a partner</span>
+      <h2>Talk to us about affiliate work</h2>
+      <p>Call <a href={site.phoneHref}>{site.phone}</a>, email <a href={`mailto:${site.email}`}>{site.email}</a>, or send us a message below.</p>
+      <EnquiryForm type="Affiliate" />
+    </div>
+  </section>
+</Base>
