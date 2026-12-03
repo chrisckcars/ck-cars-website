@@ -22,12 +22,15 @@ const four = slides.length > 1 ? [0, 1, 2, 3].map((i) => slides[i % slides.lengt
 <section class={tall ? 'hero hero--tall' : 'hero'}>
   {four.length
     ? <div class="hero__slides" aria-hidden="true">
-        {four.map((src, i) => <img class="hero__media hero__slide" src={src} alt="" loading={i === 0 ? 'eager' : 'lazy'} style={`--i:${i}`} />)}
+        {four.map((src, i) => <img class="hero__media hero__slide" src={src} alt="" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} sizes="100vw" style={`--i:${i}`} />)}
       </div>
     : videoSrc
-    ? <video class="hero__media" autoplay muted loop playsinline poster={image}><source src={videoSrc} type="video/mp4" /></video>
+    ? <>
+        <img class="hero__media" src={image} alt="" fetchpriority="high" sizes="100vw" />
+        <video class="hero__media hero__video" muted loop playsinline preload="none" aria-hidden="true" data-src={videoSrc}></video>
+      </>
     : image
-      ? <img class="hero__media" src={image} alt="" />
+      ? <img class="hero__media" src={image} alt="" fetchpriority="high" sizes="100vw" />
       : <Placeholder label={photoLabel} />}
   <div class="hero__shade"></div>
   <div class="wrap">
@@ -50,3 +53,17 @@ const four = slides.length > 1 ? [0, 1, 2, 3].map((i) => slides[i % slides.lengt
   </div>
 </section>
 {crumbSchema && <script type="application/ld+json" set:html={JSON.stringify(crumbSchema)} />}
+{videoSrc && <script is:inline>
+  // Drone film: only on larger screens with no data saver, and only after the page has loaded.
+  window.addEventListener('load', function () {
+    var v = document.querySelector('.hero__video');
+    var c = navigator.connection;
+    if (!v || !window.matchMedia('(min-width: 900px)').matches || (c && c.saveData)) return;
+    v.src = v.dataset.src;
+    v.addEventListener('canplay', function () { v.classList.add('is-playing'); v.play(); }, { once: true });
+  });
+</script>}
+<style>
+  .hero__video { opacity: 0; transition: opacity 1s; }
+  .hero__video.is-playing { opacity: 1; }
+</style>

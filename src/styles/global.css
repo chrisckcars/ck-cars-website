@@ -254,7 +254,7 @@ details p { margin-top: .75rem; }
 .footer__grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 2.5rem; }
 @media (max-width: 860px) { .footer__grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .footer__grid { grid-template-columns: 1fr; } }
-.footer h4 { color: #fff; font-family: var(--sans); font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; margin: 0 0 1.1rem; font-weight: 600; }
+.footer h4, .footer .footer__h { color: #fff; font-family: var(--sans); font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; margin: 0 0 1.1rem; font-weight: 600; }
 .footer a { display: block; text-decoration: none; padding: .22rem 0; }
 .footer a:hover { color: #fff; }
 .footer .logo-full { display: inline-block; margin-bottom: 1.4rem; }

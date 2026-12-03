@@ -40,7 +40,8 @@ const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : null;
     <meta property="og:type" content="website" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'LocalBusiness',
@@ -159,7 +160,7 @@ const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : null;
           <p class="small">{site.licence}</p>
         </div>
         <div>
-          <h4>Services</h4>
+          <h2 class="footer__h">Services</h2>
           <a href="/corporate-travel/">Corporate travel</a>
           <a href="/services-chauffeur/airport-transfers-leicestershire/">Airport transfers</a>
           <a href="/chauffeur-to-london/">Chauffeur to London</a>
@@ -171,7 +172,7 @@ const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : null;
           <a href="/our-fleet/">Fleet</a>
         </div>
         <div>
-          <h4>Company</h4>
+          <h2 class="footer__h">Company</h2>
           <a href="/home-3/about-us/">About</a>
           <a href="/blog/">Blog</a>
           <a href="/frequently-asked-questions/">FAQ</a>
@@ -180,7 +181,7 @@ const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : null;
           <a href="/contact-2/">Contact</a>
         </div>
         <div>
-          <h4>Contact</h4>
+          <h2 class="footer__h">Contact</h2>
           <a href={site.phoneHref}>{site.phone}</a>
           <a href={`mailto:${site.email}`}>{site.email}</a>
           {wa && <a href={wa}>WhatsApp</a>}
