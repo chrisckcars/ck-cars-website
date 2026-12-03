@@ -2,6 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import Hero from '../../../components/Hero.astro';
 import FleetGrid from '../../../components/FleetGrid.astro';
+import { site } from '../../../data/site.js';
 import TownsByCounty from '../../../components/TownsByCounty.astro';
 import { towns, airports, airportBase } from '../../../data/locations.js';
 import Legacy from '../../../components/Legacy.astro';
@@ -17,7 +18,7 @@ const { kind, item } = Astro.props;
 const isTown = kind === 'town';
 const heading = isTown && item.intro ? `Chauffeur and airport transfers in ${item.name}` : isTown ? `Airport transfers from ${item.name}` : `Leicestershire to ${item.name} Airport`;
 const desc = isTown
-  ? `Executive airport transfers from ${item.name} to East Midlands, Birmingham, Manchester, Heathrow and all major UK airports. Fixed prices, flight monitoring, uniformed chauffeurs.`
+  ? `Executive airport transfers from ${item.name} to East Midlands, Birmingham, Manchester, Heathrow and all major UK airports. Fixed prices, flight monitoring, suited chauffeurs.`
   : `Chauffeur airport transfers from Leicestershire to ${item.name} Airport. Fixed upfront pricing, real-time flight monitoring and meet & greet.`;
 const legacyMd = legacy.pages[item.slug];
 const rich = isTown && item.intro;
@@ -60,7 +61,7 @@ const nearby = (isTown ? towns : airports).filter((x) => x.slug !== item.slug);
         <h3>What's included</h3>
         <ul class="ticks">
           <li>Door-to-door collection at a fixed price</li>
-          <li>Uniformed, DBS-checked chauffeur, licensed by North West Leicestershire District Council</li>
+          <li>Suited, DBS-checked chauffeur, licensed by North West Leicestershire District Council</li>
           <li>Car valeted before every journey</li>
           <li>Help with luggage</li>
           <li>Payment by card or bank transfer, or on a corporate account</li>
@@ -85,7 +86,7 @@ const nearby = (isTown ? towns : airports).filter((x) => x.slug !== item.slug);
           <li>Real-time flight monitoring</li>
           <li>One hour of free waiting after landing</li>
           <li>Meet &amp; greet with a name board</li>
-          <li>Uniformed chauffeur and valeted vehicle</li>
+          <li>Suited chauffeur and valeted vehicle</li>
           <li>Help with luggage</li>
           <li>Corporate accounts available</li>
         </ul>
@@ -110,4 +111,13 @@ const nearby = (isTown ? towns : airports).filter((x) => x.slug !== item.slug);
       {isTown ? <TownsByCounty exclude={item.slug} /> : <div class="linklist">{nearby.map((n) => <a href={`${airportBase}/${n.slug}/`}>{n.name}</a>)}</div>}
     </div>
   </section>
+  {isTown && <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: `Chauffeur and airport transfers in ${item.name}`,
+    serviceType: 'Chauffeur service',
+    provider: { '@id': `${site.url}/#business` },
+    areaServed: { '@type': 'Place', name: `${item.name}${item.county ? ', ' + item.county.replace(' & Rutland', '') : ''}` },
+    url: new URL(Astro.url.pathname, site.url).href,
+  })} />}
 </Base>

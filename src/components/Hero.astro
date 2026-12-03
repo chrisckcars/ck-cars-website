@@ -7,6 +7,16 @@ const {
   photoLabel = 'Page header image (landscape, wide)', actions = true,
 } = Astro.props;
 // Slideshow uses exactly 4 slots (repeats photos if fewer)
+const crumbSchema = crumbs.length > 0 ? {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [{ label: 'Home', href: '/' }, ...crumbs].map((c, i, all) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.label,
+    item: new URL(c.href || (i === all.length - 1 ? Astro.url.pathname : '/'), site.url).href,
+  })),
+} : null;
 const four = slides.length > 1 ? [0, 1, 2, 3].map((i) => slides[i % slides.length]) : [];
 ---
 <section class={tall ? 'hero hero--tall' : 'hero'}>
@@ -39,3 +49,4 @@ const four = slides.length > 1 ? [0, 1, 2, 3].map((i) => slides[i % slides.lengt
     </div>
   </div>
 </section>
+{crumbSchema && <script type="application/ld+json" set:html={JSON.stringify(crumbSchema)} />}

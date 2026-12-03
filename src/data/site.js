@@ -16,6 +16,12 @@ export const site = {
   operatingCentre: '20 Wyggeston Road, Coalville, Leicestershire, LE67 3RE',
   payment: 'Card or bank transfer. Corporate account facilities available, subject to status.',
   airportWaiting: 'One hour of free waiting after landing. Your chauffeur enters the arrivals hall 20–40 minutes after landing, depending on the airport.',
+  // Official profiles, used in the schema data Google reads (sameAs).
+  socialProfiles: [
+    'https://www.facebook.com/ckcarsgb',
+    'https://www.instagram.com/ckcars/',
+    'https://www.linkedin.com/company/ckcars/',
+  ],
   guild: 'Chris and Kelly are both Full, assessed members of the Guild of Professional Chauffeurs.',
   guildUrl: 'https://guildofprofessionalchauffeurs.co.uk/',
   vetting: 'Every chauffeur holds a full enhanced DBS check and is licensed by North West Leicestershire District Council.',

@@ -1,6 +1,7 @@
 ---
 import { isPublished } from '../../content.config.js';
 import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site.js';
 import Hero from '../../components/Hero.astro';
 import { getCollection, render } from 'astro:content';
 
@@ -29,7 +30,11 @@ const date = post.data.date.toLocaleDateString('en-GB', { day: 'numeric', month:
     '@context': 'https://schema.org', '@type': 'BlogPosting',
     headline: post.data.title, description: post.data.description,
     datePublished: post.data.date.toISOString(),
-    author: { '@type': 'Organization', name: 'CK Cars' },
+    dateModified: post.data.date.toISOString(),
+    ...(post.data.image && { image: new URL(post.data.image, site.url).href }),
+    mainEntityOfPage: new URL(`/blog/${post.id}/`, site.url).href,
+    author: { '@type': 'Organization', name: 'CK Cars', url: site.url },
+    publisher: { '@id': `${site.url}/#business` },
   })} />
 </Base>
 <style>

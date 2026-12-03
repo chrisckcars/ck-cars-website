@@ -38,7 +38,7 @@ We can add cost centres, purchase order numbers or any other reference your fina
 
 ## What your travellers get
 
-Your people are collected from the door by a uniformed chauffeur in a valeted executive car. Every chauffeur holds a full enhanced DBS check and is licensed by North West Leicestershire District Council. For airport journeys, we track the flight and allow an hour of free waiting after landing.
+Your people are collected from the door by a suited chauffeur in a valeted executive car. Every chauffeur holds a full enhanced DBS check and is licensed by North West Leicestershire District Council. For airport journeys, we track the flight and allow an hour of free waiting after landing.
 
 The real benefit is time. A two-hour motorway drive becomes two hours of calls, emails or rest, and your traveller arrives ready to work.
 
