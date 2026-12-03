@@ -1,0 +1,100 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import FleetGrid from '../components/FleetGrid.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { site, bookHref } from '../data/site.js';
+
+const uses = [
+  ['Meetings in the City and Canary Wharf', 'Door to door from home or the office to your meeting, with your chauffeur waiting nearby and ready when you finish.'],
+  ['Days with several stops', 'Client visits across London in one day. Your chauffeur handles the traffic, the drop-offs and the parking while you move between meetings.'],
+  ['Theatre, concerts and dinners', 'An evening in the West End without worrying about the last train home. Your chauffeur collects you at the door when the show ends.'],
+  ['Sporting and hospitality events', 'Wembley, Twickenham, Lord\'s, Wimbledon and the O2. Arrive relaxed and avoid the post-event crush for trains.'],
+  ['Hotel stays and city breaks', 'Taken to your London hotel with your luggage, and collected at the end of your stay.'],
+  ['Embassies, hospitals and appointments', 'Calm, punctual travel to important appointments, with no parking to find when you arrive.'],
+];
+
+const faqs = [
+  ['Is a chauffeur better than the train to London?', 'It depends on the trip. The train is quick from Leicester, Loughborough and Nottingham to St Pancras, but you still need to get to the station, park, and then cross London to your meeting. A chauffeur takes you from your front door to the door of your meeting, with your luggage, and brings you home whenever you are ready. For groups, several meetings or late finishes, it is often the better option.'],
+  ['Will the chauffeur wait for us in London?', 'Yes. For wait-and-return journeys and full days, your chauffeur stays nearby and is ready when you need them. Tell us your plans and we will quote for the whole day.'],
+  ['Can we work during the journey?', 'Yes. Our cars are quiet and comfortable, so you can take calls, prepare for your meeting or simply rest. Your chauffeur is discreet and your conversations stay private.'],
+  ['Which car should we choose?', 'For one to three passengers, the BMW i7 or Mercedes-Benz S580e. For teams of up to six, the Mercedes V-Class VIP, and up to eight in the Ford Tourneo Custom.'],
+  ['Is the price fixed?', 'Yes. Every journey is priced and agreed before you travel. Corporate accounts can be invoiced monthly, per job or per project.'],
+];
+---
+<Base title="Chauffeur to London from Leicester, Nottingham & Derby" description="Chauffeur-driven days and journeys to London from Leicestershire, Nottinghamshire and Derbyshire. Meetings, theatre, events and hotels, door to door at a fixed price.">
+  <Hero
+    eyebrow="Door to door, to the capital"
+    title="Chauffeur to London from Leicestershire and the East Midlands"
+    sub="Meetings, events and evenings out in London, without the trains, the Tube or the parking."
+    image="/fleet/bmw-i7-m70-xdrive/hotel.jpg"
+    crumbs={[{ label: 'Services', href: '/services-chauffeur/' }, { label: 'Chauffeur to London' }]}
+  />
+
+  <section class="section">
+    <div class="wrap narrow">
+      <span class="eyebrow">London, without the hassle</span>
+      <h2>From your front door to theirs</h2>
+      <p>London is close enough from the East Midlands for a day trip, but getting there is rarely simple. You drive to the station, find a parking space, take the train to St Pancras, then cross London by Tube or taxi, all before your first meeting. Coming home means doing it all again in reverse, often late and tired.</p>
+      <p>With CK Cars, your chauffeur collects you from home or the office in Leicestershire, Nottinghamshire, Derbyshire or Staffordshire and drives you straight to your meeting, hotel or venue in London. You can work, take calls or rest on the way. When you're ready to come home, your chauffeur is waiting.</p>
+      <p>It's particularly good value for groups, where one car replaces several train tickets, and for long days with several stops, when your chauffeur can move you around London from one meeting to the next.</p>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="eyebrow">What clients use us for</span>
+        <h2>Popular London journeys</h2>
+      </div>
+      <div class="grid grid--3">
+        {uses.map(([t, d]) => <div class="card"><h3>{t}</h3><p>{d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two-col">
+      <div>
+        <span class="eyebrow">How it works</span>
+        <h2>One-way, wait-and-return or full day</h2>
+        <ul class="ticks">
+          <li><strong>One-way</strong> to a London hotel, office or station, with your luggage.</li>
+          <li><strong>Wait and return</strong> for meetings, shows and events. Your chauffeur waits nearby and brings you home.</li>
+          <li><strong>Full day</strong> at your disposal, for roadshows and days with several meetings.</li>
+          <li><strong>Airport add-ons</strong>, combining a London day with a Heathrow, Gatwick or London City Airport transfer.</li>
+        </ul>
+      </div>
+      <aside class="panel">
+        <h3>Plan your London trip</h3>
+        <p>Get an instant price for a one-way journey online, or call us for wait-and-return and full days.</p>
+        <a class="btn btn--gold" href={bookHref}>Get a quote / Book now</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <h2>Choose your vehicle</h2>
+      <FleetGrid />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <span class="eyebrow">London FAQ</span>
+      <h2>Questions about London journeys</h2>
+      {faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+      <p class="small muted" style="margin-top:1.5rem">Booking for a business? See <a href="/corporate-travel/">corporate travel</a>. Flying from a London airport? See <a href="/services-chauffeur/airport-transfers-leicestershire/">airport transfers</a>.</p>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap narrow">
+      <span class="eyebrow">Enquire</span>
+      <h2>Tell us about your London trip</h2>
+      <p>Call <a href={site.phoneHref}>{site.phone}</a> or send us your plans below.</p>
+      <EnquiryForm type="General" />
+    </div>
+  </section>
+</Base>
