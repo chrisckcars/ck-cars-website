@@ -4,7 +4,8 @@
 #    (lower case, hyphens, no spaces — this becomes the web address /blog/royal-ascot-2027/)
 # 2. Fill in the four lines below.
 # 3. Write the post underneath the second line of dashes.
-# 4. Commit. The site rebuilds and the post goes live in about 2 minutes.
+# 4. Commit. The post goes live on its date: today or earlier = in about 2 minutes,
+#    a future date = automatically that morning.
 # Files starting with an underscore (like this one) are ignored.
 
 title: "Your headline here"

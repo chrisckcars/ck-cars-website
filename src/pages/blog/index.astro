@@ -1,11 +1,12 @@
 ---
+import { isPublished } from '../../content.config.js';
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
 import { getCollection } from 'astro:content';
 import legacy from '../../data/legacy.json';
 
 const posts = [
-  ...(await getCollection('blog', ({ data }) => !data.draft)).map((p) => ({ href: `/blog/${p.id}/`, data: p.data })),
+  ...(await getCollection('blog', isPublished)).map((p) => ({ href: `/blog/${p.id}/`, data: p.data })),
   { href: '/leicester-chauffeur/', data: { title: legacy.post.title, description: 'Everything you need to know about hiring a chauffeur in Leicester.', date: new Date(legacy.post.date) } },
 ].sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const fmt = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });

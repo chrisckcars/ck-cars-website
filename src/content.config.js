@@ -17,3 +17,7 @@ const blog = defineCollection({
 });
 
 export const collections = { blog };
+
+// A post goes live once its date has arrived (and it isn't a draft).
+// Future-dated posts are built on the day by the scheduled deploy in .github/workflows/deploy.yml.
+export const isPublished = ({ data }) => !data.draft && data.date.valueOf() <= Date.now();
