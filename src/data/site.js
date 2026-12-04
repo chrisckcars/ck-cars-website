@@ -69,6 +69,7 @@ export const menu = {
   primary: [
     { label: 'Corporate travel', href: '/corporate-travel/' },
     { label: 'Airport transfers', href: '/services-chauffeur/airport-transfers-leicestershire/' },
+    { label: 'Private aviation', href: '/private-aviation/' },
     { label: 'Chauffeur to London', href: '/chauffeur-to-london/' },
     { label: 'Cruise transfers', href: '/cruise-transfers/' },
     { label: 'Events', href: '/events/' },
