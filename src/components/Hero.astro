@@ -59,8 +59,11 @@ const four = slides.length > 1 ? [0, 1, 2, 3].map((i) => slides[i % slides.lengt
     var v = document.querySelector('.hero__video');
     var c = navigator.connection;
     if (!v || !window.matchMedia('(min-width: 900px)').matches || (c && c.saveData)) return;
+    v.preload = 'auto';
+    v.addEventListener('playing', function () { v.classList.add('is-playing'); }, { once: true });
     v.src = v.dataset.src;
-    v.addEventListener('canplay', function () { v.classList.add('is-playing'); v.play(); }, { once: true });
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
   });
 </script>}
 <style>
