@@ -2,8 +2,8 @@
 title: "How Corporate Chauffeur Accounts Work"
 description: "What a corporate chauffeur account is, how booking and invoicing work, and when it makes sense for your business. A plain-English guide from CK Cars."
 date: 2026-11-25
-image: "/media/chauffeurs.jpg"
-imageAlt: "CK Cars chauffeurs with the fleet"
+image: "/fleet/bmw-i7-m70-xdrive/st-ermins-hotel.jpg"
+imageAlt: "CK Cars BMW i7 outside St Ermin's Hotel, London"
 draft: false
 ---
 

@@ -5,7 +5,10 @@ import { site, bookHref } from '../data/site.js';
 const {
   title, sub, eyebrow, crumbs = [], tall = false, image, videoSrc, slides = [],
   photoLabel = 'Page header image (landscape, wide)', actions = true,
+  // imagePosition: which part of the photo to keep when it is cropped, e.g. '70% 60%'.
+  imagePosition,
 } = Astro.props;
+const posStyle = imagePosition ? `object-position:${imagePosition}` : undefined;
 // Slideshow uses exactly 4 slots (repeats photos if fewer)
 const crumbSchema = crumbs.length > 0 ? {
   '@context': 'https://schema.org',
@@ -26,11 +29,11 @@ const four = slides.length > 1 ? [0, 1, 2, 3].map((i) => slides[i % slides.lengt
       </div>
     : videoSrc
     ? <>
-        <img class="hero__media" src={image} alt="" fetchpriority="high" sizes="100vw" />
+        <img class="hero__media" src={image} alt="" fetchpriority="high" sizes="100vw" style={posStyle} />
         <video class="hero__media hero__video" muted loop playsinline preload="none" aria-hidden="true" data-src={videoSrc}></video>
       </>
     : image
-      ? <img class="hero__media" src={image} alt="" fetchpriority="high" sizes="100vw" />
+      ? <img class="hero__media" src={image} alt="" fetchpriority="high" sizes="100vw" style={posStyle} />
       : <Placeholder label={photoLabel} />}
   <div class="hero__shade"></div>
   {(four.length > 0 || videoSrc) && (
