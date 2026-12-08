@@ -56,7 +56,7 @@ export const site = {
 
   // Contact form endpoint (Lambda + SES behind CloudFront). Only works on the CloudFront site.
   // Cloudflare Web Analytics (cookie-free). Paste the token from the snippet Cloudflare gives you.
-  cloudflareAnalyticsToken: '',
+  cloudflareAnalyticsToken: '8a611640ab3e442887bae57e185fca4f',
   formEndpoint: '/api/contact',
 };
 
