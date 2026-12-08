@@ -12,6 +12,7 @@ title: "Your headline here"
 description: "One sentence for Google and the blog listing (about 150 characters)."
 date: 2027-01-15
 image: "/blog/your-photo.jpg"   # optional: upload the photo to public/blog/ first
+imagePosition: "50% 70%"        # optional: which part of the photo to keep in the banner (across, down)
 imageAlt: "Describe the photo"  # optional
 draft: false                    # set to true to hide the post until it's ready
 ---

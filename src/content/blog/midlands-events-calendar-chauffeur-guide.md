@@ -3,6 +3,7 @@ title: "The Year's Big Events: A Chauffeur Guide from the Midlands"
 description: "From Cheltenham to Silverstone, Royal Ascot and Wimbledon: the year's big sporting and social events, and how to travel to them in comfort from the Midlands."
 date: 2027-03-18
 image: "/fleet/mercedes-benz-v-class-vip/venue.jpg"
+imagePosition: "50% 85%"
 imageAlt: "Mercedes V-Class VIP at an event venue"
 draft: false
 ---

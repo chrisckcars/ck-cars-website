@@ -20,12 +20,12 @@ const crumbSchema = crumbs.length > 0 ? {
     item: new URL(c.href || (i === all.length - 1 ? Astro.url.pathname : '/'), site.url).href,
   })),
 } : null;
-const four = slides.length > 1 ? [0, 1, 2, 3].map((i) => slides[i % slides.length]) : [];
+const four = slides.length > 1 ? [0, 1, 2, 3].map((i) => slides[i % slides.length]).map((s) => (typeof s === 'string' ? { src: s } : s)) : [];
 ---
 <section class={tall ? 'hero hero--tall' : 'hero'}>
   {four.length
     ? <div class="hero__slides" aria-hidden="true">
-        {four.map((src, i) => <img class="hero__media hero__slide" src={src} alt="" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} sizes="100vw" style={`--i:${i}`} />)}
+        {four.map((s, i) => <img class="hero__media hero__slide" src={s.src} alt="" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} sizes="100vw" style={`--i:${i}${s.pos ? `;object-position:${s.pos}` : ''}`} />)}
       </div>
     : videoSrc
     ? <>

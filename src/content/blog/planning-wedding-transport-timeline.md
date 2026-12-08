@@ -3,6 +3,7 @@ title: "Planning Your Wedding Transport: A Simple Timeline"
 description: "When to book your wedding cars, who needs transport on the day, and how to plan timings so everyone arrives calm. A practical guide for couples in the Midlands."
 date: 2027-01-07
 image: "/media/wedding-cars.jpg"
+imagePosition: "50% 85%"
 imageAlt: "Wedding cars dressed with ribbons"
 draft: false
 ---
