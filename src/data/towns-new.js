@@ -20,7 +20,7 @@ export const newTowns = [
       ['Manchester', 'For northern and long-haul departures.'],
     ],
     business: 'We drive executives and their guests across the city, from the business parks at Grove Park, Meridian and Fosse Park to the University of Leicester, De Montfort University and the city-centre offices around the station. Leicester station is on the main line to London St Pancras, and we run regular station transfers for clients catching trains or arriving to meet you.',
-    occasions: 'Match days at the King Power Stadium and Welford Road, shows at the Curve and De Montfort Hall, and evenings out in the city are all part of our work. Visitors also come from around the world for the King Richard III Visitor Centre, Leicester Cathedral and the National Space Centre, and we collect them from the airport or station and drive them between the sights. For football travel, see our Leicester City page.',
+    occasions: 'We can take you to match days at the King Power Stadium and Welford Road, shows at the Curve and De Montfort Hall, and evenings out in the city. Visitors also come from around the world for the King Richard III Visitor Centre, Leicester Cathedral and the National Space Centre, and we collect them from the airport or station and drive them between the sights. For football travel, see our Leicester City page.',
     nearby: ['Loughborough', 'Hinckley', 'Market Harborough', 'Lutterworth', 'Melton Mowbray', 'Coalville'],
   },
   {
@@ -229,7 +229,7 @@ export const newTowns = [
       ['London Stansted', 'Via the M1 and A14, or the A1.'],
     ],
     business: 'We drive visitors arriving at East Midlands to offices across the city, the University of Nottingham, Nottingham Trent University, the Queen\'s Medical Centre and the science parks. Nottingham station is on the main line to London St Pancras, and we run regular station transfers.',
-    occasions: 'Match days at the City Ground, Meadow Lane and Trent Bridge, concerts at the Motorpoint Arena and nights out in the city are all part of our work. See our Nottingham Forest and Notts County pages for football travel.',
+    occasions: 'We can take you to match days at the City Ground, Meadow Lane and Trent Bridge, concerts at the Motorpoint Arena and nights out in the city. See our Nottingham Forest and Notts County pages for football travel.',
     nearby: ['West Bridgford', 'Beeston', 'Long Eaton', 'Mansfield', 'Loughborough', 'Newark'],
   },
   {
@@ -285,7 +285,7 @@ export const newTowns = [
       ['London Heathrow', 'Down the M1 and M25.'],
     ],
     business: 'We drive business travellers, engineers and visiting clients across north Nottinghamshire, with corporate accounts available for companies that need regular, reliable travel.',
-    occasions: 'Match days at Mansfield Town, weddings at venues around Sherwood Forest and evenings out in Nottingham are all part of our work. See our Mansfield Town page for football travel.',
+    occasions: 'We can take you to match days at Mansfield Town, weddings at venues around Sherwood Forest and evenings out in Nottingham. See our Mansfield Town page for football travel.',
     nearby: ['Nottingham', 'Newark', 'Southwell', 'Alfreton', 'Chesterfield'],
   },
   {
@@ -303,7 +303,7 @@ export const newTowns = [
       ['London Heathrow', 'Via the A1 and M25, or the M1.'],
       ['Manchester', 'For long-haul and northern routes.'],
     ],
-    business: 'We run station transfers from Newark Northgate, airport transfers and executive travel to meetings across the region. Newark Showground hosts trade shows and events throughout the year, and we drive exhibitors and visitors to and from it.',
+    business: 'We run station transfers from Newark Northgate, airport transfers and executive travel to meetings across the region. Newark Showground hosts trade shows and events throughout the year, and we can take exhibitors and visitors to and from it.',
     occasions: 'We also drive weddings at venues around Newark and the Trent Valley, along with special occasions and evenings out in Nottingham and Lincoln.',
     nearby: ['Southwell', 'Nottingham', 'Mansfield', 'Melton Mowbray', 'Oakham'],
   },
@@ -342,7 +342,7 @@ export const newTowns = [
       ['London Heathrow', 'Via the M42 and M40, or the M1.'],
     ],
     business: 'Burton is famous for brewing and is home to major manufacturers and distribution businesses. Just outside the town, St George\'s Park welcomes football teams, coaches and corporate visitors all year. We meet visitors at the airport or station and take them to site, their hotel or their next meeting.',
-    occasions: 'Match days at Burton Albion, weddings at nearby venues such as Hoar Cross Hall, and evenings out in Derby and Birmingham are all part of our work. See our Burton Albion page for football travel.',
+    occasions: 'We can take you to match days at Burton Albion, weddings at nearby venues such as Hoar Cross Hall, and evenings out in Derby and Birmingham. See our Burton Albion page for football travel.',
     nearby: ['Tutbury', 'Swadlincote', 'Repton', 'Lichfield', 'Uttoxeter', 'Ashby-de-la-Zouch'],
   },
   {
@@ -396,7 +396,7 @@ export const newTowns = [
       ['London Heathrow', 'Via the M1 and M25, or the M42 and M40.'],
     ],
     business: 'JCB\'s world headquarters at nearby Rocester brings visiting dealers, engineers and executives into the area all year. We meet visitors at the airport or station and take them to site, their hotel or their next meeting.',
-    occasions: 'Race days at Uttoxeter Racecourse, days out at Alton Towers and weddings across Staffordshire are all part of our work.',
+    occasions: 'We can take you to race days at Uttoxeter Racecourse, days out at Alton Towers and weddings across Staffordshire.',
     nearby: ['Burton upon Trent', 'Tutbury', 'Ashbourne', 'Lichfield', 'Derby'],
   },
   // ---------------- Added Dec 2026: more Leicestershire ----------------
@@ -435,7 +435,7 @@ export const newTowns = [
       ['Manchester', 'For long-haul and northern routes.'],
     ],
     business: 'We drive professionals from Oadby and Wigston to meetings in Leicester, Birmingham and London, and run station transfers to Leicester and Market Harborough for trains to London St Pancras. Corporate accounts are available for local businesses.',
-    occasions: 'Race days and events at Leicester Racecourse in Oadby, evenings out in Leicester and weddings across the south of the county are all part of our work.',
+    occasions: 'We can take you to race days and events at Leicester Racecourse in Oadby, evenings out in Leicester and weddings across the south of the county.',
     nearby: ['Leicester', 'Market Harborough', 'Lutterworth', 'Hinckley', 'Melton Mowbray'],
   },
   {
@@ -509,7 +509,7 @@ export const newTowns = [
       ['London Heathrow', 'Via the M42 and M40.'],
     ],
     business: 'With the motorway on the doorstep, Measham suits businesses with staff travelling across the country. We run airport transfers, client collections and executive travel to meetings in Birmingham, Leicester and London.',
-    occasions: 'Days out at Conkers and across the National Forest, trips to Twycross Zoo and weddings across North West Leicestershire are all part of our work.',
+    occasions: 'We can take you to days out at Conkers and across the National Forest, trips to Twycross Zoo and weddings across North West Leicestershire.',
     nearby: ['Ashby-de-la-Zouch', 'Ibstock', 'Swadlincote', 'Tamworth', 'Coalville'],
   },
   // ---------------- Added Dec 2026: more Nottinghamshire ----------------
@@ -567,7 +567,7 @@ export const newTowns = [
       ['Manchester', 'For long-haul and northern routes.'],
     ],
     business: 'We drive professionals from Bingham to meetings in Nottingham, Grantham and London, and run transfers to Nottingham and Grantham stations for fast trains south.',
-    occasions: 'Weddings at venues across the Vale of Belvoir, days out at Belvoir Castle and evenings in Nottingham are all part of our work.',
+    occasions: 'We can take you to weddings at venues across the Vale of Belvoir, days out at Belvoir Castle and evenings in Nottingham.',
     nearby: ['Radcliffe-on-Trent', 'West Bridgford', 'Newark', 'Melton Mowbray', 'Nottingham'],
   },
   {
@@ -643,7 +643,7 @@ export const newTowns = [
       ['Liverpool', 'Via the M6.'],
     ],
     business: 'Stafford station is on the West Coast Main Line, with fast trains to London and the North West. We run station transfers, airport collections for visiting clients and executive travel for businesses around the town.',
-    occasions: 'Shows and events at the Staffordshire County Showground, days out at Shugborough and weddings at venues such as Ingestre Hall are all part of our work.',
+    occasions: 'We can take you to shows and events at the Staffordshire County Showground, days out at Shugborough and weddings at venues such as Ingestre Hall.',
     nearby: ['Stone', 'Rugeley', 'Uttoxeter', 'Lichfield'],
   },
   {
@@ -661,7 +661,7 @@ export const newTowns = [
       ['London Heathrow', 'Via the M42 and M40.'],
     ],
     business: 'Rugeley is home to large distribution sites, and local businesses use us for airport transfers, client collections and executive travel. Rugeley Trent Valley station is on the line between Stafford and Lichfield.',
-    occasions: 'Weddings and spa days at Hoar Cross Hall, trips around Cannock Chase and Blithfield Reservoir, and evenings out in Lichfield and Birmingham are all part of our work.',
+    occasions: 'We can take you to weddings and spa days at Hoar Cross Hall, trips around Cannock Chase and Blithfield Reservoir, and evenings out in Lichfield and Birmingham.',
     nearby: ['Lichfield', 'Stafford', 'Uttoxeter', 'Burton upon Trent'],
   },
   {
@@ -680,7 +680,7 @@ export const newTowns = [
       ['Liverpool', 'Via the M6.'],
     ],
     business: 'We drive professionals from Stone to meetings across Staffordshire, Stoke-on-Trent and beyond, and run transfers to Stafford station for fast trains to London.',
-    occasions: 'Weddings and spa days at Moddershall Oaks, days out at Trentham Gardens and evenings out across the area are all part of our work.',
+    occasions: 'We can take you to weddings and spa days at Moddershall Oaks, days out at Trentham Gardens and evenings out across the area.',
     nearby: ['Stafford', 'Uttoxeter', 'Rugeley'],
   },
   // ---------------- Added Dec 2026: Warwickshire ----------------

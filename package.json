@@ -4,12 +4,13 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/optimise-images.mjs",
+    "build": "node scripts/check-redirects.mjs && astro build && node scripts/optimise-images.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
     "astro": "^7.4.13",
-    "marked": "^18.3.0"
+    "marked": "^18.3.0",
+    "sharp": "^0.35.5"
   }
 }

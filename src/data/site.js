@@ -10,10 +10,9 @@ export const site = {
   whatsapp: '441530542123',
   address: 'Coalville, Leicestershire',
   area: 'Based in Coalville. We cover Leicestershire and the East Midlands, and travel UK-wide for airport transfers and events.',
-  licence: 'Licensed operator with North West Leicestershire District Council (PHO5)',
+  licence: 'Licensed private hire operator, North West Leicestershire District Council (PHO5)',
   companyNumber: '14977425',
   registeredOffice: 'Lonsdale House, High Street, Lutterworth, Leicestershire, LE17 4AD',
-  operatingCentre: '20 Wyggeston Road, Coalville, Leicestershire, LE67 3RE',
   payment: 'Card or bank transfer. Corporate account facilities available, subject to status.',
   airportWaiting: 'One hour of free waiting after landing. Your chauffeur enters the arrivals hall 20–40 minutes after landing, depending on the airport.',
   // Official profiles, used in the schema data Google reads (sameAs).
@@ -50,7 +49,7 @@ export const site = {
 
   // Review platforms. Leave a url empty to hide that platform.
   reviews: {
-    trustpilot: { label: 'Trustpilot', score: '4.6', count: 42, url: 'https://uk.trustpilot.com/review/ck-cars.co.uk', leave: 'https://uk.trustpilot.com/evaluate/ck-cars.co.uk' },
+    trustpilot: { label: 'Trustpilot', score: '4.6', count: 42, asOf: 'December 2026', url: 'https://uk.trustpilot.com/review/ck-cars.co.uk', leave: 'https://uk.trustpilot.com/evaluate/ck-cars.co.uk' },
     google: { label: 'Google', url: 'https://g.page/r/CdvtvIXvizxEEAE', leave: 'https://g.page/r/CdvtvIXvizxEEAE/review' },
     facebook: { label: 'Facebook', url: 'https://www.facebook.com/ckcarsgb/reviews', leave: 'https://www.facebook.com/ckcarsgb/reviews' },
   },

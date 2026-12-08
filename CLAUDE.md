@@ -12,6 +12,9 @@ Read this before changing anything. It records the decisions made with the owner
 - Payment: card or bank transfer; corporate accounts subject to status; invoicing monthly, per job, per project or per passenger, with cost centres or PO references.
 - Private aviation: has worked at both East Midlands private terminals (Signature, Advantage Flight Support), Birmingham, Manchester, Luton and Farnborough. Planeside access **subject to pre-approval** only.
 - Cruise: clients send the confirmed disembarkation time; the collection is set to match. No free-waiting promise for cruises.
+- Accessibility: **assistance dogs are welcome at no extra charge**. Wheelchair-accessible vehicles **may be possible through a trusted associate, depending on availability**; recommend booking well in advance.
+- Child seats: passengers bring and fit their own (terms). Cancellation: free more than 48 hours before, 50% between 48 and 24 hours, 100% within 24 hours (terms).
+- Reviews are on **Google, Facebook and Trustpilot** only. **No testimonials** on the site (the old ones could not be traced). Link to the review platforms instead. Date any review figure ("as at").
 - Fleet and capacities live in `src/data/fleet.js`. BMW i7 LCi (2027) joins March 2027.
 
 ## Content rules
@@ -19,7 +22,8 @@ Read this before changing anything. It records the decisions made with the owner
 - **No prices** anywhere, including "from £" prices. Weddings and proms are always quoted individually.
 - **No drive times** or specific event dates unless Chris supplies them.
 - **Never invent facts** about the business (response times, waiting policies, clients, awards). If unsure, leave it out and ask Chris.
-- Address: show **"Coalville, Leicestershire"** only. Never publish a street address (the Google Business Profile hides it as a service-area business).
+- Address: show **"Coalville, Leicestershire"** only. Never publish the operating centre's street address (the Google Business Profile hides it as a service-area business). The registered office (accountants, Lutterworth) is shown where company law requires it.
+- The FAQ (`src/pages/frequently-asked-questions.astro`) only holds answers Chris has confirmed. Add to it only from confirmed facts.
 - Town and area pages must each have **genuinely local copy** (villages, routes, employers, venues). No template text with the name swapped.
 - Client names and logos only with each client's permission.
 
@@ -40,6 +44,13 @@ Read this before changing anything. It records the decisions made with the owner
 - Hero drone film loads only on screens 900px+ wide, after page load; phones get the still image.
 - Contact form: Lambda + SES behind CloudFront (`infra/ck-cars-site.yaml`). Booking: CDS widget on `/book/`.
 - Never change or remove existing page URLs without adding a redirect; many keep old WordPress addresses for SEO.
+- **Redirects live in `src/data/redirects.json` and must also be copied into the CloudFront Function (`REDIRECTS` in `infra/ck-cars-site.yaml`).** The build fails if the two differ. Live redirects only change when the stack is updated.
+- **Changes to `infra/ck-cars-site.yaml` do not deploy by pushing.** Chris must update the `ck-cars-site` stack in CloudFormation.
+- Contact form: suspected spam is still delivered, with "[Check: possible spam]" in the subject. Every enquiry is copied to a DynamoDB table for 90 days, and failures email an alert (SNS). After sending, visitors go to `/enquiry-sent/`.
+- Security headers, including a Content-Security-Policy, are set in `SecurityHeadersPolicy` in the template. Adding an outside script, iframe or analytics service means adding it there too.
+- Fonts are self-hosted in `public/fonts/` (no Google Fonts).
+- Share image: `public/brand/share-ck-cars-i7.jpg` by default; pages can pass `shareImage` to `Base`.
+- Review findings from December 2026, with evidence: `docs/website-review-2026-12.md`.
 
 ## Before pushing
 - Build must pass, with no broken internal links.

@@ -1,5 +1,14 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { readFileSync } from 'node:fs';
+
+// Old addresses that move to a new page. One list, in src/data/redirects.json.
+// Live, the CloudFront Function answers these with a 301; Astro also builds an instant-redirect page
+// for each, as a fallback. Addresses with a file extension (e.g. .xml) are handled by CloudFront only.
+const { redirects: all } = JSON.parse(readFileSync(new URL('./src/data/redirects.json', import.meta.url), 'utf8'));
+const redirects = Object.fromEntries(Object.entries(all).filter(([from]) => !from.slice(0, -1).includes('.')));
+const redirectPaths = new Set(Object.keys(all));
+const hidden = /\/(thank-you|enquiry-sent|client-login|review|404)\/?$/;
 
 export default defineConfig({
   site: 'https://www.ck-cars.co.uk',
@@ -7,19 +16,9 @@ export default defineConfig({
   // sitemap-index.xml for Google. Leaves out pages that shouldn't be in search, and redirect stubs.
   integrations: [
     sitemap({
-      filter: (page) => !/\/(thank-you|enquiry-sent|client-login|review|404)\/?$/.test(page)
-        && !/\/(services-chauffeur\/about-2|privacy-policy-2|chauffeur-in-leicestershire|leicestershire-chauffeur|chauffeur-leicester|airport-transfers-leicestershire)\/$/.test(new URL(page).pathname.replace(/^\/services-chauffeur\/airport-transfers-leicestershire\/$/, '/keep/')),
+      filter: (page) => !hidden.test(page) && !redirectPaths.has(new URL(page).pathname),
     }),
   ],
   build: { format: 'directory' },
-  // Old addresses that move to a new page. Pages built as instant redirects.
-  redirects: {
-    '/services-chauffeur/about-2/': '/home-3/about-us/',
-    '/privacy-policy-2/': '/privacy-policy/',
-    // Old blog posts that were copied from Wikipedia: redirected rather than carried over
-    '/chauffeur-in-leicestershire/': '/',
-    '/leicestershire-chauffeur/': '/',
-    '/chauffeur-leicester/': '/',
-    '/airport-transfers-leicestershire/': '/services-chauffeur/airport-transfers-leicestershire/',
-  },
+  redirects,
 });

@@ -51,7 +51,7 @@ jobs:
 
       - name: Upload photos and video (cached for 30 days; use a new file name when replacing one)
         run: |
-          for d in fleet media brand; do
+          for d in fleet media brand fonts; do
             if [ -d "dist/$d" ]; then
               aws s3 sync "dist/$d" "s3://${{ vars.S3_BUCKET }}/$d" --delete \
                 --cache-control "public, max-age=2592000"
@@ -61,7 +61,7 @@ jobs:
       - name: Upload pages (cached briefly so updates show quickly)
         run: |
           aws s3 sync dist "s3://${{ vars.S3_BUCKET }}" --delete \
-            --exclude "_astro/*" --exclude "fleet/*" --exclude "media/*" --exclude "brand/*" \
+            --exclude "_astro/*" --exclude "fleet/*" --exclude "media/*" --exclude "brand/*" --exclude "fonts/*" \
             --cache-control "public, max-age=300"
 
       - name: Remove old fingerprinted assets

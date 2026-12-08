@@ -2,10 +2,10 @@
 title: "Airport Meet & Greet: What to Expect From Your Chauffeur"
 description: "How a CK Cars airport collection works, from flight tracking to the arrivals hall — so you know exactly what happens after you land."
 date: 2026-11-28
+image: "/fleet/bmw-i7-m70-xdrive/hotel.jpg"
+imageAlt: "CK Cars BMW i7 waiting for an airport collection"
 draft: false
 ---
-
-*[Sample post — edit or replace before launch.]*
 
 After a long flight, the last thing anyone wants is to hunt for a taxi or pay for a car park they can't find. Here's what happens when CK Cars collects you from the airport.
 

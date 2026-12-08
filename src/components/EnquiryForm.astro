@@ -15,7 +15,7 @@ const placeholder = {
 ---
 <form class="form" id={id} action={site.formEndpoint} method="post" data-enquiry novalidate>
   <input type="hidden" name="type" value={type} />
-  <input type="hidden" name="ts" value="" />
+  <input type="hidden" name="elapsed" value="" />
   <div class="hp" aria-hidden="true">
     <label>Leave this field empty<input type="text" name="company_website" tabindex="-1" autocomplete="off" /></label>
   </div>
@@ -68,6 +68,7 @@ const placeholder = {
   <p class="small muted">We'll only use your details to reply to your enquiry. See our <a href="/privacy-policy/">privacy policy</a>.</p>
   <div><button class="btn btn--gold" type="submit">Send enquiry</button></div>
   <div class="form__status" role="status" aria-live="polite" hidden></div>
+  <noscript><p class="small">This form needs JavaScript. Please call <a href="tel:+441530542123">01530 542123</a> or email <a href="mailto:info@ck-cars.co.uk">info@ck-cars.co.uk</a> instead.</p></noscript>
 </form>
 
 <script>
@@ -75,8 +76,9 @@ const placeholder = {
     el.addEventListener('click', () => { try { el.showPicker(); } catch {} }),
   );
   document.querySelectorAll<HTMLFormElement>('[data-enquiry]').forEach((form) => {
-    const ts = form.querySelector<HTMLInputElement>('input[name="ts"]')!;
-    ts.value = String(Date.now());
+    // Time from page load to send, measured on this device (not affected by a wrong clock).
+    const elapsed = form.querySelector<HTMLInputElement>('input[name="elapsed"]')!;
+    const loadedAt = performance.now();
     const status = form.querySelector<HTMLElement>('.form__status')!;
     const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
     const show = (state: string, msg: string) => { status.hidden = false; status.dataset.state = state; status.textContent = msg; };
@@ -84,6 +86,7 @@ const placeholder = {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!form.checkValidity()) { form.reportValidity(); return; }
+      elapsed.value = String(Math.round(performance.now() - loadedAt));
       const data = new FormData(form);
       const reason = String(data.get('reason') || '');
       if (reason) { data.set('message', `${data.get('type') === 'Tours' ? 'Tour' : 'Request'}: ${reason}\n\n${data.get('message') || ''}`); data.delete('reason'); }
@@ -105,9 +108,10 @@ const placeholder = {
         });
         const data = await res.json().catch(() => ({}));
         if (res.ok && data.ok) {
-          form.reset();
-          ts.value = String(Date.now());
           show('ok', data.message || 'Thank you. We’ll be in touch shortly.');
+          form.reset();
+          // A separate page, so sent enquiries can be counted in analytics.
+          window.location.assign('/enquiry-sent/');
         } else {
           show('error', data.message || 'Sorry, that didn’t send. Please call 01530 542123 or email info@ck-cars.co.uk.');
         }

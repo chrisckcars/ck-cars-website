@@ -1,0 +1,22 @@
+{
+  "_note": "Old addresses and where they now go. The same list must appear in the CloudFront Function in infra/ck-cars-site.yaml (REDIRECTS); the build fails if they differ. Keys end in /.",
+  "redirects": {
+    "/services-chauffeur/about-2/": "/home-3/about-us/",
+    "/privacy-policy-2/": "/privacy-policy/",
+    "/chauffeur-in-leicestershire/": "/",
+    "/leicestershire-chauffeur/": "/",
+    "/chauffeur-leicester/": "/",
+    "/airport-transfers-leicestershire/": "/services-chauffeur/airport-transfers-leicestershire/",
+    "/leicester-chauffeur/": "/blog/",
+    "/home-3/": "/",
+    "/category/chauffeur/": "/blog/",
+    "/tag/airport-transfer/": "/blog/",
+    "/tag/chauffeur/": "/blog/",
+    "/tag/leicester/": "/blog/",
+    "/tag/leicestershire/": "/blog/",
+    "/tag/leicestershire-chauffeur/": "/blog/",
+    "/author/admin/": "/blog/",
+    "/feed/": "/blog/",
+    "/sitemap_index.xml/": "/sitemap-index.xml"
+  }
+}
