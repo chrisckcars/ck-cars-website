@@ -18,6 +18,7 @@ const date = post.data.date.toLocaleDateString('en-GB', { day: 'numeric', month:
     eyebrow={date}
     title={post.data.title}
     image={post.data.image}
+    imagePosition={post.data.imagePosition}
     crumbs={[{ label: 'Blog', href: '/blog/' }, { label: post.data.title }]}
   />
   <section class="section">

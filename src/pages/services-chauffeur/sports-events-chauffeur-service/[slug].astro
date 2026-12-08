@@ -12,11 +12,22 @@ export function getStaticPaths() {
 const { c } = Astro.props;
 const legacyMd = legacy.pages[c.slug];
 const others = clubs.filter((o) => o.slug !== c.slug);
+// Group vehicles for match days, rotated across the club pages. Manchester City gets the i7 outside the Etihad.
+const clubHeroes = [
+  { src: '/fleet/ford-tourneo-custom/front-three-quarter.jpg', pos: '62% 70%' },
+  { src: '/fleet/mercedes-benz-v-class-vip/front-three-quarter.jpg', pos: '60% 50%' },
+  { src: '/fleet/ford-tourneo-custom/stately-home.jpg', pos: '50% 55%' },
+  { src: '/fleet/ford-tourneo-custom-2022/front-three-quarter.jpg', pos: '55% 70%' },
+];
+const hero = c.stadium === 'Etihad Stadium'
+  ? { src: '/fleet/bmw-i7-m70-xdrive/stadium-night.jpg', pos: '55% 40%' }
+  : clubHeroes[clubs.indexOf(c) % clubHeroes.length];
 ---
 <Base title={`Sports & Event Travel: ${c.name}`} description={`Chauffeur travel from Leicestershire to ${c.name} at ${c.stadium}. Door-to-gate drop-off, flexible return times and group vehicles.`}>
   <Hero
     eyebrow="Sports & event travel"
-    image="/fleet/ford-tourneo-custom/front-three-quarter.jpg"
+    image={hero.src}
+    imagePosition={hero.pos}
     title={`Chauffeur travel to ${c.name}`}
     sub={`${c.stadium}, ${c.city}`}
     crumbs={[{ label: 'Sports & Events', href: `${clubBase}/` }, { label: c.name }]}

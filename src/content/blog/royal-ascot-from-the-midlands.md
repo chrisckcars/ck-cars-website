@@ -3,6 +3,7 @@ title: "Getting to Royal Ascot from the Midlands"
 description: "Heading to Royal Ascot from Leicestershire or the East Midlands? Planning the journey, dress code reminders and why a chauffeur makes the day easier."
 date: 2027-03-04
 image: "/fleet/bmw-i7-m70-xdrive/holland-cooper.jpg"
+imagePosition: "50% 80%"
 imageAlt: "BMW i7 ready for a day at the races"
 draft: false
 ---

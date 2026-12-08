@@ -13,7 +13,7 @@ const { v } = Astro.props;
 const others = fleet.filter((o) => o.slug !== v.slug);
 const heroVideo = v.videos?.[0]?.src;
 // Animated banner for vehicles without film: crossfade through the exterior photos
-const heroSlides = heroVideo ? [] : (v.gallery || []).filter((g) => !/cabin|seat|screen|headrest|luggage|lounge|starlight|interior/i.test(g.src)).slice(0, 4).map((g) => g.src);
+const heroSlides = heroVideo ? [] : (v.gallery || []).filter((g) => !/cabin|seat|screen|headrest|luggage|lounge|starlight|interior/i.test(g.src)).slice(0, 4).map((g) => ({ src: g.src, pos: g.pos }));
 const extraShots = v.slug === 'mercedes-benz-v-class-vip' ? ['Starlight headliner at dusk']
   : v.slug === 'bmw-i7-m70-xdrive' ? ['Rear theatre screen', 'Swarovski crystal lights detail'] : [];
 ---
@@ -23,6 +23,7 @@ const extraShots = v.slug === 'mercedes-benz-v-class-vip' ? ['Starlight headline
     title={v.name}
     sub={`Up to ${v.passengers} passengers · ${v.luggage}`}
     image={v.image}
+    imagePosition={v.heroPos}
     videoSrc={heroVideo}
     slides={heroSlides}
     tall={!!heroVideo || heroSlides.length > 1}

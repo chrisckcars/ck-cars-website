@@ -26,11 +26,29 @@ const airportBySlugName = Object.fromEntries(airports.map((a) => [a.name, a]));
 const clubBase = '/services-chauffeur/sports-events-chauffeur-service';
 const nearbyTowns = rich ? item.nearby.map((n) => towns.find((t) => t.name === n)).filter(Boolean) : [];
 const nearby = (isTown ? towns : airports).filter((x) => x.slug !== item.slug);
+// Hero photos rotate across the town and airport pages so neighbouring pages don't all look the same.
+const townHeroes = [
+  { src: '/fleet/bmw-i7-m70-xdrive/dakota-hotel.jpg', pos: '70% 60%' },
+  { src: '/fleet/mercedes-benz-s580e/autumn-front-three-quarter.jpg', pos: '78% 62%' },
+  { src: '/fleet/mercedes-benz-v-class-vip/hotel.jpg', pos: '62% 85%' },
+  { src: '/fleet/tesla-model-y-long-range-awd/front-three-quarter.jpg', pos: '68% 70%' },
+  { src: '/fleet/ford-tourneo-custom/church.jpg', pos: '45% 85%' },
+  { src: '/media/i7-hall.jpg', pos: '72% 90%' },
+];
+const airportHeroes = [
+  { src: '/fleet/bmw-i7-m70-xdrive/airport-terminal.jpg', pos: '62% 55%' },
+  { src: '/fleet/bmw-i7-m70-xdrive/glass-entrance.jpg', pos: '50% 60%' },
+  { src: '/fleet/bmw-i7-m70-xdrive/front.jpg', pos: '70% 55%' },
+];
+const pool = isTown ? townHeroes : airportHeroes;
+const list = isTown ? towns : airports;
+const hero = pool[Math.max(0, list.findIndex((x) => x.slug === item.slug)) % pool.length];
 ---
 <Base title={item.title} description={rich ? item.description : desc}>
   <Hero
     eyebrow="Airport transfers"
-    image={isTown ? "/fleet/mercedes-benz-s580e/rear-cabin.jpg" : "/fleet/bmw-i7-m70-xdrive/hotel.jpg"}
+    image={hero.src}
+    imagePosition={hero.pos}
     title={heading}
     sub="Fixed prices · Flight monitoring · Meet & greet"
     crumbs={[{ label: 'Airport Transfers', href: `${airportBase}/` }, { label: item.name }]}
