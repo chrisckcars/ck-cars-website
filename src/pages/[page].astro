@@ -21,7 +21,7 @@ export function getStaticPaths() {
 const { title, kind } = Astro.props;
 const isLegal = kind === 'legal' || kind === 'company';
 ---
-<Base title={title} description={isLegal ? `${site.legalName} — ${title}.` : `${title} — CK Cars executive chauffeurs, Coalville, Leicestershire.`} noindex={kind === 'sent'}>
+<Base title={title} description={isLegal ? `${site.legalName}: ${title}.` : `${title}. CK Cars executive chauffeurs, Coalville, Leicestershire.`} noindex={kind === 'sent'}>
   {kind === 'post'
     ? <Hero eyebrow="Article" title={title} crumbs={[{ label: 'Blog', href: '/blog/' }, { label: title }]} />
     : <section class="section" style="padding-bottom:0"><div class="wrap narrow"><span class="eyebrow">{isLegal ? 'Legal' : 'Thank you'}</span><h1>{title}</h1></div></section>}

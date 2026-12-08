@@ -13,7 +13,7 @@ const { c } = Astro.props;
 const legacyMd = legacy.pages[c.slug];
 const others = clubs.filter((o) => o.slug !== c.slug);
 ---
-<Base title={`Sports & Event Travel – ${c.name}`} description={`Chauffeur travel from Leicestershire to ${c.name} at ${c.stadium}. Door-to-gate drop-off, flexible return times and group vehicles.`}>
+<Base title={`Sports & Event Travel: ${c.name}`} description={`Chauffeur travel from Leicestershire to ${c.name} at ${c.stadium}. Door-to-gate drop-off, flexible return times and group vehicles.`}>
   <Hero
     eyebrow="Sports & event travel"
     image="/fleet/ford-tourneo-custom/front-three-quarter.jpg"
@@ -25,7 +25,7 @@ const others = clubs.filter((o) => o.slug !== c.slug);
     <div class="wrap two-col">
       {legacyMd ? <div><Legacy md={legacyMd} /></div> : (<div>
         <p class="lead">Heading to {c.stadium}? Leave the driving and the parking to us. We collect from your door anywhere in Leicestershire and the East Midlands, drop you as close to the ground as allowed, and are waiting when the final whistle goes.</p>
-        <p>Perfect for groups and corporate hospitality — our Ford Tourneo Customs and V-Class VIP keep the whole party together.</p>
+        <p>Perfect for groups and corporate hospitality: our Ford Tourneo Customs and V-Class VIP keep the whole party together.</p>
         <ul class="ticks">
           <li>Door-to-gate drop-off</li>
           <li>No parking, no designated driver</li>

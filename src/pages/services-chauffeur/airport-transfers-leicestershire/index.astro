@@ -34,7 +34,7 @@ const others = airports.filter((a) => !main.includes(a.name));
     <div class="wrap">
       <div class="section__head">
         <span class="eyebrow">Airports</span>
-        <h2>Where we fly you from</h2>
+        <h2>Airports we cover</h2>
       </div>
       <div class="linklist">
         {main.map((n) => byName[n] && <a href={`${airportBase}/${byName[n].slug}/`}><span>{n}</span><span class="code">{airportCodes[n]}</span></a>)}

@@ -11,7 +11,7 @@ export const fleet = [
     bestFor: 'Flagship executive and VIP travel',
     notes: 'Fully electric. Rear theatre screen. Swarovski crystal exterior lights.',
     summary: 'Our flagship. Fully electric, near-silent and beautifully finished, with a rear theatre screen for the journey.',
-    highlights: ['100% electric — zero tailpipe emissions', 'Rear theatre screen', 'Swarovski crystal exterior lights', 'Quiet, refined cabin'],
+    highlights: ['100% electric, with zero tailpipe emissions', 'Rear theatre screen', 'Swarovski crystal exterior lights', 'Quiet, refined cabin'],
     image: '/fleet/bmw-i7-m70-xdrive/front-three-quarter.jpg',
     films: [{ src: '/fleet/bmw-i7-m70-xdrive/theatre-screen-film.mp4', poster: '/fleet/bmw-i7-m70-xdrive/theatre-screen-film.jpg', label: 'The 31-inch rear theatre screen' }],
     gallery: [
@@ -41,7 +41,7 @@ export const fleet = [
     bestFor: 'Executive and corporate travel',
     notes: 'Plug-in hybrid. Classic S-Class comfort.',
     summary: 'The benchmark executive saloon. Silent electric running in town and classic S-Class comfort on the motorway.',
-    highlights: ['Plug-in hybrid — silent electric running in town', 'Classic S-Class rear comfort', 'Ideal for corporate travel'],
+    highlights: ['Plug-in hybrid, with silent electric running in town', 'Classic S-Class rear comfort', 'Ideal for corporate travel'],
     image: '/fleet/mercedes-benz-s580e/front-three-quarter.jpg',
     gallery: [
       { src: '/fleet/mercedes-benz-s580e/front-three-quarter.jpg', alt: 'Mercedes-Benz S580e outside a classical building' },
@@ -149,9 +149,9 @@ export const fleet = [
     image: '/fleet/bmw-i7-lci/front-three-quarter.jpg',
     renderNote: 'Images are manufacturer renders of our vehicle’s specification.',
     summary:
-      'Our second BMW i7 arrives in March 2027 — the updated model, finished in Vancouver Green with BMW Individual Smoke White Merino leather. Fully electric, near-silent and exceptionally refined.',
+      'Our second BMW i7 arrives in March 2027: the updated model, finished in Vancouver Green with BMW Individual Smoke White Merino leather. Fully electric, near-silent and exceptionally refined.',
     highlights: [
-      '100% electric — zero tailpipe emissions',
+      '100% electric, with zero tailpipe emissions',
       'Vancouver Green with BMW Individual Smoke White Merino leather',
       'Sky Lounge panoramic glass roof',
       'Bowers & Wilkins Diamond Surround Sound',

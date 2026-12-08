@@ -1,6 +1,6 @@
 ---
 title: "Airport Meet & Greet: What to Expect From Your Chauffeur"
-description: "How a CK Cars airport collection works, from flight tracking to the arrivals hall — so you know exactly what happens after you land."
+description: "How a CK Cars airport collection works, from flight tracking to the arrivals hall, so you know exactly what happens after you land."
 date: 2026-11-28
 image: "/fleet/bmw-i7-m70-xdrive/hotel.jpg"
 imageAlt: "CK Cars BMW i7 waiting for an airport collection"
@@ -11,7 +11,7 @@ After a long flight, the last thing anyone wants is to hunt for a taxi or pay fo
 
 ## Before you fly
 
-When you book, we take your flight number. That's all we need — there's no need to call us if your plans shift slightly.
+When you book, we take your flight number. That's all we need: there's no need to call us if your plans shift slightly.
 
 ## While you're in the air
 

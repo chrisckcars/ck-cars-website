@@ -72,6 +72,7 @@ export const menu = {
     { label: 'Chauffeur to London', href: '/chauffeur-to-london/' },
     { label: 'Cruise transfers', href: '/cruise-transfers/' },
     { label: 'Events', href: '/events/' },
+    { label: 'Sporting events', href: '/services-chauffeur/sports-events-chauffeur-service/' },
     { label: 'Weddings', href: '/weddings/' },
     { label: 'Prom cars', href: '/prom-cars/' },
     { label: 'Tours', href: '/tours/' },

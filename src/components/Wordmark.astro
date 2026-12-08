@@ -5,11 +5,11 @@
 const { href = '/', variant = 'header', alwaysDark = false } = Astro.props;
 ---
 {variant === 'full' ? (
-  <a href={href} class="logo-full" aria-label="CK Cars — home">
-    <img src="/brand/logo-dark-sm.png" alt="CK Cars — Discreet. Punctual. Immaculate." width="140" height="214" />
+  <a href={href} class="logo-full" aria-label="CK Cars home page">
+    <img src="/brand/logo-dark-sm.png" alt="CK Cars. Discreet. Punctual. Immaculate." width="140" height="214" />
   </a>
 ) : (
-  <a href={href} class="wordmark" aria-label="CK Cars — home">
+  <a href={href} class="wordmark" aria-label="CK Cars home page">
     {alwaysDark
       ? <img class="wordmark__mono" src="/brand/monogram-dark.png" alt="" width="34" height="48" />
       : <>

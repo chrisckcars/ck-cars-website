@@ -3,14 +3,24 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 import { clubs, clubBase } from '../data/clubs.js';
+
+// Sporting destinations. "We can take you to", not a list of past jobs.
+const sports = [
+  ['Football', 'Match days and hospitality at grounds across the Midlands and beyond, from the King Power Stadium and the City Ground to Wembley.', [['Match-day travel pages', `${clubBase}/`]]],
+  ['Horse racing', 'Royal Ascot, Cheltenham and race days closer to home at Leicester, Nottingham, Uttoxeter and Southwell.', []],
+  ['Rugby', 'Leicester Tigers at Welford Road, Premiership days and internationals at Twickenham.', []],
+  ['Cricket', 'Test and county cricket at Trent Bridge, Edgbaston and Lord\'s.', []],
+  ['Motorsport', 'The British Grand Prix at Silverstone, and racing and events at Donington Park on our doorstep.', []],
+  ['Tennis and golf', 'Wimbledon, plus golf days and tournaments at courses across the Midlands.', []],
+];
 ---
-<Base title="Event Chauffeur Hire: Royal Ascot, Sport & VIP Days" description="Chauffeur travel for Royal Ascot, supercar meets, VIP days and sporting events. Multi-vehicle coordination and the Mercedes V-Class VIP.">
+<Base title="Event Chauffeur Hire: Royal Ascot, Sport & VIP Days" description="Chauffeur travel for sporting events, Royal Ascot, race days, football, rugby, cricket and motorsport, plus supercar meets and VIP days. Multi-vehicle coordination.">
   <Hero
     eyebrow="Events"
     title="Arrive together. Leave when you're ready."
-    sub="Royal Ascot, supercar meets, VIP days and match days."
+    sub="Royal Ascot, match days, motorsport, supercar meets and VIP days."
     image="/fleet/mercedes-benz-v-class-vip/venue.jpg"
-    photoLabel="Event arrival — Ascot or supercar meet (check permission)"
+    photoLabel="Event arrival: Ascot or supercar meet"
     crumbs={[{ label: 'Events' }]}
   />
 
@@ -23,6 +33,25 @@ import { clubs, clubBase } from '../data/clubs.js';
   </section>
 
   <section class="section section--alt">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="eyebrow">Sporting events</span>
+        <h2>Arrive for kick-off, leave at the final whistle</h2>
+        <p>No parking, no queues for trains and no designated driver. Your chauffeur drops you as close to the entrance as is allowed and is waiting when you come out.</p>
+      </div>
+      <div class="grid grid--3">
+        {sports.map(([name, text, links]) => (
+          <div class="card">
+            <h3>{name}</h3>
+            <p>{text}</p>
+            {links.map(([label, href]) => <p class="small"><a class="link" href={href}>{label} →</a></p>)}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
     <div class="wrap two-col">
       <div>
         <span class="eyebrow">Multi-vehicle coordination</span>
@@ -49,9 +78,9 @@ import { clubs, clubBase } from '../data/clubs.js';
 
   <section class="section section--alt">
     <div class="wrap">
-      <span class="eyebrow">Sport</span>
-      <h2>Match-day travel</h2>
-      <div class="linklist" style="margin-top:1.5rem">{clubs.map((c) => <a href={`${clubBase}/${c.slug}/`}>{c.name}</a>)}</div>
+      <span class="eyebrow">Football</span>
+      <h2>Match-day travel by club</h2>
+      <div class="linklist" style="margin-top:1.5rem">{clubs.map((c) => <a href={`${clubBase}/${c.slug}/`}><span>{c.name}</span><span class="code">{c.stadium}</span></a>)}</div>
     </div>
   </section>
 
