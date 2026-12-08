@@ -16,7 +16,6 @@ export function getStaticPaths() {
     ...legal.map(([page, title]) => ({ params: { page }, props: { title, kind: 'legal' } })),
     { params: { page: 'legal' }, props: { title: 'Company Details', kind: 'company' } },
     { params: { page: 'enquiry-sent' }, props: { title: 'Message Sent', kind: 'sent' } },
-    { params: { page: 'leicester-chauffeur' }, props: { title: legacy.post.title, kind: 'post' } },
   ];
 }
 const { title, kind } = Astro.props;
@@ -31,28 +30,59 @@ const isLegal = kind === 'legal' || kind === 'company';
       {title === 'Terms & Conditions' && <Legacy md={legacy.terms} />}
       {title === 'Privacy Policy' && (
         <div class="prose">
-          <p class="todo">[Draft — the old privacy policy was WordPress's default text about blog comments. Check this before launch.]</p>
+          <p class="small muted">Last updated: December 2026</p>
           <h2>Who we are</h2>
-          <p>{site.legalName}, trading as CK Cars, {site.operatingCentre}. Contact: {site.email} or {site.phone}.</p>
+          <p>{site.legalName}, trading as CK Cars, is responsible for the personal data described here. Registered office: {site.registeredOffice}. Contact us about your data at <a href={`mailto:${site.email}`}>{site.email}</a> or on {site.phone}.</p>
           <h2>What we collect</h2>
-          <p>When you send an enquiry, we receive the details you enter: your name, email, phone number and journey details. When you book, the booking system collects the details needed to carry out your journey and take payment.</p>
-          <h2>How we use it</h2>
-          <p>Only to reply to your enquiry, arrange and carry out your journey, take payment and keep the records the law requires. We never sell your details or use them for marketing without your consent.</p>
-          <h2>Who we share it with</h2>
-          <p>Our booking system provider (Chauffeur Drive Systems), our card payment provider (Stripe), and Amazon Web Services, which hosts this website and delivers enquiry emails. Each processes data only on our instructions.</p>
+          <ul>
+            <li><strong>Enquiries:</strong> the details you enter in a form on this website: your name, email address, phone number, journey or event details and your message.</li>
+            <li><strong>Bookings:</strong> the details needed to carry out your journey and take payment, collected through our booking system.</li>
+            <li><strong>Messages:</strong> anything you send us by email, phone or WhatsApp.</li>
+            <li><strong>Website use:</strong> if we use visitor statistics, only anonymous totals (see our <a href="/cookie-policy/">cookie policy</a>). The servers that run this website also see your IP address when you visit, as all websites do.</li>
+          </ul>
+          <h2>Why we use it, and our lawful basis</h2>
+          <ul>
+            <li><strong>To reply to an enquiry, quote and carry out your journey:</strong> because it is needed for a contract with you, or to take steps you have asked for before one.</li>
+            <li><strong>To keep financial and booking records:</strong> because the law requires it.</li>
+            <li><strong>To keep the website secure and filter out spam:</strong> in our legitimate interests.</li>
+          </ul>
+          <p>We never sell your details, and we do not use them for marketing without your consent.</p>
+          <h2>Who receives it</h2>
+          <ul>
+            <li><strong>Chauffeur Drive Systems</strong>, our booking system provider. Its booking form uses Google Maps for address suggestions.</li>
+            <li><strong>Stripe</strong>, which processes card payments.</li>
+            <li><strong>Amazon Web Services</strong>, which hosts this website, delivers enquiry emails and holds a copy of each enquiry.</li>
+            <li><strong>Microsoft</strong>, which provides our email (Microsoft 365).</li>
+            <li><strong>WhatsApp (Meta)</strong>, if you choose to message us on WhatsApp.</li>
+            <li><strong>OpenStreetMap</strong>, which displays the map on our contact page and so receives your IP address when that page loads.</li>
+            <li><strong>Cloudflare</strong>, if we use its visitor statistics, which do not identify you.</li>
+          </ul>
+          <p>Most of these act on our instructions. Some, such as Stripe, Google and Meta, also use some data for their own purposes, such as preventing fraud. Their own privacy notices apply to that use.</p>
+          <h2>Data sent outside the UK</h2>
+          <p>Some of these providers may process data outside the UK. Where they do, it is protected by UK adequacy regulations or by contract terms approved for that purpose.</p>
           <h2>How long we keep it</h2>
-          <p>Enquiries for up to two years. Booking and payment records for six years, for tax purposes.</p>
+          <ul>
+            <li>A copy of each website enquiry is kept for 90 days in our website system, then deleted automatically.</li>
+            <li>Enquiry emails and messages for up to two years.</li>
+            <li>Booking and payment records for six years, for tax and accounting purposes.</li>
+          </ul>
           <h2>Your rights</h2>
-          <p>You can ask to see, correct or delete the personal data we hold about you by emailing {site.email}. If you're unhappy with how we've handled your data, you can complain to the Information Commissioner's Office (ico.org.uk).</p>
+          <p>You can ask to see the personal data we hold about you, to correct it, to delete it, to restrict or object to how we use it, or to receive a copy to give to someone else. Email <a href={`mailto:${site.email}`}>{site.email}</a> and we will reply within one month.</p>
+          <h2>Complaints</h2>
+          <p>If you are unhappy with how we have handled your data, please tell us first at <a href={`mailto:${site.email}`}>{site.email}</a> and we will look into it. If you are still not satisfied, you can complain to the UK's data protection regulator, the Information Commission (formerly the Information Commissioner's Office), at <a href="https://ico.org.uk" rel="noopener">ico.org.uk</a>.</p>
         </div>
       )}
       {title === 'Cookie Policy' && (
         <div class="prose">
-          <p class="todo">[Draft — check before launch.]</p>
-          <p>This website does not use advertising or tracking cookies.</p>
-          <p>We use Cloudflare Web Analytics to count visits and see which pages are popular. It does not set cookies, does not use your IP address to identify you and does not track you across other websites. It only gives us anonymous totals.</p>
-          <p>It remembers whether you chose light or dark mode, using your browser's local storage. That stays on your device and is not sent to us.</p>
-          <p>The booking form is provided by Chauffeur Drive Systems and uses Google Maps for address suggestions. Those services may set their own cookies when you use the booking page. Card payments are handled by Stripe.</p>
+          <p class="small muted">Last updated: December 2026</p>
+          <p>This website does not use advertising or tracking cookies, and it does not set any cookies of its own.</p>
+          <p>If we use Cloudflare Web Analytics to count visits and see which pages are popular, it does not set cookies, does not use your IP address to identify you and does not follow you across other websites. It only gives us anonymous totals.</p>
+          <p>The site remembers whether you chose light or dark mode, using your browser's local storage. That stays on your device and is not sent to us.</p>
+          <p>Some pages include services from other providers, which may set their own cookies when you use them:</p>
+          <ul>
+            <li>The booking form on our <a href="/book/">booking page</a> is provided by Chauffeur Drive Systems and uses Google Maps for address suggestions. Card payments are handled by Stripe.</li>
+            <li>The map on our contact page is provided by OpenStreetMap.</li>
+          </ul>
         </div>
       )}
       {kind === 'legal' && <p class="small muted">{site.legalName} trades as CK Cars.</p>}
@@ -65,7 +95,6 @@ const isLegal = kind === 'legal' || kind === 'company';
             <dt>Company number</dt><dd>{site.companyNumber}</dd>
             <dt>Registered office</dt><dd>{site.registeredOffice}</dd>
             <dt>Operator licence</dt><dd>{site.licence}</dd>
-            <dt>Operating centre</dt><dd>{site.operatingCentre}</dd>
             <dt>Payment</dt><dd>{site.payment}</dd>
             <dt>Contact</dt><dd>{site.phone} · {site.email}</dd>
           </dl>

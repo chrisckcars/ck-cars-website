@@ -1,21 +1,54 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
-import legacy from '../data/legacy.json';
 import { site } from '../data/site.js';
-const faqs = [
-  ...legacy.faq,
-  ['How long will you wait at the airport?', site.airportWaiting + ' That leaves time to clear passport control and collect your bags.'],
-  ['Are your chauffeurs vetted?', site.vetting],
-  ['Do you have electric vehicles?', 'Yes. The BMW i7 and Tesla Model Y are fully electric, and the Mercedes-Benz S580e is a plug-in hybrid.'],
+// Answers written from the facts in CLAUDE.md and the terms and conditions.
+// Only add an answer here once Chris has confirmed it.
+const groups = [
+  ['Booking and prices', [
+    ['How do I book?', 'Get an instant fixed price and book online on our booking page, call or WhatsApp us on 01530 542123, or email info@ck-cars.co.uk. Corporate account clients can also book through the client portal.'],
+    ['How much does a journey cost?', 'Every journey is priced individually, and the price is agreed before you travel. For most journeys you can get an instant price on our booking page. Weddings, proms and events are always quoted individually.'],
+    ['Is the price fixed?', 'Yes, for the journey as booked. Changes to the route, or extra pick-ups and drop-offs, may change the price.'],
+    ['How do I pay?', site.payment],
+    ['What if I need to cancel?', 'Please let us know as soon as you can. Cancelling more than 48 hours before the journey costs nothing. Between 48 and 24 hours before, we charge 50% of the fee, and within 24 hours the full fee. Wedding bookings have their own terms, set out in our terms and conditions.'],
+    ['Can I book directly with a chauffeur?', 'No. Please make every booking with CK Cars directly, so it is confirmed and recorded properly.'],
+  ]],
+  ['Airport transfers', [
+    ['How long will you wait at the airport?', site.airportWaiting + ' That leaves time to clear passport control and collect your bags.'],
+    ['What if my flight is delayed?', 'Give us your flight number when you book. We track the flight and adjust your collection time to match, so you do not need to call us.'],
+    ['Where will my chauffeur meet me?', 'In the arrivals hall, with a name board. Your chauffeur enters arrivals 20 to 40 minutes after you land, depending on the airport, and helps with your luggage.'],
+    ['Which airports do you cover?', 'Every major UK airport, including East Midlands, Birmingham, Manchester and all the London airports. See our airport transfers page for the full list.'],
+  ]],
+  ['Vehicles and chauffeurs', [
+    ['Which vehicles do you have?', 'The BMW i7 M70 and Mercedes-Benz S580e executive saloons, a Tesla Model Y, a Mercedes-Benz V-Class VIP for up to six, and two Ford Tourneo Customs for up to eight. See our fleet page for passenger and luggage details.'],
+    ['Do you have electric vehicles?', 'Yes. The BMW i7 and Tesla Model Y are fully electric, and the Mercedes-Benz S580e is a plug-in hybrid.'],
+    ['Are your chauffeurs vetted?', site.vetting + ' ' + site.guild],
+    ['What do your chauffeurs wear?', 'Our chauffeurs always wear formal suits.'],
+    ['How many passengers and cases can I bring?', 'It depends on the vehicle, and we never carry more passengers than a vehicle is licensed for. Tell us how many are travelling and what luggage you have, and we will recommend the right vehicle.'],
+    ['Do you provide child seats?', 'No. If you are travelling with young children, please bring your own child seats and fit them yourself.'],
+  ]],
+  ['Accessibility', [
+    ['Do you accept assistance dogs?', 'Yes. Assistance dogs are welcome in all our vehicles, at no extra charge.'],
+    ['Can you provide a wheelchair-accessible vehicle?', 'It may be possible, through one of our trusted associates, depending on availability. Please contact us as early as you can, as booking well in advance is recommended.'],
+  ]],
+  ['Areas and accounts', [
+    ['Where do you cover?', 'We are based in Coalville and cover Leicestershire and the wider Midlands every day. We travel UK-wide for airport transfers, roadshows and events.'],
+    ['Do you offer corporate accounts?', 'Yes, subject to status. Account clients can be invoiced monthly, per job, per project or per passenger, with cost centres or purchase order references on every invoice. See our corporate travel page.'],
+  ]],
 ];
+const faqs = groups.flatMap(([, items]) => items);
 ---
-<Base title="Chauffeur FAQs: Booking, Airports & Payment" description="Answers to common questions about booking a CK Cars chauffeur: pricing, airport collections, payment and corporate accounts.">
-  <Hero eyebrow="FAQ" title="Frequently asked questions" crumbs={[{ label: 'FAQ' }]} />
+<Base title="Chauffeur FAQs: Booking, Airports & Payment" description="Answers to common questions about booking a CK Cars chauffeur: prices, airport collections, payment, accessibility and corporate accounts.">
+  <Hero eyebrow="FAQ" title="Frequently asked questions" image="/fleet/mercedes-benz-s580e/rear-cabin.jpg" crumbs={[{ label: 'FAQ' }]} />
   <section class="section">
     <div class="wrap" style="max-width:820px">
       
-      {faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+      {groups.map(([heading, items]) => (
+        <>
+          <h2 style="margin-top:2rem">{heading}</h2>
+          {items.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+        </>
+      ))}
     </div>
   </section>
   <script type="application/ld+json" set:html={JSON.stringify({

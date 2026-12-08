@@ -9,7 +9,7 @@ Metadata:
   AWS::CloudFormation::Interface:
     ParameterGroups:
       - Label: { default: 'Contact form' }
-        Parameters: [EnquiryToEmail, EnquiryFromEmail, EnquiryFromName, CreateSesIdentity, SesDomain, RateLimitPerHour]
+        Parameters: [EnquiryToEmail, EnquiryFromEmail, EnquiryFromName, AlertEmail, CreateSesIdentity, SesDomain, RateLimitPerHour]
       - Label: { default: 'Deploys from GitHub' }
         Parameters: [GitHubRepo, GitHubRepoWithIds, CreateGitHubOIDCProvider]
       - Label: { default: 'Custom domain — leave blank until launch' }
@@ -37,6 +37,10 @@ Parameters:
     AllowedValues: ['true', 'false']
     Default: 'true'
     Description: Create the SES identity for the From address (sends a verification email). Set false if it already exists in SES.
+  AlertEmail:
+    Type: String
+    Default: info@ck-cars.co.uk
+    Description: Who gets an email if the enquiry form fails. Amazon sends a confirmation link to this address first; click it.
   RateLimitPerHour:
     Type: Number
     Default: 5
@@ -138,14 +142,25 @@ Resources:
       FunctionCode: !Sub |
         var CANONICAL = '${DomainName}';
         var APEX = '${ApexDomainName}';
-        // Old addresses -> new addresses (301). Add more lines here as needed.
+        // Old addresses -> new addresses (301). Must match src/data/redirects.json (the build checks).
         var REDIRECTS = {
           '/services-chauffeur/about-2/': '/home-3/about-us/',
           '/privacy-policy-2/': '/privacy-policy/',
           '/chauffeur-in-leicestershire/': '/',
           '/leicestershire-chauffeur/': '/',
           '/chauffeur-leicester/': '/',
-          '/airport-transfers-leicestershire/': '/services-chauffeur/airport-transfers-leicestershire/'
+          '/airport-transfers-leicestershire/': '/services-chauffeur/airport-transfers-leicestershire/',
+          '/leicester-chauffeur/': '/blog/',
+          '/home-3/': '/',
+          '/category/chauffeur/': '/blog/',
+          '/tag/airport-transfer/': '/blog/',
+          '/tag/chauffeur/': '/blog/',
+          '/tag/leicester/': '/blog/',
+          '/tag/leicestershire/': '/blog/',
+          '/tag/leicestershire-chauffeur/': '/blog/',
+          '/author/admin/': '/blog/',
+          '/feed/': '/blog/',
+          '/sitemap_index.xml/': '/sitemap-index.xml'
         };
         function qs(q) {
           var parts = [];
@@ -164,7 +179,8 @@ Resources:
           var req = event.request;
           var uri = req.uri;
           var host = req.headers.host ? req.headers.host.value : '';
-          if (APEX && CANONICAL && host === APEX) return redirect('https://' + CANONICAL + uri + qs(req.querystring));
+          // Once the domain is live, send the bare domain and the cloudfront.net test address to www.
+          if (CANONICAL && host && host !== CANONICAL) return redirect('https://' + CANONICAL + uri + qs(req.querystring));
           var key = uri.charAt(uri.length - 1) === '/' ? uri : uri + '/';
           if (REDIRECTS[key]) return redirect(REDIRECTS[key] + qs(req.querystring));
           if (uri.charAt(uri.length - 1) === '/') {
@@ -176,6 +192,41 @@ Resources:
           return req;
         }
 
+  # Security headers: the five from AWS's managed policy plus a Content-Security-Policy and Permissions-Policy.
+  # If you add a new outside service (script, iframe, analytics), add its address to the CSP below.
+  SecurityHeadersPolicy:
+    Type: AWS::CloudFront::ResponseHeadersPolicy
+    Properties:
+      ResponseHeadersPolicyConfig:
+        Name: !Sub '${AWS::StackName}-security-headers'
+        SecurityHeadersConfig:
+          StrictTransportSecurity: { AccessControlMaxAgeSec: 31536000, IncludeSubdomains: false, Preload: false, Override: true }
+          FrameOptions: { FrameOption: SAMEORIGIN, Override: true }
+          ContentTypeOptions: { Override: true }
+          ReferrerPolicy: { ReferrerPolicy: strict-origin-when-cross-origin, Override: true }
+          XSSProtection: { Protection: true, ModeBlock: true, Override: true }
+          ContentSecurityPolicy:
+            Override: true
+            ContentSecurityPolicy: >-
+              default-src 'self';
+              script-src 'self' 'unsafe-inline' https://www.cdserver1.com https://static.cloudflareinsights.com;
+              style-src 'self' 'unsafe-inline';
+              img-src 'self' data:;
+              font-src 'self';
+              media-src 'self';
+              connect-src 'self' https://cloudflareinsights.com;
+              frame-src https:;
+              object-src 'none';
+              base-uri 'self';
+              form-action 'self';
+              frame-ancestors 'self';
+              upgrade-insecure-requests
+        CustomHeadersConfig:
+          Items:
+            - Header: Permissions-Policy
+              Value: 'camera=(), microphone=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=(), browsing-topics=()'
+              Override: true
+
   # ---------- Contact form: Lambda + SES, with per-visitor rate limit ----------
   RateLimitTable:
     Type: AWS::DynamoDB::Table
@@ -184,6 +235,17 @@ Resources:
       AttributeDefinitions: [{ AttributeName: pk, AttributeType: S }]
       KeySchema: [{ AttributeName: pk, KeyType: HASH }]
       TimeToLiveSpecification: { AttributeName: expires_at, Enabled: true }
+
+  # A copy of every enquiry, deleted automatically after 90 days.
+  EnquiriesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{ AttributeName: id, AttributeType: S }]
+      KeySchema: [{ AttributeName: id, KeyType: HASH }]
+      TimeToLiveSpecification: { AttributeName: expires_at, Enabled: true }
+      PointInTimeRecoverySpecification: { PointInTimeRecoveryEnabled: true }
+      SSESpecification: { SSEEnabled: true }
 
   SesFromIdentity:
     Type: AWS::SES::EmailIdentity
@@ -222,6 +284,9 @@ Resources:
               - Effect: Allow
                 Action: [dynamodb:UpdateItem]
                 Resource: !GetAtt RateLimitTable.Arn
+              - Effect: Allow
+                Action: [dynamodb:PutItem, dynamodb:UpdateItem]
+                Resource: !GetAtt EnquiriesTable.Arn
 
   ContactFunctionLogs:
     Type: AWS::Logs::LogGroup
@@ -233,7 +298,7 @@ Resources:
     Type: AWS::Lambda::Function
     Properties:
       Description: CK Cars website enquiry form -> SES email
-      Runtime: nodejs22.x
+      Runtime: nodejs24.x
       Handler: index.handler
       Timeout: 10
       MemorySize: 256
@@ -244,11 +309,13 @@ Resources:
           FROM_EMAIL: !Ref EnquiryFromEmail
           FROM_NAME: !Ref EnquiryFromName
           TABLE: !Ref RateLimitTable
+          ENQUIRIES_TABLE: !Ref EnquiriesTable
           RATE_LIMIT_PER_HOUR: !Ref RateLimitPerHour
       Code:
         ZipFile: |
           const { SESv2Client, SendEmailCommand } = require('@aws-sdk/client-sesv2');
-          const { DynamoDBClient, UpdateItemCommand } = require('@aws-sdk/client-dynamodb');
+          const { DynamoDBClient, UpdateItemCommand, PutItemCommand } = require('@aws-sdk/client-dynamodb');
+          const { randomUUID } = require('crypto');
           const ses = new SESv2Client({});
           const ddb = new DynamoDBClient({});
           const LIMIT = parseInt(process.env.RATE_LIMIT_PER_HOUR || '5', 10);
@@ -276,13 +343,15 @@ Resources:
               f = Object.fromEntries(new URLSearchParams(raw));
             }
 
-            // Spam traps: hidden field filled in, or form sent too fast / from a very old page.
-            // Bots get a normal-looking "thanks" so they learn nothing.
-            if (f.company_website) return reply(200, true, 'Thank you. We will be in touch shortly.');
-            if (f.ts) {
-              const age = Date.now() - Number(f.ts);
-              if (!(age >= 3000 && age <= 86400000)) return reply(200, true, 'Thank you. We will be in touch shortly.');
-            }
+            // Spam checks. Nothing is thrown away: a suspect enquiry is still delivered,
+            // with "[Check: possible spam]" at the start of the subject, and logged.
+            // `elapsed` is measured in the visitor's browser (time from page load to send),
+            // so a wrong computer clock or a page left open for days cannot trip it.
+            const reasons = [];
+            if (f.company_website) reasons.push('hidden field filled in');
+            const elapsed = Number(f.elapsed);
+            if (f.elapsed !== undefined && f.elapsed !== '' && Number.isFinite(elapsed) && elapsed < 3000) reasons.push(`sent ${Math.round(elapsed)} ms after the page loaded`);
+            const suspect = reasons.length > 0;
 
             const name = line(f.name, 100);
             const email = line(f.email, 200);
@@ -293,6 +362,7 @@ Resources:
 
             // Rate limit per visitor IP per hour.
             const ip = (h['cloudfront-viewer-address'] || 'unknown').replace(/:\d+$/, '');
+            console.log(JSON.stringify({ event: 'enquiry', suspect, reasons, viewerAddressPresent: ip !== 'unknown' }));
             const hour = Math.floor(Date.now() / 3600000);
             try {
               const r = await ddb.send(new UpdateItemCommand({
@@ -313,21 +383,97 @@ Resources:
             const extras = [['Phone', f.phone], ['Company', f.company], ['Date', f.date], ['Venue', f.venue], ['Vehicles / passengers', f.vehicles]]
               .filter(([, v]) => v && String(v).trim())
               .map(([k, v]) => `${k}: ${line(v, 200)}`);
-            const text = [`Enquiry type: ${type}`, `Name: ${name}`, `Email: ${email}`, ...extras, '', message, '', '— Sent from the CK Cars website'].join('\n');
+            const text = [
+              ...(suspect ? [`Possible spam (${reasons.join('; ')}). Check before replying.`, ''] : []),
+              `Enquiry type: ${type}`, `Name: ${name}`, `Email: ${email}`, ...extras, '', message, '', '— Sent from the CK Cars website',
+            ].join('\n');
+            const subject = `${suspect ? '[Check: possible spam] ' : ''}Website enquiry (${type}): ${name}`;
+
+            // Keep a copy first, so the enquiry survives even if the email fails.
+            const id = `${new Date().toISOString()}#${randomUUID().slice(0, 8)}`;
+            try {
+              await ddb.send(new PutItemCommand({
+                TableName: process.env.ENQUIRIES_TABLE,
+                Item: {
+                  id: { S: id }, subject: { S: subject }, body: { S: text }, email: { S: email },
+                  suspect: { BOOL: suspect }, delivered: { BOOL: false },
+                  expires_at: { N: String(Math.floor(Date.now() / 1000) + 90 * 86400) },
+                },
+              }));
+            } catch (e) {
+              console.error('Enquiry copy not saved', e);
+            }
 
             try {
               await ses.send(new SendEmailCommand({
                 FromEmailAddress: process.env.FROM_NAME ? `"${process.env.FROM_NAME}" <${process.env.FROM_EMAIL}>` : process.env.FROM_EMAIL,
                 Destination: { ToAddresses: [process.env.TO_EMAIL] },
                 ReplyToAddresses: [email],
-                Content: { Simple: { Subject: { Data: `Website enquiry (${type}): ${name}` }, Body: { Text: { Data: text } } } },
+                Content: { Simple: { Subject: { Data: subject }, Body: { Text: { Data: text } } } },
               }));
             } catch (e) {
-              console.error('SES send failed', e);
+              console.error('SES send failed', id, e);
               return reply(502, false, 'Sorry, that did not send. Please call 01530 542123 or email info@ck-cars.co.uk.');
+            }
+            try {
+              await ddb.send(new UpdateItemCommand({
+                TableName: process.env.ENQUIRIES_TABLE, Key: { id: { S: id } },
+                UpdateExpression: 'SET delivered = :t', ExpressionAttributeValues: { ':t': { BOOL: true } },
+              }));
+            } catch (e) {
+              console.error('Enquiry copy not updated', e);
             }
             return reply(200, true, 'Thank you. We will be in touch shortly.');
           };
+
+  # Email alerts if the enquiry form fails.
+  AlertTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      DisplayName: CK Cars website alerts
+      Subscription:
+        - Protocol: email
+          Endpoint: !Ref AlertEmail
+
+  ContactSendFailureFilter:
+    Type: AWS::Logs::MetricFilter
+    Properties:
+      LogGroupName: !Ref ContactFunctionLogs
+      FilterPattern: '"SES send failed"'
+      MetricTransformations:
+        - MetricNamespace: CKCars/Website
+          MetricName: EnquirySendFailures
+          MetricValue: '1'
+          DefaultValue: 0
+
+  ContactSendFailureAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: A website enquiry could not be emailed. A copy is in the enquiries table.
+      Namespace: CKCars/Website
+      MetricName: EnquirySendFailures
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref AlertTopic]
+
+  ContactErrorAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: The website enquiry function crashed.
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions: [{ Name: FunctionName, Value: !Ref ContactFunction }]
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref AlertTopic]
 
   ContactFunctionUrl:
     Type: AWS::Lambda::Url
@@ -397,7 +543,7 @@ Resources:
           AllowedMethods: [GET, HEAD]
           CachedMethods: [GET, HEAD]
           CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6          # Managed-CachingOptimized
-          ResponseHeadersPolicyId: 67f7725c-6f97-4210-82d7-5512b31e9d03  # Managed-SecurityHeadersPolicy
+          ResponseHeadersPolicyId: !Ref SecurityHeadersPolicy
           FunctionAssociations:
             - EventType: viewer-request
               FunctionARN: !GetAtt ViewerRequestFunction.FunctionMetadata.FunctionARN
@@ -410,7 +556,7 @@ Resources:
             CachedMethods: [GET, HEAD]
             CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad          # Managed-CachingDisabled
             OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac  # Managed-AllViewerExceptHostHeader
-            ResponseHeadersPolicyId: 67f7725c-6f97-4210-82d7-5512b31e9d03
+            ResponseHeadersPolicyId: !Ref SecurityHeadersPolicy
         CustomErrorResponses:
           - { ErrorCode: 403, ResponseCode: 404, ResponsePagePath: /404.html, ErrorCachingMinTTL: 60 }
           - { ErrorCode: 404, ResponseCode: 404, ResponsePagePath: /404.html, ErrorCachingMinTTL: 60 }

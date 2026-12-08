@@ -7,7 +7,7 @@ const platforms = Object.values(site.reviews).filter((p) => p.url);
     <div class="card review-card">
       <span class="eyebrow">{p.label}</span>
       {p.score
-        ? <p class="review-card__score"><span class="review-card__stars" aria-hidden="true">★</span> <strong>{p.score}</strong> / 5 <span class="muted small">· {p.count} reviews</span></p>
+        ? <p class="review-card__score"><span class="review-card__stars" aria-hidden="true">★</span> <strong>{p.score}</strong> / 5 <span class="muted small">· {p.count} reviews{p.asOf && `, as at ${p.asOf}`}</span></p>
         : <p class="review-card__score muted small">Reviews from our clients</p>}
       <div class="review-card__links">
         <a class="link" href={p.url} target="_blank" rel="noopener">Read our reviews →</a>

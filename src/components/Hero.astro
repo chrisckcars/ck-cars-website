@@ -33,6 +33,11 @@ const four = slides.length > 1 ? [0, 1, 2, 3].map((i) => slides[i % slides.lengt
       ? <img class="hero__media" src={image} alt="" fetchpriority="high" sizes="100vw" />
       : <Placeholder label={photoLabel} />}
   <div class="hero__shade"></div>
+  {(four.length > 0 || videoSrc) && (
+    <button class="hero__pause" type="button" aria-pressed="false" data-hero-pause hidden={videoSrc && !four.length ? true : undefined}>
+      <span class="hero__pause-icon" aria-hidden="true"></span><span class="hero__pause-label">Pause</span>
+    </button>
+  )}
   <div class="wrap">
     <div class="hero__inner">
       {crumbs.length > 0 && (
@@ -60,7 +65,11 @@ const four = slides.length > 1 ? [0, 1, 2, 3].map((i) => slides[i % slides.lengt
     var c = navigator.connection;
     if (!v || !window.matchMedia('(min-width: 900px)').matches || (c && c.saveData)) return;
     v.preload = 'auto';
-    v.addEventListener('playing', function () { v.classList.add('is-playing'); }, { once: true });
+    v.addEventListener('playing', function () {
+      v.classList.add('is-playing');
+      var b = v.closest('.hero').querySelector('[data-hero-pause]');
+      if (b) b.hidden = false;
+    }, { once: true });
     v.src = v.dataset.src;
     var p = v.play();
     if (p && p.catch) p.catch(function () {});
@@ -70,3 +79,19 @@ const four = slides.length > 1 ? [0, 1, 2, 3].map((i) => slides[i % slides.lengt
   .hero__video { opacity: 0; transition: opacity 1s; }
   .hero__video.is-playing { opacity: 1; }
 </style>
+{(four.length > 0 || videoSrc) && <script is:inline>
+  // Pause / play for moving backgrounds (slideshows and the drone film).
+  document.querySelectorAll('[data-hero-pause]').forEach(function (b) {
+    if (b.dataset.ready) return;
+    b.dataset.ready = '1';
+    b.addEventListener('click', function () {
+      var hero = b.closest('.hero');
+      var paused = !hero.classList.contains('is-paused');
+      hero.classList.toggle('is-paused', paused);
+      b.setAttribute('aria-pressed', String(paused));
+      b.querySelector('.hero__pause-label').textContent = paused ? 'Play' : 'Pause';
+      var v = hero.querySelector('.hero__video');
+      if (v && v.src) { if (paused) v.pause(); else v.play(); }
+    });
+  });
+</script>}

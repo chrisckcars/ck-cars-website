@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
-import Placeholder from '../components/Placeholder.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 import { clubs, clubBase } from '../data/clubs.js';
 ---
@@ -44,18 +43,6 @@ import { clubs, clubBase } from '../data/clubs.js';
           <p>Six seats in conference layout, a starlight headliner and room for six cases.</p>
           <a class="link" href="/home-3/mercedes-benz-v-class-vip/">View the V-Class →</a>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="section__head">
-        <span class="eyebrow">Past events</span>
-        <h2>Where we've been</h2>
-      </div>
-      <div class="grid grid--3">
-        {['Royal Ascot', 'Supercar meet', 'VIP day'].map((e) => <Placeholder label={`Past event: ${e}`} shot="Landscape 4:3 — check permission" ratio="4 / 3" />)}
       </div>
     </div>
   </section>

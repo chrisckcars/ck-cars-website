@@ -48,7 +48,8 @@ const themeParams = Object.fromEntries(
           ></iframe>
         </div>
         <noscript><p><a href={widgetBase + themeParams.LIGHT}>Open the booking form</a></p></noscript>
-        <p class="small muted" style="margin-top:1rem">Form not showing? <a id="cds-open" href={widgetBase + themeParams.LIGHT} target="_blank" rel="noopener">Open the booking form in a new window</a>.</p>
+        <p class="small muted" style="margin-top:1rem">By booking you agree to our <a href="/terms-conditions/">terms and conditions</a>. See how we handle your details in our <a href="/privacy-policy/">privacy policy</a>.</p>
+        <p class="small muted">Form not showing? <a id="cds-open" href={widgetBase + themeParams.LIGHT} target="_blank" rel="noopener">Open the booking form in a new window</a>.</p>
       </div>
 
       <aside class="book__side">
@@ -95,7 +96,7 @@ const themeParams = Object.fromEntries(
           <li>Journeys within the next few hours</li>
         </ul>
         <a class="btn btn--gold" href={site.phoneHref}>Call {site.phone}</a>
-        <a class="btn btn--line" href={`https://wa.me/${site.whatsapp}`}>WhatsApp us</a>
+        {site.whatsapp && <a class="btn btn--line" href={`https://wa.me/${site.whatsapp}`}>WhatsApp us</a>}
       </div>
     </div>
   </section>

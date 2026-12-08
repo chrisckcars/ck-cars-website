@@ -1,4 +1,5 @@
 ---
+import ReviewLinks from '../components/ReviewLinks.astro';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
@@ -6,10 +7,6 @@ import { site, bookHref } from '../data/site.js';
 import TownsByCounty from '../components/TownsByCounty.astro';
 import { towns, airports, airportBase, airportCodes } from '../data/locations.js';
 const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : null;
-const quotes = [
-  ['Chris and Kelly came to my rescue when the supplier I usually use let me down. The speed of confirmation and the cleanliness of the cars is second to none.', 'Sophie Jones'],
-  ['I have used CK Cars to transport my business clients from East Midlands Airport to our offices in Nottingham for the last two years. I won’t be using anyone else.', 'Stuart Green'],
-];
 // Wide view of the region around Coalville. No pin, so no exact address is shown.
 const mapSrc = 'https://www.openstreetmap.org/export/embed.html?bbox=-1.80%2C52.50%2C-0.95%2C52.98&layer=mapnik';
 ---
@@ -67,17 +64,11 @@ const mapSrc = 'https://www.openstreetmap.org/export/embed.html?bbox=-1.80%2C52.
   <section class="section section--alt">
     <div class="wrap">
       <div class="section__head">
-        <span class="eyebrow">What clients say</span>
-        <h2>Quick to answer, quick to confirm</h2>
+        <span class="eyebrow">Reviews</span>
+        <h2>What our clients say</h2>
+        <p>Read our reviews on Google, Facebook and Trustpilot.</p>
       </div>
-      <div class="grid grid--2">
-        {quotes.map(([q, n]) => (
-          <figure class="card" style="margin:0">
-            <blockquote class="quote" style="font-size:1.25rem">“{q}”</blockquote>
-            <figcaption class="small muted">{n}</figcaption>
-          </figure>
-        ))}
-      </div>
+      <ReviewLinks />
     </div>
   </section>
 
