@@ -10,9 +10,8 @@ import { site } from '../../data/site.js';
     eyebrow="About"
     title="Your safety and comfort come first."
     sub="A premium chauffeur service based in Coalville, Leicestershire, for business and leisure travel across the Midlands."
-    image="/media/chauffeurs.jpg"
-    imagePosition="55% 35%"
-    photoLabel="Team photo or Chris portrait (landscape, wide)"
+    image="/media/about-fleet-line-up.jpg"
+    imagePosition="50% 62%"
     crumbs={[{ label: 'About' }]}
   />
 
@@ -29,6 +28,26 @@ import { site } from '../../data/site.js';
   </section>
 
   <section class="section section--alt">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="eyebrow">Guild of Professional Chauffeurs</span>
+        <h2>Assessed, not just licensed</h2>
+        <p>Chris and Kelly are both Full, assessed members of the <a href={site.guildUrl} rel="noopener">Guild of Professional Chauffeurs</a>.</p>
+      </div>
+      <div class="grid grid--2 guild-photos">
+        <figure>
+          <img src="/media/guild-certificate-chris.jpg" alt="Chris Brookes being presented with his Guild of Professional Chauffeurs membership certificate" width="960" height="720" loading="lazy" />
+          <figcaption>Chris receiving his Guild membership certificate</figcaption>
+        </figure>
+        <figure>
+          <img src="/media/guild-certificate-kelly.jpg" alt="Kelly Brookes being presented with her Guild of Professional Chauffeurs membership certificate" width="908" height="768" loading="lazy" />
+          <figcaption>Kelly receiving her Guild membership certificate</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
     <div class="wrap">
       <div class="section__head">
         <span class="eyebrow">Standards</span>
@@ -51,7 +70,7 @@ import { site } from '../../data/site.js';
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section--alt">
     <div class="wrap">
       <div class="section__head">
         <span class="eyebrow">What we do</span>
@@ -78,3 +97,9 @@ import { site } from '../../data/site.js';
     </div>
   </section>
 </Base>
+
+<style is:global>
+  .guild-photos figure { margin: 0; }
+  .guild-photos img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 60% 35%; display: block; }
+  .guild-photos figcaption { margin-top: .7rem; font-size: .9rem; color: var(--muted, inherit); }
+</style>
