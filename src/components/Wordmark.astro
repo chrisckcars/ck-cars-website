@@ -3,21 +3,21 @@
 // variant 'header': swaps between the dark logo (light mode) and the white logo (dark mode).
 // variant 'full': larger white logo for always-dark areas (footer).
 // alwaysDark: white logo regardless of theme (menu overlay).
-// Replace with an SVG or a larger PNG when the designer supplies one; keep the same file names or update them here.
+// High resolution files supplied December 2026 (v2 names because assets are cached for 30 days).
 const { href = '/', variant = 'header', alwaysDark = false } = Astro.props;
 const alt = 'CK Midland Chauffeurs';
 ---
 {variant === 'full' ? (
   <a href={href} class="logo-full" aria-label="CK Cars home page">
-    <img src="/brand/ck-midland-logo-white.png" alt={alt} width="312" height="185" />
+    <img src="/brand/ck-midland-logo-white-v2.png" alt={alt} width="720" height="421" />
   </a>
 ) : (
   <a href={href} class="wordmark" aria-label="CK Cars home page">
     {alwaysDark
-      ? <img class="wordmark__logo" src="/brand/ck-midland-logo-white.png" alt={alt} width="312" height="185" />
+      ? <img class="wordmark__logo" src="/brand/ck-midland-logo-white-v2.png" alt={alt} width="720" height="421" />
       : <>
-          <img class="wordmark__logo logo-for-light" src="/brand/ck-midland-logo.png" alt={alt} width="312" height="185" />
-          <img class="wordmark__logo logo-for-dark" src="/brand/ck-midland-logo-white.png" alt="" width="312" height="185" />
+          <img class="wordmark__logo logo-for-light" src="/brand/ck-midland-logo-v2.png" alt={alt} width="720" height="421" />
+          <img class="wordmark__logo logo-for-dark" src="/brand/ck-midland-logo-white-v2.png" alt="" width="720" height="421" />
         </>}
   </a>
 )}
