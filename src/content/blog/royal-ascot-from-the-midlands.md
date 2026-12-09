@@ -40,4 +40,4 @@ If you're hosting clients at Ascot, we can provide several vehicles to collect y
 
 Royal Ascot week is one of our busiest of the year, and cars book up months in advance. Talk to us as soon as your tickets are confirmed.
 
-[See our event chauffeur service](/events/) or [get a quote](/book/).
+[See our sport and event chauffeur service](/services-chauffeur/sports-events-chauffeur-service/) or [get a quote](/book/).

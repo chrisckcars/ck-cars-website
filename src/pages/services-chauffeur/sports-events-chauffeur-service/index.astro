@@ -1,21 +1,34 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import Hero from '../../../components/Hero.astro';
+import EnquiryForm from '../../../components/EnquiryForm.astro';
 import { clubs, clubBase } from '../../../data/clubs.js';
-import { venues, sportOrder } from '../../../data/venues.js';
+import { venues } from '../../../data/venues.js';
+
+// One card per sport, linking to each venue page (data/venues.js). "We can take you to", not a list of past jobs.
+const sports = [
+  ['Horse racing', 'Royal Ascot, Cheltenham, the Grand National and the Derby, and race days closer to home at Leicester, Nottingham, Uttoxeter and Southwell.', 'Horse racing'],
+  ['Motorsport', 'The British Grand Prix at Silverstone, the Festival of Speed at Goodwood, and racing at Donington Park on our doorstep.', 'Motorsport'],
+  ['Tennis', 'The Championships at Wimbledon and the grass court tournaments at Nottingham.', 'Tennis'],
+  ['Rugby', 'Leicester Tigers at Welford Road, and international rugby at Twickenham, Cardiff and Murrayfield.', 'Rugby'],
+  ['Cricket', "Test and county cricket at Trent Bridge, Edgbaston, Lord's and Grace Road.", 'Cricket'],
+  ['Golf', 'The Belfry, JCB Golf and Country Club, the Old Course at St Andrews and corporate golf days across the Midlands.', 'Golf'],
+  ['Football', 'Match days and hospitality at grounds across the Midlands and beyond, from the King Power Stadium and the City Ground to Wembley.', null],
+];
 ---
-<Base title="Sports and Event Chauffeur Service" description="Chauffeur travel from Leicestershire to race days, Silverstone, Wimbledon, rugby, cricket, golf and football. Collected when you're ready.">
-  <Hero eyebrow="Sports & events" title="Match days and big events, without the hassle" sub="Dropped at the gate, collected when you're ready. No parking, no designated driver." image="/fleet/bmw-i7-m70-xdrive/stadium-night.jpg" imagePosition="55% 40%" crumbs={[{ label: 'Services', href: '/services-chauffeur/' }, { label: 'Sports & Event Travel' }]} />
+<Base title="Sports and Event Chauffeur Service" description="Chauffeur travel from Leicestershire to Royal Ascot, race days, Silverstone, Wimbledon, rugby, cricket, golf, football and VIP days.">
+  <Hero eyebrow="Sport and events" title="Match days and big events, without the hassle" sub="Dropped at the gate, collected when you're ready. No parking, no designated driver." image="/fleet/bmw-i7-m70-xdrive/stadium-night.jpg" imagePosition="55% 40%" crumbs={[{ label: 'Services', href: '/services-chauffeur/' }, { label: 'Sport and events' }]} />
+
   <section class="section">
     <div class="wrap two-col">
       <div>
         <p class="lead">Royal Ascot, the British Grand Prix, Wimbledon, a Test match or a Premier League fixture: we take care of the travel so everyone can enjoy the day.</p>
         <ul class="ticks">
-          <li>Door to gate drop off and collection</li>
+          <li>Dropped as close to the entrance as the venue allows</li>
           <li>Flexible return times</li>
           <li>Group vehicles for up to 8 passengers</li>
-          <li>Ideal for corporate hospitality</li>
-          <li>Fixed pricing agreed upfront</li>
+          <li>Several cars coordinated for larger parties</li>
+          <li>Ideal for corporate hospitality and VIP days</li>
         </ul>
       </div>
       <aside class="panel">
@@ -25,33 +38,74 @@ import { venues, sportOrder } from '../../../data/venues.js';
       </aside>
     </div>
   </section>
+
   <section class="section section--alt">
     <div class="wrap">
-      <h2>Venues we travel to</h2>
-      <div class="grid grid--3 sport-venues">
-        {sportOrder.map((sport) => (
+      <div class="section__head">
+        <span class="eyebrow">Where we can take you</span>
+        <h2>Arrive for the start, leave when it's over</h2>
+      </div>
+      <div class="grid grid--3">
+        {sports.map(([name, text, sport]) => (
           <div class="card">
-            <h3>{sport}</h3>
-            <ul class="plain">
-              {venues.filter((v) => v.sport === sport).map((v) => <li><a href={`${clubBase}/${v.slug}/`}>{v.name}</a> <span class="small muted">{v.place}</span></li>)}
-            </ul>
+            <h3>{name}</h3>
+            <p>{text}</p>
+            <p class="small">
+              {sport
+                ? venues.filter((v) => v.sport === sport).map((v, i) => <>{i > 0 && ' · '}<a class="link" href={`${clubBase}/${v.slug}/`}>{v.short}</a></>)
+                : <a class="link" href="#football">Match day travel by club ↓</a>}
+            </p>
           </div>
         ))}
+        <div class="card">
+          <h3>VIP days and supercar meets</h3>
+          <p>Guests collected from home, hotel or airport, and a calm arrival in a car that looks the part.</p>
+        </div>
       </div>
-      <p class="small muted county-more">Plus golf days, polo, boxing and other sporting events across the UK. If your venue isn't listed, just ask.</p>
+      <p class="small muted county-more">Plus polo, boxing and other sporting events across the UK. If your venue isn't listed, just ask.</p>
     </div>
   </section>
+
   <section class="section">
+    <div class="wrap two-col">
+      <div>
+        <span class="eyebrow">Larger parties</span>
+        <h2>Several cars. One plan.</h2>
+        <p class="lead">For larger parties we coordinate every vehicle, so the group leaves together and arrives together.</p>
+        <ul class="ticks">
+          <li>One coordinator for every car on the day</li>
+          <li>Timings planned around the event schedule</li>
+          <li>Executive saloons, the V Class VIP and two eight seat Tourneos</li>
+        </ul>
+      </div>
+      <div class="card">
+        <img src="/fleet/mercedes-benz-v-class-vip/starlight.jpg" alt="Starlight headliner in the Mercedes Benz V Class VIP" loading="lazy" style="aspect-ratio:4/3;width:100%;object-fit:cover" />
+        <div style="padding-top:1.5rem">
+          <span class="eyebrow">Mercedes Benz V Class VIP</span>
+          <h3>The group car</h3>
+          <p>Six seats in conference layout, a starlight headliner and room for six cases.</p>
+          <a class="link" href="/home-3/mercedes-benz-v-class-vip/">View the V Class →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="football">
     <div class="wrap">
-      <h2>Football: match day travel by club</h2>
-      <div class="linklist">{clubs.map((c) => <a href={`${clubBase}/${c.slug}/`}>{c.name}</a>)}</div>
+      <span class="eyebrow">Football</span>
+      <h2>Match day travel by club</h2>
+      <div class="linklist" style="margin-top:1.5rem">{clubs.map((c) => <a href={`${clubBase}/${c.slug}/`}><span>{c.name}</span><span class="code">{c.stadium}</span></a>)}</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <span class="eyebrow">Plan your event</span>
+      <h2>Tell us about the day</h2>
+      <EnquiryForm type="Events" />
     </div>
   </section>
 </Base>
 <style>
-  .sport-venues ul.plain { list-style: none; padding: 0; margin: 0; }
-  .sport-venues li { padding: .45rem 0; border-bottom: 1px solid var(--line, rgba(0,0,0,.08)); }
-  .sport-venues li:last-child { border-bottom: 0; }
-  .sport-venues li span { display: block; }
   .county-more { margin-top: 1.5rem; }
 </style>

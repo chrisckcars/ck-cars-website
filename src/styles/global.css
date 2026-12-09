@@ -105,14 +105,14 @@ p { margin: 0 0 1em; }
 
 /* Logo */
 .wordmark { display: inline-flex; align-items: center; gap: .8rem; text-decoration: none; color: var(--heading); line-height: 1; }
-.wordmark__mono { height: 48px; width: auto; }
+.wordmark__logo { height: 64px; width: auto; display: block; }
 .wordmark__name { font-family: var(--serif); font-size: 1.55rem; font-weight: 500; letter-spacing: .26em; }
 .logo-for-dark { display: none; }
 [data-theme='dark'] .logo-for-dark { display: block; }
 [data-theme='dark'] .logo-for-light { display: none; }
 .overlay .wordmark, .on-dark .wordmark { color: #fff; }
-.logo-full img { width: 140px; height: auto; }
-@media (max-width: 760px) { .wordmark__name { font-size: 1.15rem; letter-spacing: .2em; } .wordmark__mono { height: 40px; } .wordmark { gap: .55rem; } }
+.logo-full img { width: 220px; height: auto; }
+@media (max-width: 760px) { .wordmark__name { font-size: 1.15rem; letter-spacing: .2em; } .wordmark__logo { height: 54px; } .wordmark { gap: .55rem; } }
 @media (max-width: 380px) { .wordmark__name { display: none; } }
 
 /* Theme toggle */
@@ -202,8 +202,8 @@ p { margin: 0 0 1em; }
 .card--service .ph, .card--service img { aspect-ratio: 4 / 3; }
 .card--service .card__body { padding: 1.8rem; display: flex; flex-direction: column; flex: 1; }
 
-.panel { background: var(--ink); color: #c9c6bf; padding: 2.2rem; position: sticky; top: 100px; }
-.panel h3 { color: #fff; }
+.panel { background: var(--field-bg); color: var(--text); border: 1px solid var(--line); padding: 2.2rem; position: sticky; top: 100px; transition: background-color .4s ease, border-color .4s ease; }
+.panel h3 { color: var(--heading); }
 .panel .btn { width: 100%; margin-top: .7rem; }
 
 /* Lists */

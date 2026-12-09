@@ -145,6 +145,7 @@ Resources:
         // Old addresses -> new addresses (301). Must match src/data/redirects.json (the build checks).
         var REDIRECTS = {
           '/services-chauffeur/about-2/': '/home-3/about-us/',
+          '/events/': '/services-chauffeur/sports-events-chauffeur-service/',
           '/privacy-policy-2/': '/privacy-policy/',
           '/chauffeur-in-leicestershire/': '/',
           '/leicestershire-chauffeur/': '/',

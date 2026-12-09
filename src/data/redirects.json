@@ -17,6 +17,7 @@
     "/tag/leicestershire-chauffeur/": "/blog/",
     "/author/admin/": "/blog/",
     "/feed/": "/blog/",
-    "/sitemap_index.xml/": "/sitemap-index.xml"
+    "/sitemap_index.xml/": "/sitemap-index.xml",
+    "/events/": "/services-chauffeur/sports-events-chauffeur-service/"
   }
 }

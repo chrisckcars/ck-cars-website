@@ -45,4 +45,4 @@ Here are the highlights through the year. Dates change each year, so always chec
 
 The biggest events book up fast, especially for multi vehicle corporate days. If you're planning hospitality for clients or staff, talk to us as early as you can.
 
-[See our event chauffeur service](/events/) or [get in touch](/contact-2/).
+[See our sport and event chauffeur service](/services-chauffeur/sports-events-chauffeur-service/) or [get in touch](/contact-2/).
