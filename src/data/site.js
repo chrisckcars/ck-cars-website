@@ -9,12 +9,12 @@ export const site = {
   // WhatsApp: international format, no + or spaces
   whatsapp: '441530542123',
   address: 'Coalville, Leicestershire',
-  area: 'Based in Coalville. We cover Leicestershire and the East Midlands, and travel UK-wide for airport transfers and events.',
+  area: 'Based in Coalville. We cover Leicestershire and the East Midlands, and travel UK wide for airport transfers and events.',
   licence: 'Licensed private hire operator, North West Leicestershire District Council (PHO5)',
   companyNumber: '14977425',
   registeredOffice: 'Lonsdale House, High Street, Lutterworth, Leicestershire, LE17 4AD',
   payment: 'Card or bank transfer. Corporate account facilities available, subject to status.',
-  airportWaiting: 'One hour of free waiting after landing. Your chauffeur enters the arrivals hall 20–40 minutes after landing, depending on the airport.',
+  airportWaiting: 'One hour of free waiting after landing. Your chauffeur enters the arrivals hall 20 to 40 minutes after landing, depending on the airport.',
   // Official profiles, used in the schema data Google reads (sameAs).
   socialProfiles: [
     'https://www.facebook.com/ckcarsgb',

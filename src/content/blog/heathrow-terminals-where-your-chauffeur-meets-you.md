@@ -1,14 +1,14 @@
 ---
 title: "Flying from Heathrow: Terminals and Meeting Your Chauffeur"
-description: "A guide to Heathrow terminals for travellers from the Midlands: which terminal you need, how drop-off works, and how meeting your chauffeur in arrivals works."
+description: "A guide to Heathrow terminals for travellers from the Midlands: which terminal you need, how drop off works, and how meeting your chauffeur in arrivals works."
 date: 2027-01-21
 image: "/fleet/bmw-i7-m70-xdrive/glass-entrance.jpg"
 imagePosition: "50% 60%"
-imageAlt: "Mercedes-Benz S580e ready for a Heathrow transfer"
+imageAlt: "Mercedes Benz S580e ready for a Heathrow transfer"
 draft: false
 ---
 
-Heathrow is the UK's biggest airport, and for travellers from the Midlands it's often the gateway to long-haul flights. It can feel complicated, with four passenger terminals spread across a huge site. Here's what you need to know.
+Heathrow is the UK's biggest airport, and for travellers from the Midlands it's often the gateway to long haul flights. It can feel complicated, with four passenger terminals spread across a huge site. Here's what you need to know.
 
 ## Which terminal do you need?
 
@@ -21,15 +21,15 @@ Airlines do occasionally move between terminals, so always check your booking co
 
 ## Getting there from the Midlands
 
-The drive from Leicestershire or Nottinghamshire is usually via the M1 and M25. It's a long run, and the M25 around Heathrow can be unpredictable, so we plan your collection time with a generous buffer. For early-morning flights, that often means an early start, but you can sleep on the way.
+The drive from Leicestershire or Nottinghamshire is usually via the M1 and M25. It's a long run, and the M25 around Heathrow can be unpredictable, so we plan your collection time with a generous buffer. For early morning flights, that often means an early start, but you can sleep on the way.
 
-## Drop-off at departures
+## Drop off at departures
 
 Your chauffeur takes you straight to the departures forecourt of your terminal, unloads your luggage and sees you to the door.
 
 ## Coming home: meeting your chauffeur
 
-This is where a chauffeur really earns their keep, after a long-haul flight.
+This is where a chauffeur really earns their keep, after a long haul flight.
 
 - **We track your flight**, so if it lands early or late, your chauffeur knows.
 - **Your chauffeur waits in the arrivals hall** with a name board, so you'll see them as you come through.

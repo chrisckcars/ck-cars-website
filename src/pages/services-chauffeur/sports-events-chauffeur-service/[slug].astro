@@ -3,15 +3,19 @@ import Base from '../../../layouts/Base.astro';
 import Hero from '../../../components/Hero.astro';
 import FleetGrid from '../../../components/FleetGrid.astro';
 import { clubs, clubBase } from '../../../data/clubs.js';
+import { venues, sportOrder } from '../../../data/venues.js';
 import Legacy from '../../../components/Legacy.astro';
 import legacy from '../../../data/legacy.json';
 
 export function getStaticPaths() {
-  return clubs.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+  return [
+    ...clubs.map((c) => ({ params: { slug: c.slug }, props: { c } })),
+    ...venues.map((v) => ({ params: { slug: v.slug }, props: { v } })),
+  ];
 }
-const { c } = Astro.props;
-const legacyMd = legacy.pages[c.slug];
-const others = clubs.filter((o) => o.slug !== c.slug);
+const { c, v } = Astro.props;
+const legacyMd = c ? legacy.pages[c.slug] : undefined;
+const others = c ? clubs.filter((o) => o.slug !== c.slug) : [];
 // Group vehicles for match days, rotated across the club pages. Manchester City gets the i7 outside the Etihad.
 const clubHeroes = [
   { src: '/fleet/ford-tourneo-custom/front-three-quarter.jpg', pos: '62% 70%' },
@@ -19,11 +23,77 @@ const clubHeroes = [
   { src: '/fleet/ford-tourneo-custom/stately-home.jpg', pos: '50% 55%' },
   { src: '/fleet/ford-tourneo-custom-2022/front-three-quarter.jpg', pos: '55% 70%' },
 ];
-const hero = c.stadium === 'Etihad Stadium'
-  ? { src: '/fleet/bmw-i7-m70-xdrive/stadium-night.jpg', pos: '55% 40%' }
-  : clubHeroes[clubs.indexOf(c) % clubHeroes.length];
+// Venue pages: executive cars at smart venues, rotated.
+const venueHeroes = [
+  { src: '/fleet/bmw-i7-m70-xdrive/holland-cooper.jpg', pos: '60% 70%' },
+  { src: '/fleet/mercedes-benz-s580e/autumn-front-three-quarter.jpg', pos: '78% 62%' },
+  { src: '/media/i7-hall.jpg', pos: '72% 90%' },
+  { src: '/fleet/mercedes-benz-v-class-vip/cotswolds.jpg', pos: '60% 100%' },
+  { src: '/fleet/bmw-i7-m70-xdrive/dakota-hotel.jpg', pos: '70% 60%' },
+];
+const hero = v
+  ? venueHeroes[venues.indexOf(v) % venueHeroes.length]
+  : c.stadium === 'Etihad Stadium'
+    ? { src: '/fleet/bmw-i7-m70-xdrive/stadium-night.jpg', pos: '55% 40%' }
+    : clubHeroes[clubs.indexOf(c) % clubHeroes.length];
+const sameSport = v ? venues.filter((o) => o.sport === v.sport && o.slug !== v.slug) : [];
+const otherSports = v ? sportOrder.filter((s) => s !== v.sport).map((s) => [s, venues.filter((o) => o.sport === s)]) : [];
 ---
-<Base title={`Sports & Event Travel: ${c.name}`} description={`Chauffeur travel from Leicestershire to ${c.name} at ${c.stadium}. Door-to-gate drop-off, flexible return times and group vehicles.`}>
+{v && (
+<Base title={`Chauffeur to ${v.name}`} description={`Chauffeur travel from Leicestershire and the East Midlands to ${v.name}, ${v.place}. Collected from your door, dropped as close as the venue allows, and taken home when you're ready.`}>
+  <Hero
+    eyebrow={v.sport}
+    image={hero.src}
+    imagePosition={hero.pos}
+    title={`Chauffeur to ${v.name}`}
+    sub={v.place}
+    crumbs={[{ label: 'Sports & Events', href: `${clubBase}/` }, { label: v.short }]}
+  />
+  <section class="section">
+    <div class="wrap two-col">
+      <div>
+        <p class="lead">{v.about}</p>
+        <p>We collect you from home, your office or your hotel anywhere in Leicestershire and the East Midlands, drop you as close to the entrance as {v.short} allows, and are waiting when you're ready to leave. No parking, no queues and nobody has to stay sober to drive.</p>
+        <p>{v.tip}</p>
+        <ul class="ticks">
+          <li>Suited, DBS checked chauffeurs</li>
+          <li>Flexible return times</li>
+          <li>Executive cars for up to 3, group vehicles for up to 8</li>
+          <li>Ideal for corporate hospitality</li>
+        </ul>
+      </div>
+      <aside class="panel">
+        <h3>Plan your day at {v.short}</h3>
+        <p>Tell us the date, where to collect you and how many are travelling.</p>
+        <a class="btn btn--gold" href="/book/">Get a quote / Book now</a>
+      </aside>
+    </div>
+  </section>
+  <section class="section section--alt">
+    <div class="wrap">
+      <h2>Choose your vehicle</h2>
+      <FleetGrid />
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      {sameSport.length > 0 && (<>
+        <h2>More {v.sport.toLowerCase()} venues</h2>
+        <div class="linklist">{sameSport.map((o) => <a href={`${clubBase}/${o.slug}/`}>{o.name}</a>)}</div>
+      </>)}
+      <h2>Other sports</h2>
+      {otherSports.map(([s, list]) => (<>
+        <h3>{s}</h3>
+        <div class="linklist">{list.map((o) => <a href={`${clubBase}/${o.slug}/`}>{o.name}</a>)}</div>
+      </>))}
+      <h3>Football</h3>
+      <div class="linklist"><a href={`${clubBase}/`}>Match day travel to {clubs.length} clubs</a></div>
+    </div>
+  </section>
+</Base>
+)}
+{c && (
+<Base title={`Sports & Event Travel: ${c.name}`} description={`Chauffeur travel from Leicestershire to ${c.name} at ${c.stadium}. Door to gate drop off, flexible return times and group vehicles.`}>
   <Hero
     eyebrow="Sports & event travel"
     image={hero.src}
@@ -36,9 +106,9 @@ const hero = c.stadium === 'Etihad Stadium'
     <div class="wrap two-col">
       {legacyMd ? <div><Legacy md={legacyMd} /></div> : (<div>
         <p class="lead">Heading to {c.stadium}? Leave the driving and the parking to us. We collect from your door anywhere in Leicestershire and the East Midlands, drop you as close to the ground as allowed, and are waiting when the final whistle goes.</p>
-        <p>Perfect for groups and corporate hospitality: our Ford Tourneo Customs and V-Class VIP keep the whole party together.</p>
+        <p>Perfect for groups and corporate hospitality: our Ford Tourneo Customs and V Class VIP keep the whole party together.</p>
         <ul class="ticks">
-          <li>Door-to-gate drop-off</li>
+          <li>Door to gate drop off</li>
           <li>No parking, no designated driver</li>
           <li>Flexible return times</li>
           <li>Group travel for up to 8</li>
@@ -65,3 +135,4 @@ const hero = c.stadium === 'Etihad Stadium'
     </div>
   </section>
 </Base>
+)}

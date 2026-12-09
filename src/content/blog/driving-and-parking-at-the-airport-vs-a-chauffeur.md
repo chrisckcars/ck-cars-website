@@ -21,11 +21,11 @@ But the price on the car park website is rarely the whole story. Before you book
 - **The shuttle.** Cheaper car parks are often a bus ride from the terminal. Add that time on both ends, with luggage, and often in the cold and dark.
 - **Wear on your own car.** Motorway miles add up, especially on long runs to Heathrow, Gatwick or Manchester.
 
-There's also the bit nobody prices in: the drive home. After a long-haul flight or an overnight arrival, you'll be finding the car, defrosting it in winter, and driving home on the motorway when you're at your most tired. For many people, that's the strongest argument against driving.
+There's also the bit nobody prices in: the drive home. After a long haul flight or an overnight arrival, you'll be finding the car, defrosting it in winter, and driving home on the motorway when you're at your most tired. For many people, that's the strongest argument against driving.
 
 ## Getting a lift from family or friends
 
-A lift feels free, but it means someone else makes two round trips: there and back to drop you off, and there and back again to collect you. Most UK airports now charge for drop-off at the terminal, and picking up usually means paying for short-stay parking while they wait for you, especially if your flight is late.
+A lift feels free, but it means someone else makes two round trips: there and back to drop you off, and there and back again to collect you. Most UK airports now charge for drop off at the terminal, and picking up usually means paying for short stay parking while they wait for you, especially if your flight is late.
 
 It also depends on someone being free at 4am on a Tuesday, or waiting at arrivals when your flight is delayed by three hours.
 
@@ -47,11 +47,11 @@ What you're paying for:
 **A chauffeur** makes most sense when:
 
 - you're away for a week or more, as parking costs grow with every day
-- you're flying long-haul, or landing late at night or early in the morning
+- you're flying long haul, or landing late at night or early in the morning
 - you're flying from a London airport, where the drive is long both ways
 - there are several of you, so the cost is shared
 - you're travelling for business and the time in the car can be used for work
 
 The best way to decide is to compare like for like. Add up the parking, fuel and time for your trip, then ask us for a fixed price for the same journey. You may be surprised how close they are, especially on longer trips.
 
-[Get a fixed-price quote](/book/), see [the airports we cover](/services-chauffeur/airport-transfers-leicestershire/), or read [what to expect from airport meet and greet](/blog/airport-meet-and-greet-what-to-expect/).
+[Get a fixed price quote](/book/), see [the airports we cover](/services-chauffeur/airport-transfers-leicestershire/), or read [what to expect from airport meet and greet](/blog/airport-meet-and-greet-what-to-expect/).

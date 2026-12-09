@@ -1,10 +1,10 @@
 ---
 title: "Cruising from Southampton: Getting There from the East Midlands"
-description: "Sailing from Southampton? How to get there from Leicestershire and the East Midlands, what to know about check-in and luggage, and the easiest way home."
+description: "Sailing from Southampton? How to get there from Leicestershire and the East Midlands, what to know about check in and luggage, and the easiest way home."
 date: 2027-02-18
 image: "/fleet/mercedes-benz-v-class-vip/seaside.jpg"
 imagePosition: "50% 80%"
-imageAlt: "Mercedes V-Class VIP by the sea"
+imageAlt: "Mercedes V Class VIP by the sea"
 draft: false
 ---
 
@@ -18,9 +18,9 @@ Southampton is the UK's busiest cruise port, and many cruises from the UK start 
 
 **A chauffeur.** Door to terminal and back, with your luggage loaded for you. It's the most relaxing option, and when there are four or more of you, the cost per person is often lower than you'd expect.
 
-## Plan around your check-in time
+## Plan around your check in time
 
-Cruise lines give each cabin a check-in time. Arriving very early usually means queuing, while arriving late adds stress you don't need. We plan your collection time around your check-in slot, with time for traffic and a comfort stop on the way.
+Cruise lines give each cabin a check in time. Arriving very early usually means queuing, while arriving late adds stress you don't need. We plan your collection time around your check in slot, with time for traffic and a comfort stop on the way.
 
 ## Southampton's cruise terminals
 
@@ -28,7 +28,7 @@ Southampton has several cruise terminals, and each ship sails from a specific on
 
 ## Cruise luggage
 
-Most cruise passengers pack more than for a normal holiday: formal wear, two weeks of clothes and everything in between. Plan your transport around it. A people carrier like the Mercedes V-Class or Ford Tourneo Custom fits full cruise luggage comfortably, and can take two couples sailing together.
+Most cruise passengers pack more than for a normal holiday: formal wear, two weeks of clothes and everything in between. Plan your transport around it. A people carrier like the Mercedes V Class or Ford Tourneo Custom fits full cruise luggage comfortably, and can take two couples sailing together.
 
 ## Coming home
 

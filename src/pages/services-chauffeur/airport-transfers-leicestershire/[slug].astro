@@ -19,7 +19,7 @@ const isTown = kind === 'town';
 const heading = isTown && item.intro ? `Chauffeur and airport transfers in ${item.name}` : isTown ? `Airport transfers from ${item.name}` : `Leicestershire to ${item.name} Airport`;
 const desc = isTown
   ? `Executive airport transfers from ${item.name} to East Midlands, Birmingham, Manchester, Heathrow and all major UK airports. Fixed prices, flight monitoring, suited chauffeurs.`
-  : `Chauffeur airport transfers from Leicestershire to ${item.name} Airport. Fixed upfront pricing, real-time flight monitoring and meet & greet.`;
+  : `Chauffeur airport transfers from Leicestershire to ${item.name} Airport. Fixed upfront pricing, real time flight monitoring and meet & greet.`;
 const legacyMd = legacy.pages[item.slug];
 const rich = isTown && item.intro;
 const airportBySlugName = Object.fromEntries(airports.map((a) => [a.name, a]));
@@ -78,8 +78,8 @@ const hero = pool[Math.max(0, list.findIndex((x) => x.slug === item.slug)) % poo
         </>}
         <h3>What's included</h3>
         <ul class="ticks">
-          <li>Door-to-door collection at a fixed price</li>
-          <li>Suited, DBS-checked chauffeur, licensed by North West Leicestershire District Council</li>
+          <li>Door to door collection at a fixed price</li>
+          <li>Suited, DBS checked chauffeur, licensed by North West Leicestershire District Council</li>
           <li>Car valeted before every journey</li>
           <li>Help with luggage</li>
           <li>Payment by card or bank transfer, or on a corporate account</li>
@@ -94,7 +94,7 @@ const hero = pool[Math.max(0, list.findIndex((x) => x.slug === item.slug)) % poo
         ) : (
           <>
             <p class="lead">Executive transfers between Leicestershire and {item.name} Airport, in either direction, with fixed pricing agreed upfront.</p>
-            <p>For departures we plan your collection time around check-in and current traffic. For arrivals we track your flight and wait in the arrivals hall with a name board, so there's no searching for a taxi after a long flight.</p>
+            <p>For departures we plan your collection time around check in and current traffic. For arrivals we track your flight and wait in the arrivals hall with a name board, so there's no searching for a taxi after a long flight.</p>
           </>
         )}
         <p class="small" style="color:var(--muted)">[Local detail — journey times and route notes — to be added.]</p>

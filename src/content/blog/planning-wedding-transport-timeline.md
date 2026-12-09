@@ -46,6 +46,6 @@ A good chauffeur arrives in good time, with the car dressed and ready. Your job 
 
 ## Wedding cars from CK Cars
 
-We provide modern executive wedding cars across Leicestershire and the Midlands, including the fully electric BMW i7, the Mercedes-Benz S-Class, and a V-Class people carrier for the bridal party. Every wedding is quoted individually, with the full price agreed before you book.
+We provide modern executive wedding cars across Leicestershire and the Midlands, including the fully electric BMW i7, the Mercedes Benz S Class, and a V Class people carrier for the bridal party. Every wedding is quoted individually, with the full price agreed before you book.
 
 [See our wedding cars](/weddings/) or [send us your date](/weddings/).

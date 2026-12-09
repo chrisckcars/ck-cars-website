@@ -20,7 +20,7 @@ We track your flight in real time. If you land early, your chauffeur is already 
 
 ## When you land
 
-Your chauffeur enters the arrivals hall 20–40 minutes after you land, depending on the airport, and waits with a name board. They'll help with your luggage and walk you to the car, which will be valeted and at a comfortable temperature.
+Your chauffeur enters the arrivals hall 20 to 40 minutes after you land, depending on the airport, and waits with a name board. They'll help with your luggage and walk you to the car, which will be valeted and at a comfortable temperature.
 
 ## The journey home
 

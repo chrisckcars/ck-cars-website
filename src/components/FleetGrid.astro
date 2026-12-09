@@ -10,7 +10,7 @@ const { strip = false } = Astro.props;
       <div class="vehicle__img">
         {v.image
           ? <img src={v.image} alt={v.name} loading="lazy" />
-          : <Placeholder label={v.name} shot="Front three-quarter, landscape 3:2" />}
+          : <Placeholder label={v.name} shot="Front three quarter, landscape 3:2" />}
         {v.status === 'coming' && <span class="badge">{v.comingNote}</span>}
       </div>
       <div class="vehicle__body">

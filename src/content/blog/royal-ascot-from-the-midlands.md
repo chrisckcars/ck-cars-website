@@ -8,7 +8,7 @@ imageAlt: "BMW i7 ready for a day at the races"
 draft: false
 ---
 
-Royal Ascot is one of the highlights of the British summer: five days of world-class racing, fashion and tradition in Berkshire every June. From the Midlands it's a long day out, so the journey deserves as much planning as the outfit.
+Royal Ascot is one of the highlights of the British summer: five days of world class racing, fashion and tradition in Berkshire every June. From the Midlands it's a long day out, so the journey deserves as much planning as the outfit.
 
 ## Plan the journey
 
@@ -26,10 +26,10 @@ A chauffeur helps here too: you arrive looking exactly as you did when you left 
 
 ## Why go by chauffeur?
 
-- **Door to drop-off.** Your chauffeur handles the traffic and the route.
+- **Door to drop off.** Your chauffeur handles the traffic and the route.
 - **No designated driver.** Everyone in your party can enjoy the day.
 - **Somewhere to keep things.** Leave your change of shoes, coats and bags in the car.
-- **Travel as a group.** Our V-Class VIP takes six, so your party arrives together.
+- **Travel as a group.** Our V Class VIP takes six, so your party arrives together.
 - **An easy journey home.** Relax in the back after the last race and be home without lifting a finger.
 
 ## Corporate hospitality

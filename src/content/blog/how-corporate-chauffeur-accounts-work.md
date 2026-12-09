@@ -1,6 +1,6 @@
 ---
 title: "How Corporate Chauffeur Accounts Work"
-description: "What a corporate chauffeur account is, how booking and invoicing work, and when it makes sense for your business. A plain-English guide from CK Cars."
+description: "What a corporate chauffeur account is, how booking and invoicing work, and when it makes sense for your business. A plain English guide from CK Cars."
 date: 2026-11-25
 image: "/fleet/bmw-i7-m70-xdrive/st-ermins-hotel.jpg"
 imagePosition: "50% 90%"
@@ -21,7 +21,7 @@ It suits businesses with travelling directors, sales teams, engineers who travel
 Once your account is set up, your bookers can:
 
 - **Book online** through the client portal, where they can also see and manage upcoming journeys
-- **Call, email or WhatsApp** us for anything more involved, such as roadshows or multi-stop days
+- **Call, email or WhatsApp** us for anything more involved, such as roadshows or multi stop days
 - **Book for colleagues and visitors**, adding passenger names, flight numbers and any notes for the chauffeur
 
 Every journey is priced and confirmed before it runs, so there are no surprises when the invoice arrives.
@@ -41,7 +41,7 @@ We can add cost centres, purchase order numbers or any other reference your fina
 
 Your people are collected from the door by a suited chauffeur in a valeted executive car. Every chauffeur holds a full enhanced DBS check and is licensed by North West Leicestershire District Council. For airport journeys, we track the flight and allow an hour of free waiting after landing.
 
-The real benefit is time. A two-hour motorway drive becomes two hours of calls, emails or rest, and your traveller arrives ready to work.
+The real benefit is time. A two hour motorway drive becomes two hours of calls, emails or rest, and your traveller arrives ready to work.
 
 ## Is an account right for you?
 

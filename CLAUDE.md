@@ -10,7 +10,7 @@ Read this before changing anything. It records the decisions made with the owner
 - Phone and WhatsApp: 01530 542123. Email: info@ck-cars.co.uk.
 - Airport collections: flight tracking, **one hour's free waiting after landing**.
 - Payment: card or bank transfer; corporate accounts subject to status; invoicing monthly, per job, per project or per passenger, with cost centres or PO references.
-- Private aviation: has worked at both East Midlands private terminals (Signature, Advantage Flight Support), Birmingham, Manchester, Luton and Farnborough. Planeside access **subject to pre-approval** only.
+- Private aviation: has worked at both East Midlands private terminals (Signature, Advantage Flight Support), Birmingham, Manchester, Luton and Farnborough. Planeside access **subject to prior approval** only.
 - Cruise: clients send the confirmed disembarkation time; the collection is set to match. No free-waiting promise for cruises.
 - Accessibility: **assistance dogs are welcome at no extra charge**. Wheelchair-accessible vehicles **may be possible through a trusted associate, depending on availability**; recommend booking well in advance.
 - Child seats: passengers bring and fit their own (terms). Cancellation: free more than 48 hours before, 50% between 48 and 24 hours, 100% within 24 hours (terms).
@@ -18,12 +18,14 @@ Read this before changing anything. It records the decisions made with the owner
 - Fleet and capacities live in `src/data/fleet.js`. BMW i7 LCi (2027) joins March 2027.
 
 ## Content rules
-- **UK English.** Plain, direct, specific. No hype or unverifiable superlatives ("#1", "award-winning", "busiest").
+- **UK English.** Plain, direct, specific. No hype or unverifiable superlatives ("#1", "award winning", "busiest").
+- **No hyphens or dashes in visible text** (Chris's rule): "Mercedes Benz", "V Class", "S Class", "drop off", "near silent", "door to door", "20 to 40 minutes". No spaced dashes either: use a comma, colon or "to". Place names keep their hyphens (Ashby-de-la-Zouch, Stoke-on-Trent). URLs, slugs and file names are not visible text and keep theirs.
 - **No prices** anywhere, including "from £" prices. Weddings and proms are always quoted individually.
 - **No drive times** or specific event dates unless Chris supplies them.
 - **Never invent facts** about the business (response times, waiting policies, clients, awards). If unsure, leave it out and ask Chris.
 - Address: show **"Coalville, Leicestershire"** only. Never publish the operating centre's street address (the Google Business Profile hides it as a service-area business). The registered office (accountants, Lutterworth) is shown where company law requires it.
 - The FAQ (`src/pages/frequently-asked-questions.astro`) only holds answers Chris has confirmed. Add to it only from confirmed facts.
+- Sports venues (racecourses, circuits, Wimbledon, rugby, cricket, golf) are in `src/data/venues.js` and get pages next to the football clubs (`clubs.js`). Venue copy: facts about the venue only, no event dates.
 - Town and area pages must each have **genuinely local copy** (villages, routes, employers, venues). No template text with the name swapped.
 - Client names and logos only with each client's permission.
 
