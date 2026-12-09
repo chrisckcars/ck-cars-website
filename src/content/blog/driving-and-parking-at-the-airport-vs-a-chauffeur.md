@@ -1,6 +1,6 @@
 ---
-title: "Airport Parking vs a Chauffeur: An Honest Comparison"
-description: "Should you drive to East Midlands, Birmingham or Heathrow and park, or book a chauffeur? The real costs, time and hassle compared, and when each makes sense."
+title: "Airport Parking or a Chauffeur? An Honest Look"
+description: "Should you drive to East Midlands, Birmingham or Heathrow and park, or book a chauffeur? Cost, time and hassle compared."
 date: 2026-12-02
 image: "/fleet/bmw-i7-m70-xdrive/airport-terminal.jpg"
 imagePosition: "62% 55%"

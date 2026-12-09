@@ -1,5 +1,5 @@
 ---
-title: "Airport Meet & Greet: What to Expect From Your Chauffeur"
+title: "Airport Meet and Greet: What to Expect"
 description: "How a CK Cars airport collection works, from flight tracking to the arrivals hall, so you know exactly what happens after you land."
 date: 2026-11-28
 image: "/fleet/bmw-i7-m70-xdrive/hotel.jpg"

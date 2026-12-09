@@ -50,7 +50,8 @@ export const airports = [
   },
   ...airportNames.map((name) => ({
     name,
-    title: `Airport Transfers Leicestershire to ${name}`,
+    // Heathrow, Gatwick and Stansted drop 'London' in the title to keep it under Google's 60 characters.
+    title: `Airport Transfers Leicestershire to ${name.replace(/^London (Heathrow|Gatwick|Stansted)$/, '$1')}`,
     slug: slugify(`Airport Transfers Leicestershire to ${name}`),
     verified: name === 'London Heathrow',
   })),

@@ -18,7 +18,7 @@ const { kind, item } = Astro.props;
 const isTown = kind === 'town';
 const heading = isTown && item.intro ? `Chauffeur and airport transfers in ${item.name}` : isTown ? `Airport transfers from ${item.name}` : `Leicestershire to ${item.name} Airport`;
 const desc = isTown
-  ? `Executive airport transfers from ${item.name} to East Midlands, Birmingham, Manchester, Heathrow and all major UK airports. Fixed prices, flight monitoring, suited chauffeurs.`
+  ? `Airport transfers from ${item.name} to East Midlands, Birmingham, Manchester, Heathrow and every UK airport, with flight tracking and suited chauffeurs.`
   : `Chauffeur airport transfers from Leicestershire to ${item.name} Airport. Fixed upfront pricing, real time flight monitoring and meet & greet.`;
 const legacyMd = legacy.pages[item.slug];
 const rich = isTown && item.intro;

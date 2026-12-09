@@ -40,7 +40,7 @@ const sameSport = v ? venues.filter((o) => o.sport === v.sport && o.slug !== v.s
 const otherSports = v ? sportOrder.filter((s) => s !== v.sport).map((s) => [s, venues.filter((o) => o.sport === s)]) : [];
 ---
 {v && (
-<Base title={`Chauffeur to ${v.name}`} description={`Chauffeur travel from Leicestershire and the East Midlands to ${v.name}, ${v.place}. Collected from your door, dropped as close as the venue allows, and taken home when you're ready.`}>
+<Base title={`Chauffeur to ${v.name}`} description={`Chauffeur to ${v.name} from Leicestershire and the East Midlands. Collected from your door and taken home when you're ready.`}>
   <Hero
     eyebrow={v.sport}
     image={hero.src}
@@ -105,7 +105,8 @@ const otherSports = v ? sportOrder.filter((s) => s !== v.sport).map((s) => [s, v
   <section class="section">
     <div class="wrap two-col">
       {legacyMd ? <div><Legacy md={legacyMd} /></div> : (<div>
-        <p class="lead">Heading to {c.stadium}? Leave the driving and the parking to us. We collect from your door anywhere in Leicestershire and the East Midlands, drop you as close to the ground as allowed, and are waiting when the final whistle goes.</p>
+        {c.intro && <p class="lead">{c.intro}</p>}
+        <p class={c.intro ? undefined : 'lead'}>Heading to {c.stadium}? Leave the driving and the parking to us. We collect from your door anywhere in Leicestershire and the East Midlands, drop you as close to the ground as allowed, and are waiting when the final whistle goes.</p>
         <p>Perfect for groups and corporate hospitality: our Ford Tourneo Customs and V Class VIP keep the whole party together.</p>
         <ul class="ticks">
           <li>Door to gate drop off</li>

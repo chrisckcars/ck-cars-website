@@ -4,6 +4,7 @@
 export const fleet = [
   {
     slug: 'bmw-i7-m70-xdrive',
+    metaDescription: 'BMW i7 M70 chauffeur hire in Leicestershire. Our fully electric flagship: near silent, with a rear theatre screen. Up to 3 passengers.',
     name: 'BMW i7 M70 xDrive',
     category: 'Flagship electric saloon',
     passengers: 3,
@@ -36,6 +37,7 @@ export const fleet = [
   },
   {
     slug: 'mercedes-benz-s580e',
+    metaDescription: 'Mercedes Benz S580e chauffeur hire in Leicestershire. The benchmark executive saloon, ideal for corporate travel. Up to 3 passengers.',
     name: 'Mercedes Benz S580e',
     category: 'Executive saloon',
     passengers: 3,
@@ -57,6 +59,7 @@ export const fleet = [
   },
   {
     slug: 'mercedes-benz-v-class-vip',
+    metaDescription: 'Mercedes Benz V Class VIP chauffeur hire in Leicestershire. Six seats in conference layout with a starlight headliner.',
     name: 'Mercedes Benz V Class VIP',
     category: 'VIP people carrier',
     passengers: 6,
@@ -83,6 +86,7 @@ export const fleet = [
   },
   {
     slug: 'tesla-model-y-long-range-awd',
+    metaDescription: 'Tesla Model Y chauffeur hire in Leicestershire. Fully electric, with generous luggage space for airport runs and executive travel.',
     name: 'Tesla Model Y Long Range',
     category: 'Electric executive SUV',
     passengers: 3,
@@ -104,6 +108,7 @@ export const fleet = [
   },
   {
     slug: 'ford-tourneo-custom',
+    metaDescription: "Ford Tourneo Custom chauffeur hire in Leicestershire. Eight seats and room for everyone's luggage, for groups and airport runs.",
     name: 'Ford Tourneo Custom (2026)',
     category: 'Group transport',
     passengers: 8,
@@ -123,6 +128,7 @@ export const fleet = [
   },
   {
     slug: 'ford-tourneo-custom-2022',
+    metaDescription: 'Ford Tourneo Custom eight seater with a chauffeur, from CK Cars in Leicestershire. For larger groups and events.',
     name: 'Ford Tourneo Custom (2022)',
     category: 'Group transport',
     passengers: 8,
@@ -143,6 +149,7 @@ export const fleet = [
   },
   {
     slug: 'bmw-i7-lci',
+    metaDescription: 'The new BMW i7 joins the CK Cars fleet in March 2027: a fully electric executive saloon with a suited chauffeur, from Coalville, Leicestershire.',
     name: 'BMW i7 (2027 model)',
     category: 'Flagship electric saloon',
     passengers: 3,

@@ -17,7 +17,7 @@ const heroSlides = heroVideo ? [] : (v.gallery || []).filter((g) => !/cabin|seat
 const extraShots = v.slug === 'mercedes-benz-v-class-vip' ? ['Starlight headliner at dusk']
   : v.slug === 'bmw-i7-m70-xdrive' ? ['Rear theatre screen', 'Swarovski crystal lights detail'] : [];
 ---
-<Base title={`${v.name} Chauffeur`} description={`${v.name} chauffeur hire from CK Cars, Leicestershire. ${v.summary}`}>
+<Base title={`${v.name} Chauffeur`} description={v.metaDescription || `${v.name} chauffeur hire from CK Cars in Leicestershire. ${v.summary}`}>
   <Hero
     eyebrow={v.status === 'coming' ? v.comingNote : v.category}
     title={v.name}

@@ -1,6 +1,6 @@
 ---
 title: "Chauffeur or Minicab? What's the Difference"
-description: "Both are licensed private hire, so what do you actually get from a chauffeur that you don't from a minicab? The car, the driver, the price and the service, explained honestly."
+description: "Both are licensed private hire, so what do you actually get from a chauffeur that you don't from a minicab? The car, the driver and the service, explained."
 date: 2026-12-06
 image: "/fleet/mercedes-benz-s580e/front-three-quarter.jpg"
 imagePosition: "50% 90%"

@@ -1,5 +1,5 @@
 ---
-title: "Cruising from Southampton: Getting There from the East Midlands"
+title: "Cruising from Southampton: Getting There"
 description: "Sailing from Southampton? How to get there from Leicestershire and the East Midlands, what to know about check in and luggage, and the easiest way home."
 date: 2027-02-18
 image: "/fleet/mercedes-benz-v-class-vip/seaside.jpg"

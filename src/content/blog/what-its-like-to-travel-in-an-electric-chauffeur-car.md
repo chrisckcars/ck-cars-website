@@ -1,5 +1,5 @@
 ---
-title: "What It's Like to Travel in an Electric Chauffeur Car"
+title: "Travelling in an Electric Chauffeur Car"
 description: "Quiet, smooth and surprisingly spacious. What it's really like to travel in the fully electric BMW i7, and how electric cars work for chauffeur journeys."
 date: 2026-11-11
 image: "/fleet/bmw-i7-m70-xdrive/rear-cabin.jpg"

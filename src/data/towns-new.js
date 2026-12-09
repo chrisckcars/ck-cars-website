@@ -7,7 +7,7 @@ export const newTowns = [
   {
     name: 'Leicester', club: 'sports-event-travel-leicester-city',
     county: 'Leicestershire & Rutland',
-    description: 'Executive chauffeur and airport transfers in Leicester. City centre, Grove Park, the universities and the station to East Midlands, Birmingham, Heathrow and every UK airport.',
+    description: 'Chauffeur and airport transfers in Leicester: the city centre, universities and station to East Midlands, Birmingham, Heathrow and every UK airport.',
     intro: [
       'Leicester is our nearest city. From city centre offices and hotels to homes in Oadby, Stoneygate and the villages around the ring road, we collect from your door at a fixed price agreed before you travel.',
       'Whether you are flying out for business, collecting a visiting client from the airport or heading to London for the day, your chauffeur plans the route around the traffic on the ring road, the M1 and the M69, so the journey starts calmly.',
@@ -26,7 +26,7 @@ export const newTowns = [
   {
     name: 'Loughborough',
     county: 'Leicestershire & Rutland',
-    description: 'Chauffeur and airport transfers in Loughborough. Loughborough University, the Science and Enterprise Park and Charnwood to East Midlands Airport and every UK airport.',
+    description: 'Chauffeur and airport transfers in Loughborough: the University, the Science and Enterprise Park and Charnwood to East Midlands and every UK airport.',
     intro: [
       'Loughborough sits between Leicester and Nottingham, a short run from junction 23 of the M1 and only a few miles from East Midlands Airport, so it is ideal for early flights and late arrivals.',
       'We collect from homes across Loughborough and the surrounding Charnwood villages, including Quorn, Woodhouse Eaves and Barrow upon Soar, as well as from the university, hotels and offices in the town.',
@@ -45,7 +45,7 @@ export const newTowns = [
   {
     name: 'Coalville',
     county: 'Leicestershire & Rutland',
-    description: 'Coalville chauffeur and airport transfers from CK Cars, based in the town. East Midlands Airport, Birmingham, Heathrow and executive travel across the Midlands.',
+    description: 'Chauffeur and airport transfers from CK Cars, based in Coalville. East Midlands Airport, Birmingham, Heathrow and executive travel across the Midlands.',
     intro: [
       'Coalville is home. Our cars are based here, so for clients in Coalville, Whitwick, Hugglescote, Ibstock and the villages of North West Leicestershire, your chauffeur is never far away.',
       'Being next to the A42 and junction 22 of the M1 puts East Midlands Airport, Birmingham and the motorway network within easy reach. That makes early flights and late arrivals straightforward.',
@@ -64,7 +64,7 @@ export const newTowns = [
   {
     name: 'Ashby-de-la-Zouch',
     county: 'Leicestershire & Rutland',
-    description: 'Chauffeur and airport transfers in Ashby-de-la-Zouch. Fixed price executive travel to East Midlands, Birmingham, Manchester and the London airports.',
+    description: 'Chauffeur and airport transfers in Ashby-de-la-Zouch. Executive travel to East Midlands, Birmingham, Manchester and the London airports.',
     intro: [
       'Ashby-de-la-Zouch sits on the A42 between the M1 and M42, which makes it one of the best connected towns in Leicestershire for air travel. East Midlands and Birmingham airports are both within easy reach.',
       'We collect from homes in Ashby and the nearby villages, including Packington, Moira and Measham, and from the town\'s hotels and businesses, with fixed prices agreed before you travel.',
@@ -101,7 +101,7 @@ export const newTowns = [
   {
     name: 'Shepshed',
     county: 'Leicestershire & Rutland',
-    description: 'Chauffeur and airport transfers in Shepshed, by junction 23 of the M1. Fixed price travel to East Midlands, Birmingham, Manchester and the London airports.',
+    description: 'Chauffeur and airport transfers in Shepshed, by junction 23 of the M1. Travel to East Midlands, Birmingham, Manchester and the London airports.',
     intro: [
       'Shepshed sits right beside junction 23 of the M1, on the edge of Charnwood Forest, so it is quick to reach every airport in the region and beyond.',
       'We collect from homes across Shepshed and nearby villages such as Hathern and Belton, with a fixed price agreed before you travel and your chauffeur waiting at your door at the agreed time.',
@@ -119,7 +119,7 @@ export const newTowns = [
   {
     name: 'Hinckley',
     county: 'Leicestershire & Rutland',
-    description: 'Chauffeur and airport transfers in Hinckley and Burbage. MIRA Technology Park, Hinckley Island and executive travel to Birmingham, East Midlands and Heathrow.',
+    description: 'Chauffeur and airport transfers in Hinckley and Burbage: MIRA Technology Park, Hinckley Island and travel to Birmingham, East Midlands and Heathrow.',
     intro: [
       'Hinckley sits on the A5 and junction 1 of the M69, between Leicester and Coventry. From here Birmingham Airport is often the closest international airport, and the M69 gives quick access to the M1 and M6.',
       'We collect from homes in Hinckley, Burbage, Barwell, Earl Shilton and the surrounding villages, with fixed prices agreed before you travel.',
@@ -157,7 +157,7 @@ export const newTowns = [
   {
     name: 'Market Harborough',
     county: 'Leicestershire & Rutland',
-    description: 'Chauffeur and airport transfers in Market Harborough. Fixed price executive travel to East Midlands, Luton, Birmingham, Heathrow and Stansted.',
+    description: 'Chauffeur and airport transfers in Market Harborough. Executive travel to East Midlands, Luton, Birmingham, Heathrow and Stansted.',
     intro: [
       'Market Harborough sits on the Leicestershire and Northamptonshire border, close to the A14 and A6. From here the London airports are often as easy to reach as East Midlands or Birmingham.',
       'We collect from homes across Harborough and the surrounding villages, including Great Bowden, Lubenham and the Langtons, with fixed prices agreed before you travel.',
@@ -216,7 +216,7 @@ export const newTowns = [
   {
     name: 'Nottingham', club: 'sport-event-travel-nottingham-forest',
     county: 'Nottinghamshire',
-    description: 'Executive chauffeur and airport transfers in Nottingham. City centre, the universities, the station and the science parks to East Midlands, Birmingham, Manchester and Heathrow.',
+    description: 'Chauffeur and airport transfers in Nottingham: the city centre, universities, station and science parks to East Midlands, Birmingham and Heathrow.',
     intro: [
       'Nottingham is just across the county border from our Coalville base. East Midlands Airport is a short run down the A453, and the M1 gives quick access to Birmingham, Manchester and the London airports.',
       'We collect from city centre offices and hotels, and from homes across Nottingham, including the Park, Mapperley, Wollaton and the suburbs, with fixed prices agreed before you travel.',
@@ -310,7 +310,7 @@ export const newTowns = [
   {
     name: 'Southwell',
     county: 'Nottinghamshire',
-    description: 'Chauffeur and airport transfers in Southwell. Fixed price executive travel to East Midlands, Manchester, Heathrow and Stansted.',
+    description: 'Chauffeur and airport transfers in Southwell. Executive travel to East Midlands, Manchester, Heathrow and Stansted.',
     intro: [
       'Southwell is a minster town in the Nottinghamshire countryside, between Nottingham and Newark. East Midlands is the nearest airport, and the A1 and M1 give access to everywhere else.',
       'We collect from homes in Southwell and the surrounding villages, with fixed prices agreed before you travel and a chauffeur at your door at the agreed time.',
@@ -330,7 +330,7 @@ export const newTowns = [
   {
     name: 'Burton upon Trent', club: 'sorts-event-travel-burton-albion',
     county: 'Staffordshire',
-    description: 'Chauffeur and airport transfers in Burton upon Trent. St George\'s Park, the brewing industry and executive travel to East Midlands, Birmingham and Manchester.',
+    description: 'Chauffeur and airport transfers in Burton upon Trent. St George\'s Park, the breweries and travel to East Midlands, Birmingham and Manchester.',
     intro: [
       'Burton upon Trent sits on the A38 and A50, between Derby and Birmingham. East Midlands and Birmingham airports are both easy runs, and Manchester is reachable along the A50 and M6.',
       'We collect from homes in Burton, Stretton, Branston and the surrounding villages, with fixed prices agreed before you travel.',
@@ -348,7 +348,7 @@ export const newTowns = [
   {
     name: 'Lichfield',
     county: 'Staffordshire',
-    description: 'Chauffeur and airport transfers in Lichfield. Fixed price executive travel to Birmingham, East Midlands, Manchester and the London airports.',
+    description: 'Chauffeur and airport transfers in Lichfield. Executive travel to Birmingham, East Midlands, Manchester and the London airports.',
     intro: [
       'Lichfield, the cathedral city, sits on the A38 just north of Birmingham. Birmingham Airport is close, the M6 Toll gives a quick route north and south, and East Midlands and Manchester are both straightforward.',
       'We collect from homes in Lichfield and the surrounding villages, including Whittington, Shenstone and Alrewas, with fixed prices agreed before you travel.',
@@ -403,7 +403,7 @@ export const newTowns = [
   {
     name: 'Kegworth',
     county: 'Leicestershire & Rutland',
-    description: 'Chauffeur and airport transfers in Kegworth, beside East Midlands Airport and junction 24 of the M1. Fixed price travel to Birmingham, Manchester and the London airports.',
+    description: 'Chauffeur and airport transfers in Kegworth, beside East Midlands Airport and junction 24 of the M1, with travel to Birmingham, Manchester and London.',
     intro: [
       'Kegworth sits on the River Soar right next to East Midlands Airport and junction 24 of the M1, so it is one of the best connected villages in the county.',
       'We collect from homes in Kegworth and nearby villages such as Long Whatton, Diseworth and Sutton Bonington, as well as from hotels around the airport and junction 24.',
@@ -422,7 +422,7 @@ export const newTowns = [
   {
     name: 'Oadby & Wigston',
     county: 'Leicestershire & Rutland',
-    description: 'Chauffeur and airport transfers in Oadby and Wigston, south of Leicester. Fixed price travel to East Midlands, Birmingham, Luton and Heathrow.',
+    description: 'Chauffeur and airport transfers in Oadby and Wigston, south of Leicester. Travel to East Midlands, Birmingham, Luton and Heathrow.',
     intro: [
       'Oadby and Wigston sit on the south east edge of Leicester, with quick access to the ring road, the M1 at junction 21 and the A6 towards Market Harborough.',
       'We collect from homes across Oadby, Wigston, South Wigston and Kibworth, with a fixed price agreed before you travel and your chauffeur waiting at your door.',
@@ -441,7 +441,7 @@ export const newTowns = [
   {
     name: 'Syston',
     county: 'Leicestershire & Rutland',
-    description: 'Chauffeur and airport transfers in Syston, north east of Leicester. Fixed price travel to East Midlands, Birmingham, Manchester and the London airports.',
+    description: 'Chauffeur and airport transfers in Syston, north east of Leicester. Travel to East Midlands, Birmingham, Manchester and the London airports.',
     intro: [
       'Syston sits just north east of Leicester where the A46 and A607 meet, so it is quick to reach the M1 and the routes to every major airport.',
       'We collect from homes in Syston and the surrounding villages, including Thurmaston, Queniborough, East Goscote and Barkby, with fixed prices agreed before you travel.',
@@ -460,7 +460,7 @@ export const newTowns = [
   {
     name: 'Birstall',
     county: 'Leicestershire & Rutland',
-    description: 'Chauffeur and airport transfers in Birstall, north of Leicester. Fixed price executive travel to East Midlands, Birmingham, Luton and Heathrow.',
+    description: 'Chauffeur and airport transfers in Birstall, north of Leicester. Executive travel to East Midlands, Birmingham, Luton and Heathrow.',
     intro: [
       'Birstall sits on the A6 just north of Leicester, by Watermead Country Park, with quick access to the city, the A46 and the M1.',
       'We collect from homes across Birstall, Rothley, Wanlip and Anstey, with a fixed price agreed before you travel.',
@@ -478,7 +478,7 @@ export const newTowns = [
   {
     name: 'Ibstock',
     county: 'Leicestershire & Rutland',
-    description: 'Chauffeur and airport transfers in Ibstock, a few minutes from our Coalville base. Fixed price travel to East Midlands, Birmingham and the London airports.',
+    description: 'Chauffeur and airport transfers in Ibstock, a few minutes from our Coalville base. Travel to East Midlands, Birmingham and the London airports.',
     intro: [
       'Ibstock is only a few minutes from our base in Coalville, so your chauffeur is never far away, whether you are flying early or landing late.',
       'We collect from homes in Ibstock and nearby villages, including Heather, Ellistown, Ravenstone and Nailstone, with fixed prices agreed before you travel.',
@@ -497,7 +497,7 @@ export const newTowns = [
   {
     name: 'Measham',
     county: 'Leicestershire & Rutland',
-    description: 'Chauffeur and airport transfers in Measham, beside the A42 and M42. Fixed price travel to Birmingham, East Midlands and every UK airport.',
+    description: 'Chauffeur and airport transfers in Measham, beside the A42 and M42. Travel to Birmingham, East Midlands and every UK airport.',
     intro: [
       'Measham sits right on the A42 where it becomes the M42, which makes it one of the quickest places in Leicestershire to reach Birmingham Airport.',
       'We collect from homes in Measham and nearby villages, including Appleby Magna, Oakthorpe, Donisthorpe and Packington, with fixed prices agreed before you travel.',
@@ -516,7 +516,7 @@ export const newTowns = [
   {
     name: 'Hucknall',
     county: 'Nottinghamshire',
-    description: 'Chauffeur and airport transfers in Hucknall, north of Nottingham near junction 27 of the M1. Fixed price travel to East Midlands, Manchester and the London airports.',
+    description: 'Chauffeur and airport transfers in Hucknall, north of Nottingham near junction 27 of the M1. Travel to East Midlands, Manchester and the London airports.',
     intro: [
       'Hucknall sits just north of Nottingham, close to junction 27 of the M1, so East Midlands, Manchester and the London airports are all within easy reach.',
       'We collect from homes across Hucknall and nearby villages, including Linby, Papplewick and Bestwood Village, with fixed prices agreed before you travel.',
@@ -535,7 +535,7 @@ export const newTowns = [
   {
     name: 'Arnold',
     county: 'Nottinghamshire',
-    description: 'Chauffeur and airport transfers in Arnold and Mapperley, north of Nottingham. Fixed price executive travel to East Midlands and every UK airport.',
+    description: 'Chauffeur and airport transfers in Arnold and Mapperley, north of Nottingham. Executive travel to East Midlands and every UK airport.',
     intro: [
       'Arnold sits on the north east side of Nottingham, with quick access to the city, the A60 and the A614, and the routes to every airport.',
       'We collect from homes across Arnold, Mapperley, Woodthorpe, Redhill and Gedling, with a fixed price agreed before you travel.',
@@ -554,7 +554,7 @@ export const newTowns = [
   {
     name: 'Bingham',
     county: 'Nottinghamshire',
-    description: 'Chauffeur and airport transfers in Bingham, east of Nottingham on the A52 and A46. Fixed price travel to East Midlands, Birmingham and the London airports.',
+    description: 'Chauffeur and airport transfers in Bingham, east of Nottingham on the A52 and A46. Travel to East Midlands, Birmingham and the London airports.',
     intro: [
       'Bingham is a market town in the Vale of Belvoir, where the A52 meets the A46. That puts East Midlands Airport, the A1 and the M1 all within easy reach.',
       'We collect from homes in Bingham and nearby villages, including Aslockton, Whatton, Car Colston and Cropwell Bishop, with fixed prices agreed before you travel.',
@@ -573,7 +573,7 @@ export const newTowns = [
   {
     name: 'Radcliffe-on-Trent',
     county: 'Nottinghamshire',
-    description: 'Chauffeur and airport transfers in Radcliffe-on-Trent, east of Nottingham. Fixed price executive travel to East Midlands and every UK airport.',
+    description: 'Chauffeur and airport transfers in Radcliffe-on-Trent, east of Nottingham. Executive travel to East Midlands and every UK airport.',
     intro: [
       'Radcliffe-on-Trent sits above the River Trent on the A52, a few miles east of Nottingham, with an easy run to East Midlands Airport and the M1.',
       'We collect from homes in Radcliffe and nearby villages, including Shelford, Holme Pierrepont, Cotgrave and Lowdham, with fixed prices agreed before you travel.',
@@ -592,7 +592,7 @@ export const newTowns = [
   {
     name: 'Ruddington',
     county: 'Nottinghamshire',
-    description: 'Chauffeur and airport transfers in Ruddington, south of Nottingham. Fixed price travel to East Midlands, Birmingham and the London airports.',
+    description: 'Chauffeur and airport transfers in Ruddington, south of Nottingham. Travel to East Midlands, Birmingham and the London airports.',
     intro: [
       'Ruddington sits just south of Nottingham on the A60, close to the A52 and A453, so East Midlands Airport and the M1 are only a short drive away.',
       'We collect from homes in Ruddington and nearby villages, including Clifton, Bradmore, Bunny and Gotham, with fixed prices agreed before you travel.',
@@ -611,7 +611,7 @@ export const newTowns = [
   {
     name: 'Keyworth',
     county: 'Nottinghamshire',
-    description: 'Chauffeur and airport transfers in Keyworth, south of Nottingham. Fixed price executive travel to East Midlands and every UK airport.',
+    description: 'Chauffeur and airport transfers in Keyworth, south of Nottingham. Executive travel to East Midlands and every UK airport.',
     intro: [
       'Keyworth sits on the edge of the Nottinghamshire Wolds, a few miles south of Nottingham, with an easy run to East Midlands Airport and the M1.',
       'We collect from homes in Keyworth and nearby villages, including Plumtree, Normanton-on-the-Wolds, Stanton-on-the-Wolds and Widmerpool, with fixed prices agreed before you travel.',
@@ -630,7 +630,7 @@ export const newTowns = [
   {
     name: 'Stafford',
     county: 'Staffordshire',
-    description: 'Chauffeur and airport transfers in Stafford, by junctions 13 and 14 of the M6. Fixed price travel to Birmingham, Manchester and every UK airport.',
+    description: 'Chauffeur and airport transfers in Stafford, by junctions 13 and 14 of the M6. Travel to Birmingham, Manchester and every UK airport.',
     intro: [
       'Stafford is the county town of Staffordshire, between junctions 13 and 14 of the M6, so Birmingham and Manchester airports are both an easy run.',
       'We collect from homes in Stafford and the surrounding villages, including Stone, Eccleshall, Penkridge and Great Haywood, with fixed prices agreed before you travel.',
@@ -649,7 +649,7 @@ export const newTowns = [
   {
     name: 'Rugeley',
     county: 'Staffordshire',
-    description: 'Chauffeur and airport transfers in Rugeley, on the edge of Cannock Chase. Fixed price travel to Birmingham, East Midlands and Manchester airports.',
+    description: 'Chauffeur and airport transfers in Rugeley, on the edge of Cannock Chase. Travel to Birmingham, East Midlands and Manchester airports.',
     intro: [
       'Rugeley sits on the edge of Cannock Chase, between Stafford and Lichfield, with quick access to the A51, the A38 and the M6 Toll.',
       'We collect from homes in Rugeley and nearby villages, including Armitage, Brereton, Colton and Abbots Bromley, with fixed prices agreed before you travel.',
@@ -667,7 +667,7 @@ export const newTowns = [
   {
     name: 'Stone',
     county: 'Staffordshire',
-    description: 'Chauffeur and airport transfers in Stone, Staffordshire. Fixed price travel to Manchester, Birmingham and East Midlands airports.',
+    description: 'Chauffeur and airport transfers in Stone, Staffordshire. Travel to Manchester, Birmingham and East Midlands airports.',
     intro: [
       'Stone is a canal side market town on the Trent and Mersey Canal, just north of Stafford and close to the M6, so Manchester and Birmingham airports are both an easy run.',
       'We collect from homes in Stone and nearby villages, including Barlaston, Moddershall, Eccleshall and Swynnerton, with fixed prices agreed before you travel.',
@@ -687,7 +687,7 @@ export const newTowns = [
   {
     name: 'Nuneaton',
     county: 'Warwickshire',
-    description: 'Chauffeur and airport transfers in Nuneaton. Fixed price travel to Birmingham, East Midlands, Heathrow and every UK airport.',
+    description: 'Chauffeur and airport transfers in Nuneaton. Travel to Birmingham, East Midlands, Heathrow and every UK airport.',
     intro: [
       'Nuneaton sits in North Warwickshire, close to the A5, the M6 at junction 3 and the M69, so Birmingham and East Midlands airports are both an easy run.',
       'We collect from homes in Nuneaton and nearby places, including Bedworth, Bulkington and Galley Common, with fixed prices agreed before you travel.',
@@ -706,7 +706,7 @@ export const newTowns = [
   {
     name: 'Rugby',
     county: 'Warwickshire',
-    description: 'Chauffeur and airport transfers in Rugby, by the M1, M6 and M45. Fixed price travel to Birmingham, East Midlands, Heathrow and Luton.',
+    description: 'Chauffeur and airport transfers in Rugby, by the M1, M6 and M45. Travel to Birmingham, East Midlands, Heathrow and Luton.',
     intro: [
       'Rugby sits where the M1, M6 and M45 meet, which makes it one of the best connected towns in the Midlands for air travel.',
       'We collect from homes in Rugby and nearby villages, including Dunchurch, Bilton, Clifton upon Dunsmore and Brinklow, with fixed prices agreed before you travel.',
@@ -727,7 +727,7 @@ export const newTowns = [
   {
     name: 'Quorn',
     county: 'Leicestershire & Rutland',
-    description: 'Chauffeur and airport transfers in Quorn, between Loughborough and Leicester. Fixed price executive travel to East Midlands, Birmingham, Heathrow and every UK airport.',
+    description: 'Chauffeur and airport transfers in Quorn, between Loughborough and Leicester. Executive travel to East Midlands, Birmingham, Heathrow and every UK airport.',
     intro: [
       'Quorn sits on the River Soar between Loughborough and Leicester, with the A6 linking it to both and the M1 a few minutes away. East Midlands Airport is a short, straightforward run.',
       'We collect from homes across Quorn and neighbouring Mountsorrel and Woodhouse, with fixed prices agreed before you travel.',
@@ -745,7 +745,7 @@ export const newTowns = [
   {
     name: 'Rothley',
     county: 'Leicestershire & Rutland',
-    description: 'Chauffeur and airport transfers in Rothley, north of Leicester. Fixed price executive travel to East Midlands, Birmingham, Heathrow and every UK airport.',
+    description: 'Chauffeur and airport transfers in Rothley, north of Leicester. Executive travel to East Midlands, Birmingham, Heathrow and every UK airport.',
     intro: [
       'Rothley sits just north of Leicester, between the A6 and A46, so the M1, the M69 and every major airport are easy to reach.',
       'We collect from homes across Rothley and nearby Thurcaston, Cossington and Mountsorrel, with fixed prices agreed before you travel.',
@@ -764,7 +764,7 @@ export const newTowns = [
   {
     name: 'Market Bosworth',
     county: 'Leicestershire & Rutland',
-    description: 'Chauffeur and airport transfers in Market Bosworth. Fixed price executive travel to Birmingham, East Midlands, Heathrow and Manchester airports.',
+    description: 'Chauffeur and airport transfers in Market Bosworth. Executive travel to Birmingham, East Midlands, Heathrow and Manchester airports.',
     intro: [
       'Market Bosworth is a historic market town in west Leicestershire, surrounded by countryside and close to Bosworth Field, where Richard III fell in 1485. Birmingham and East Midlands airports are both within easy reach.',
       'We collect from homes in Market Bosworth and the surrounding villages, including Carlton, Barton in the Beans and Sutton Cheney, with fixed prices agreed before you travel.',
@@ -782,7 +782,7 @@ export const newTowns = [
   {
     name: 'Kibworth',
     county: 'Leicestershire & Rutland',
-    description: 'Chauffeur and airport transfers in Kibworth Beauchamp and Kibworth Harcourt. Fixed price executive travel to East Midlands, Luton, Birmingham and Heathrow.',
+    description: 'Chauffeur and airport transfers in Kibworth Beauchamp and Kibworth Harcourt. Executive travel to East Midlands, Luton, Birmingham and Heathrow.',
     intro: [
       'Kibworth, made up of Kibworth Beauchamp and Kibworth Harcourt, sits on the A6 between Leicester and Market Harborough. The M1 and A14 are both close, so the London airports are as practical as East Midlands or Birmingham.',
       'We collect from homes across both Kibworths and nearby villages such as Fleckney, Smeeton Westerby and Great Glen, with fixed prices agreed before you travel.',
@@ -801,7 +801,7 @@ export const newTowns = [
   {
     name: 'Barrow upon Soar',
     county: 'Leicestershire & Rutland',
-    description: 'Chauffeur and airport transfers in Barrow upon Soar, near Loughborough. Fixed price executive travel to East Midlands, Birmingham, Heathrow and every UK airport.',
+    description: 'Chauffeur and airport transfers in Barrow upon Soar, near Loughborough. Executive travel to East Midlands, Birmingham, Heathrow and every UK airport.',
     intro: [
       'Barrow upon Soar is a riverside village on the Soar, just south of Loughborough. The A6 and M1 are close by, and East Midlands Airport is a short drive.',
       'We collect from homes in Barrow upon Soar and nearby Sileby, Seagrave and Cotes, with fixed prices agreed before you travel.',
@@ -819,7 +819,7 @@ export const newTowns = [
   {
     name: 'Woodhouse Eaves',
     county: 'Leicestershire & Rutland',
-    description: 'Chauffeur and airport transfers in Woodhouse Eaves, Charnwood Forest. Fixed price executive travel to East Midlands, Birmingham, Heathrow and Manchester.',
+    description: 'Chauffeur and airport transfers in Woodhouse Eaves, Charnwood Forest. Executive travel to East Midlands, Birmingham, Heathrow and Manchester.',
     intro: [
       'Woodhouse Eaves sits in the heart of Charnwood Forest, below Beacon Hill. It feels a world away, yet the M1 and East Midlands Airport are only a short drive.',
       'We collect from homes in Woodhouse Eaves, Woodhouse and the Charnwood villages around Swithland and Nanpantan, with fixed prices agreed before you travel.',
@@ -837,7 +837,7 @@ export const newTowns = [
   {
     name: 'Anstey',
     county: 'Leicestershire & Rutland',
-    description: 'Chauffeur and airport transfers in Anstey, north west of Leicester. Fixed price executive travel to East Midlands, Birmingham, Heathrow and every UK airport.',
+    description: 'Chauffeur and airport transfers in Anstey, north west of Leicester. Executive travel to East Midlands, Birmingham, Heathrow and every UK airport.',
     intro: [
       'Anstey sits on the north west edge of Leicester, on the doorstep of Bradgate Park and Charnwood Forest. The A46 links it to the M1 and M69, so every major airport is easy to reach.',
       'We collect from homes across Anstey and neighbouring Cropston, Thurcaston and Newtown Linford, with fixed prices agreed before you travel.',
@@ -855,7 +855,7 @@ export const newTowns = [
   {
     name: 'Groby',
     county: 'Leicestershire & Rutland',
-    description: 'Chauffeur and airport transfers in Groby, north west of Leicester. Fixed price executive travel to East Midlands, Birmingham, Heathrow and every UK airport.',
+    description: 'Chauffeur and airport transfers in Groby, north west of Leicester. Executive travel to East Midlands, Birmingham, Heathrow and every UK airport.',
     intro: [
       'Groby sits just north west of Leicester, between the A50 and the A46, with junction 22 of the M1 a short drive away. East Midlands and Birmingham airports are both straightforward runs.',
       'We collect from homes across Groby, Field Head and Ratby, with fixed prices agreed before you travel.',
@@ -873,7 +873,7 @@ export const newTowns = [
   {
     name: 'Glenfield',
     county: 'Leicestershire & Rutland',
-    description: 'Chauffeur and airport transfers in Glenfield, Leicester. Fixed price executive travel to East Midlands, Birmingham, Heathrow and every UK airport.',
+    description: 'Chauffeur and airport transfers in Glenfield, Leicester. Executive travel to East Midlands, Birmingham, Heathrow and every UK airport.',
     intro: [
       'Glenfield sits on the north west side of Leicester, close to the A46 and A50, with junctions 21a and 22 of the M1 within easy reach.',
       'We collect from homes across Glenfield and Kirby Muxloe, and from offices and hotels in the area, with fixed prices agreed before you travel.',
@@ -892,7 +892,7 @@ export const newTowns = [
   {
     name: 'Enderby',
     county: 'Leicestershire & Rutland',
-    description: 'Chauffeur and airport transfers in Enderby, by junction 21 of the M1. Grove Park, Fosse Park and fixed price travel to Birmingham, East Midlands and Heathrow.',
+    description: 'Chauffeur and airport transfers in Enderby, by junction 21 of the M1: Grove Park, Fosse Park and travel to Birmingham, East Midlands and Heathrow.',
     intro: [
       'Enderby sits south west of Leicester, right by junction 21 of the M1 and the start of the M69. That makes it one of the best connected places in the county for every major airport.',
       'We collect from homes across Enderby, Narborough and Whetstone, and from offices and hotels around junction 21, with fixed prices agreed before you travel.',
@@ -911,7 +911,7 @@ export const newTowns = [
   {
     name: 'Desford',
     county: 'Leicestershire & Rutland',
-    description: 'Chauffeur and airport transfers in Desford, west of Leicester. Fixed price executive travel to Birmingham, East Midlands, Heathrow and Manchester.',
+    description: 'Chauffeur and airport transfers in Desford, west of Leicester. Executive travel to Birmingham, East Midlands, Heathrow and Manchester.',
     intro: [
       'Desford is a village west of Leicester, between Leicester and Market Bosworth. The M1 at junction 21 and the M69 are a short drive, so Birmingham and East Midlands airports are both easy to reach.',
       'We collect from homes in Desford and nearby Botcheston, Newbold Verdon, Kirby Muxloe and Peckleton, with fixed prices agreed before you travel.',

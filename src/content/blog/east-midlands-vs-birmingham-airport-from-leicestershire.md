@@ -1,5 +1,5 @@
 ---
-title: "East Midlands or Birmingham Airport? Choosing from Leicestershire"
+title: "East Midlands or Birmingham Airport?"
 description: "Flying from Leicestershire or the East Midlands? How East Midlands and Birmingham airports compare on routes, getting there and the journey home."
 date: 2026-11-18
 image: "/fleet/bmw-i7-m70-xdrive/front-three-quarter.jpg"

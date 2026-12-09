@@ -1,6 +1,6 @@
 ---
-title: "Flying from Heathrow: Terminals and Meeting Your Chauffeur"
-description: "A guide to Heathrow terminals for travellers from the Midlands: which terminal you need, how drop off works, and how meeting your chauffeur in arrivals works."
+title: "Heathrow Terminals: Meeting Your Chauffeur"
+description: "A guide to Heathrow terminals for travellers from the Midlands: which terminal you need, how drop off works and where your chauffeur meets you."
 date: 2027-01-21
 image: "/fleet/bmw-i7-m70-xdrive/glass-entrance.jpg"
 imagePosition: "50% 60%"

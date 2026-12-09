@@ -5,7 +5,7 @@ import { site, menu, bookHref, clientLoginHref } from '../data/site.js';
 
 // shareImage: picture shown when the page is shared (1200x630 works best). Defaults to the BMW i7.
 const { title, description = site.tagline, noindex = false, shareImage = '/brand/share-ck-cars-i7.jpg' } = Astro.props;
-const fullTitle = title ? `${title} | CK Cars` : `CK Cars | ${site.tagline}`;
+const fullTitle = title ? `${title} | CK Cars` : 'CK Cars | Executive Chauffeurs in Leicestershire';
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const path = Astro.url.pathname;
 const year = new Date().getFullYear();
