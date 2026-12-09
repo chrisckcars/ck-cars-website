@@ -5,6 +5,7 @@ import Hero from '../components/Hero.astro';
 import { site } from '../data/site.js';
 import Legacy from '../components/Legacy.astro';
 import legacy from '../data/legacy.json';
+import termsMd from '../data/terms.md?raw';
 
 export function getStaticPaths() {
   const legal = [
@@ -27,7 +28,7 @@ const isLegal = kind === 'legal' || kind === 'company';
     : <section class="section" style="padding-bottom:0"><div class="wrap narrow"><span class="eyebrow">{isLegal ? 'Legal' : 'Thank you'}</span><h1>{title}</h1></div></section>}
   <section class="section">
     <div class="wrap narrow">
-      {title === 'Terms & Conditions' && <Legacy md={legacy.terms} />}
+      {title === 'Terms & Conditions' && <Legacy md={termsMd} />}
       {title === 'Privacy Policy' && (
         <div class="prose">
           <p class="small muted">Last updated: December 2026</p>
