@@ -96,11 +96,10 @@ export const menu = {
 // While site.preview is true every logo shows; on the live site only approved ones appear.
 export const clients = [
   { name: 'Baker Hughes', file: 'baker-hughes', ratio: 6.2, approved: false },
-  { name: 'Barratt Redrow', file: 'barratt-redrow', ratio: 6.21, approved: false },
-  { name: 'Next', file: 'next', ratio: 5.2, approved: false },
+  { name: 'Barratt Redrow', file: 'barratt-redrow-v2', ratio: 3.38, approved: true },
+  { name: 'Next', file: 'next', ratio: 5.2, approved: true },
   { name: 'Champneys', file: 'champneys', ratio: 3.42, approved: false },
   { name: 'Inmarsat', file: 'inmarsat', ratio: 2.57, approved: false },
-  { name: 'Dunelm', file: 'dunelm', ratio: 2.59, approved: false },
-  { name: 'Videndum', file: 'videndum', ratio: 2.28, approved: false },
+  { name: 'Videndum', file: 'videndum', ratio: 2.28, approved: true },
   { name: 'Pragnell', file: 'pragnell', ratio: 2.38, approved: false },
 ];

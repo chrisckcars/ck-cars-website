@@ -29,7 +29,7 @@ Read this before changing anything. It records the decisions made with the owner
 - The old Events page is merged into the Sport and events page (`/services-chauffeur/sports-events-chauffeur-service/`); `/events/` redirects there.
 - Sports venues (racecourses, circuits, Wimbledon, rugby, cricket, golf) are in `src/data/venues.js` and get pages next to the football clubs (`clubs.js`). Venue copy: facts about the venue only, no event dates.
 - Town and area pages must each have **genuinely local copy** (villages, routes, employers, venues). No template text with the name swapped.
-- Client names and logos only with each client's permission.
+- Client names and logos only with each client's permission (`approved` in the `clients` list in `site.js`). Approved (December 2026): Next, Videndum, Barratt Redrow. Dunelm said no: never use. Baker Hughes, Champneys, Inmarsat and Pragnell: awaiting reply. While `preview: true`, unapproved logos still show on the preview site; only approved ones show after launch.
 
 ## Brand
 - Colours: logo green `#2d6a54` (accent text `#24584a` on light), silver `#c9cbcd`, ink `#0e0f11`, background `#faf8f4`. Tagline: "Discreet. Punctual. Immaculate."
