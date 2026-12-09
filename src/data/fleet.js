@@ -14,7 +14,7 @@ export const fleet = [
     summary: 'Our flagship. Fully electric, near silent and beautifully finished, with a rear theatre screen for the journey.',
     highlights: ['100% electric, with zero tailpipe emissions', 'Rear theatre screen', 'Swarovski crystal exterior lights', 'Quiet, refined cabin'],
     image: '/fleet/bmw-i7-m70-xdrive/front-three-quarter.jpg',
-    films: [{ src: '/fleet/bmw-i7-m70-xdrive/theatre-screen-film.mp4', poster: '/fleet/bmw-i7-m70-xdrive/theatre-screen-film.jpg', label: 'The 31 inch rear theatre screen' }],
+    films: [{ src: '/fleet/bmw-i7-m70-xdrive/theatre-screen-film-v2.mp4', poster: '/fleet/bmw-i7-m70-xdrive/theatre-screen-film.jpg', label: 'The 31 inch rear theatre screen' }],
     gallery: [
       { src: '/fleet/bmw-i7-m70-xdrive/holland-cooper.jpg', alt: 'BMW i7 M70 at Holland Cooper' },
       { src: '/fleet/bmw-i7-m70-xdrive/night-rear.jpg', alt: 'BMW i7 M70 at night, rear view' },

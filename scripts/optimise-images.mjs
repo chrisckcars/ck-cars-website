@@ -21,6 +21,7 @@ async function walk(dir, out = []) {
 
 const files = await walk(DIST);
 const variants = new Map(); // "/fleet/x.jpg" -> [[url, width], ...]
+const dims = new Map(); // "/fleet/x.jpg" -> [width, height] as displayed (EXIF rotation applied)
 
 for (const f of files.filter((f) => /\.jpe?g$/i.test(f))) {
   const meta = await sharp(f).metadata();
@@ -35,19 +36,31 @@ for (const f of files.filter((f) => /\.jpe?g$/i.test(f))) {
     list.push(['/' + path.relative(DIST, outFile).split(path.sep).join('/'), width]);
     if (width === meta.width) break;
   }
-  variants.set('/' + path.relative(DIST, f).split(path.sep).join('/'), list);
+  const key = '/' + path.relative(DIST, f).split(path.sep).join('/');
+  variants.set(key, list);
+  const turned = (meta.orientation || 1) >= 5;
+  dims.set(key, turned ? [meta.height, meta.width] : [meta.width, meta.height]);
 }
 
 let pages = 0;
 for (const f of files.filter((f) => f.endsWith('.html'))) {
   let html = await readFile(f, 'utf8');
   const updated = html.replace(/<img\b[^>]*>/g, (tag) => {
-    if (/\ssrcset=/.test(tag)) return tag;
     const m = tag.match(/\ssrc="([^"]+\.jpe?g)"/i);
     if (!m || !variants.has(m[1])) return tag;
-    const srcset = variants.get(m[1]).map(([u, w]) => `${u} ${w}w`).join(', ');
-    const sizes = /\ssizes=/.test(tag) ? '' : ` sizes="${DEFAULT_SIZES}"`;
-    return tag.replace(/<img\b/, `<img srcset="${srcset}"${sizes}`);
+    // Width and height let the browser reserve space before the photo arrives.
+    // Only added where neither is set; global CSS keeps height:auto so this never stretches a photo.
+    let extra = '';
+    if (!/\swidth=/.test(tag) && !/\sheight=/.test(tag)) {
+      const [w, h] = dims.get(m[1]);
+      extra += ` width="${w}" height="${h}"`;
+    }
+    if (!/\ssrcset=/.test(tag)) {
+      const srcset = variants.get(m[1]).map(([u, w]) => `${u} ${w}w`).join(', ');
+      const sizes = /\ssizes=/.test(tag) ? '' : ` sizes="${DEFAULT_SIZES}"`;
+      extra = ` srcset="${srcset}"${sizes}` + extra;
+    }
+    return extra ? tag.replace(/<img\b/, `<img${extra}`) : tag;
   });
   if (updated !== html) { await writeFile(f, updated); pages++; }
 }
