@@ -44,7 +44,7 @@ Read this before changing anything. It records the decisions made with the owner
 - Push to `main` deploys to S3/CloudFront via `.github/workflows/deploy.yml` in about 2 minutes. A daily scheduled build at 06:17 UTC publishes future-dated blog posts.
 - Preview address: https://dtmb7gakeigm0.cloudfront.net. `preview: true` in `src/data/site.js` keeps it out of Google; set it to `false` only at launch.
 - Business details: `src/data/site.js`. Menus: `site.js` and the footer in `src/layouts/Base.astro`.
-- Towns: `src/data/towns-new.js` (rich local pages) and legacy Derbyshire towns in `src/data/locations.js`. Grouped by county, Leicestershire & Rutland first.
+- Towns: all town pages are in `src/data/towns-new.js`, each with its own local copy (the Derbyshire pages were rewritten in December 2026 and keep the old addresses; Etwall sets its own `slug`). Grouped by county, Leicestershire & Rutland first.
 - Blog: Markdown in `src/content/blog/` (see `_TEMPLATE.md`). A post goes live on its `date`.
 - Photos and video are cached for 30 days. **When replacing a photo, use a new file name.**
 - Schema (JSON-LD): LocalBusiness in `Base.astro`, breadcrumbs from Hero `crumbs`, Service on town pages, BlogPosting on posts. No self-serving review stars, no street address, no opening hours.

@@ -4,27 +4,9 @@ import { newTowns } from './towns-new.js';
 
 const slugify = (s) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
-const townNames = [
-  'Alfreton', 'Ashbourne', 'Bakewell', 'Belper', 'Borrowash', 'Chesterfield', 'Derby', 'Dronfield',
-  'Ilkeston', 'Long Eaton', 'Matlock', 'Melbourne', 'Mickleover', 'Repton', 'Ripley', 'Sandiacre',
-  'Swadlincote', 'Tutbury', 'Willington',
-];
-
-const legacyTowns = [
-  ...townNames.map((name) => ({
-    name,
-    county: name === 'Tutbury' ? 'Staffordshire' : 'Derbyshire',
-    title: `Airport Transfer ${name}`,
-    slug: slugify(`Airport Transfer ${name}`),
-    verified: name === 'Derby',
-  })),
-  { name: 'Etwall', county: 'Derbyshire', title: 'Airport Transfers Etwall', slug: 'airport-transfers-etwall', verified: false },
-];
-
 // New towns get richer titles and their own local copy (see towns-new.js).
 export const towns = [
-  ...newTowns.map((t) => ({ ...t, title: `Chauffeur & Airport Transfers ${t.name}`, slug: slugify(`Airport Transfer ${t.name}`) })),
-  ...legacyTowns,
+  ...newTowns.map((t) => ({ ...t, title: `Chauffeur & Airport Transfers ${t.name}`, slug: t.slug || slugify(`Airport Transfer ${t.name}`) })),
 ];
 
 // Home market first.
