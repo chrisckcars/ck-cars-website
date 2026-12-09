@@ -26,6 +26,7 @@ Read this before changing anything. It records the decisions made with the owner
 - **Never invent facts** about the business (response times, waiting policies, clients, awards). If unsure, leave it out and ask Chris.
 - Address: show **"Coalville, Leicestershire"** only. Never publish the operating centre's street address (the Google Business Profile hides it as a service-area business). The registered office (accountants, Lutterworth) is shown where company law requires it.
 - The FAQ (`src/pages/frequently-asked-questions.astro`) only holds answers Chris has confirmed. Add to it only from confirmed facts.
+- The old Events page is merged into the Sport and events page (`/services-chauffeur/sports-events-chauffeur-service/`); `/events/` redirects there.
 - Sports venues (racecourses, circuits, Wimbledon, rugby, cricket, golf) are in `src/data/venues.js` and get pages next to the football clubs (`clubs.js`). Venue copy: facts about the venue only, no event dates.
 - Town and area pages must each have **genuinely local copy** (villages, routes, employers, venues). No template text with the name swapped.
 - Client names and logos only with each client's permission.
@@ -33,7 +34,8 @@ Read this before changing anything. It records the decisions made with the owner
 ## Brand
 - Colours: logo green `#2d6a54` (accent text `#24584a` on light), silver `#c9cbcd`, ink `#0e0f11`, background `#faf8f4`. Tagline: "Discreet. Punctual. Immaculate."
 - Fonts: Cormorant Garamond (headings) and Inter (body). Light/dark mode toggle.
-- Logos in `public/brand/`: `logo-light.png` is the dark logo for light backgrounds; `logo-dark.png` is the white logo for dark backgrounds.
+- Logo (from December 2026): the CK Midland Chauffeurs lockup. `public/brand/ck-midland-logo.png` (dark, for light backgrounds), `ck-midland-logo-white.png` (white, for dark mode, the footer and the menu), `ck-midland-icon*.png` (favicons). Used through `src/components/Wordmark.astro`. The supplied file is only 300px wide: replace with an SVG or larger PNG when available. Old logo files (`logo-*.png`, `monogram-*.png`) are no longer used.
+- Side boxes (`.panel`) follow light and dark mode.
 
 ## How the site works
 - Astro static site. `npm run build` = `astro build` + `scripts/optimise-images.mjs` (makes WebP sizes and srcsets for every JPEG).

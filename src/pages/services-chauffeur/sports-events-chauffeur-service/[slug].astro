@@ -47,7 +47,7 @@ const otherSports = v ? sportOrder.filter((s) => s !== v.sport).map((s) => [s, v
     imagePosition={hero.pos}
     title={`Chauffeur to ${v.name}`}
     sub={v.place}
-    crumbs={[{ label: 'Sports & Events', href: `${clubBase}/` }, { label: v.short }]}
+    crumbs={[{ label: 'Sport and events', href: `${clubBase}/` }, { label: v.short }]}
   />
   <section class="section">
     <div class="wrap two-col">
@@ -93,14 +93,14 @@ const otherSports = v ? sportOrder.filter((s) => s !== v.sport).map((s) => [s, v
 </Base>
 )}
 {c && (
-<Base title={`Sports & Event Travel: ${c.name}`} description={`Chauffeur travel from Leicestershire to ${c.name} at ${c.stadium}. Door to gate drop off, flexible return times and group vehicles.`}>
+<Base title={`Match Day Travel: ${c.name}`} description={`Chauffeur travel from Leicestershire to ${c.name} at ${c.stadium}. Door to gate drop off, flexible return times and group vehicles.`}>
   <Hero
     eyebrow="Sports & event travel"
     image={hero.src}
     imagePosition={hero.pos}
     title={`Chauffeur travel to ${c.name}`}
     sub={`${c.stadium}, ${c.city}`}
-    crumbs={[{ label: 'Sports & Events', href: `${clubBase}/` }, { label: c.name }]}
+    crumbs={[{ label: 'Sport and events', href: `${clubBase}/` }, { label: c.name }]}
   />
   <section class="section">
     <div class="wrap two-col">

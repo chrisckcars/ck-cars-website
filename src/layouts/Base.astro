@@ -31,8 +31,9 @@ const wa = site.whatsappHref;
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/png" href="/brand/monogram-light.png" media="(prefers-color-scheme: light)" />
-    <link rel="icon" type="image/png" href="/brand/monogram-dark.png" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/png" href="/brand/ck-midland-icon.png" media="(prefers-color-scheme: light)" />
+    <link rel="icon" type="image/png" href="/brand/ck-midland-icon-white.png" media="(prefers-color-scheme: dark)" />
+    <link rel="apple-touch-icon" href="/brand/ck-midland-icon.png" />
     <meta property="og:image" content={new URL(shareImage, site.url).href} />
     <meta property="og:image:alt" content="CK Cars executive chauffeur car" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -55,7 +56,7 @@ const wa = site.whatsappHref;
       url: site.url,
       telephone: '+441530542123',
       email: site.email,
-      logo: new URL('/brand/logo-light.png', site.url).href,
+      logo: new URL('/brand/ck-midland-logo.png', site.url).href,
       image: new URL('/fleet/bmw-i7-m70-xdrive/front-three-quarter.jpg', site.url).href,
       address: { '@type': 'PostalAddress', addressLocality: 'Coalville', addressRegion: 'Leicestershire', addressCountry: 'GB' },
       geo: { '@type': 'GeoCoordinates', latitude: 52.72, longitude: -1.37 },
@@ -80,7 +81,7 @@ const wa = site.whatsappHref;
           ['Airport transfers', '/services-chauffeur/airport-transfers-leicestershire/'],
           ['Corporate chauffeur service', '/corporate-travel/'],
           ['Wedding car hire', '/weddings/'],
-          ['Event chauffeurs', '/events/'],
+          ['Sport and event chauffeurs', '/services-chauffeur/sports-events-chauffeur-service/'],
           ['Cruise port transfers', '/cruise-transfers/'],
           ['Private jet terminal transfers', '/private-aviation/'],
           ['Chauffeur to London', '/chauffeur-to-london/'],
@@ -169,8 +170,7 @@ const wa = site.whatsappHref;
           <a href="/private-aviation/">Private aviation</a>
           <a href="/chauffeur-to-london/">Chauffeur to London</a>
           <a href="/cruise-transfers/">Cruise transfers</a>
-          <a href="/events/">Events</a>
-          <a href="/services-chauffeur/sports-events-chauffeur-service/">Sporting events</a>
+          <a href="/services-chauffeur/sports-events-chauffeur-service/">Sport and events</a>
           <a href="/weddings/">Weddings</a>
           <a href="/prom-cars/">Prom cars</a>
           <a href="/tours/">Tours</a>
