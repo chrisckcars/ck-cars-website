@@ -254,7 +254,7 @@ const wa = site.whatsappHref;
         );
         const io = new IntersectionObserver((entries) => {
           entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
-        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
         els.forEach((el) => {
           const parent = el.parentElement;
           if (parent && (parent.classList.contains('grid') || parent.classList.contains('strip'))) {
