@@ -23,7 +23,28 @@ import { site } from '../../data/site.js';
         <p class="lead">Between them, Chris and Kelly bring around 40 years of experience. They still run CK Cars day to day, so the standard on every journey is one they set in person.</p>
         <p>They're joined by our chauffeurs Gary, Mark, Graham, Neal and Neil. Between them the team brings experience from the civil service, the energy sector and support work, and the same attention to detail on every journey.</p>
       </div>
-      <img src="/media/gary.jpg" alt="CK Cars chauffeur at the wheel" loading="lazy" style="aspect-ratio:4/5;width:100%;object-fit:cover" />
+      <img src="/media/chauffeurs.jpg" alt="Two CK Cars chauffeurs with the Mercedes Benz V Class and BMW i7" width="1600" height="901" loading="lazy" style="aspect-ratio:4/3;width:100%;height:auto;object-fit:cover" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="eyebrow">The chauffeurs</span>
+        <h2>Meet Gary and Mark</h2>
+      </div>
+      <div class="grid grid--2 team-cards">
+        <article>
+          <Placeholder label="Gary in the BMW" ratio="4 / 3" />
+          <h3>Gary</h3>
+          <p>Gary joined CK Cars after more than forty years in customer service: 26 years in the energy sector, then 21 years as a civil servant before retiring early. He's a Leicester City season ticket holder, an active football referee and a Leicester Riders fan, and he keeps fit road running and aiming for 10,000 steps a day. He's also grandad to three young grandchildren.</p>
+        </article>
+        <article>
+          <img src="/media/mark-v-class.jpg" alt="Mark, CK Cars chauffeur, at the wheel of the Mercedes Benz V Class" width="1250" height="938" loading="lazy" />
+          <h3>Mark</h3>
+          <p>Mark spent his career supporting people with learning disabilities, in both residential and community settings. He's married with two daughters and a border collie called Izzy. He loves music, especially small, intimate gigs. He has backpacked through South East Asia, Australia, New Zealand and South America, cycled from Land's End to John o' Groats in 12 days, and run the London Marathon and the Great North Run.</p>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -47,7 +68,7 @@ import { site } from '../../data/site.js';
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section--alt">
     <div class="wrap">
       <div class="section__head">
         <span class="eyebrow">Standards</span>
@@ -70,7 +91,7 @@ import { site } from '../../data/site.js';
     </div>
   </section>
 
-  <section class="section section--alt">
+  <section class="section">
     <div class="wrap">
       <div class="section__head">
         <span class="eyebrow">What we do</span>
@@ -101,5 +122,7 @@ import { site } from '../../data/site.js';
 <style is:global>
   .guild-photos figure { margin: 0; }
   .guild-photos img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 60% 35%; display: block; }
+  .team-cards img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 60% 40%; display: block; }
+  .team-cards h3 { margin-top: 1.2rem; }
   .guild-photos figcaption { margin-top: .7rem; font-size: .9rem; color: var(--muted, inherit); }
 </style>
