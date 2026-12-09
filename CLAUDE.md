@@ -34,7 +34,7 @@ Read this before changing anything. It records the decisions made with the owner
 ## Brand
 - Colours: logo green `#2d6a54` (accent text `#24584a` on light), silver `#c9cbcd`, ink `#0e0f11`, background `#faf8f4`. Tagline: "Discreet. Punctual. Immaculate."
 - Fonts: Cormorant Garamond (headings) and Inter (body). Light/dark mode toggle.
-- Logo (from December 2026): the CK Midland Chauffeurs lockup. `public/brand/ck-midland-logo.png` (dark, for light backgrounds), `ck-midland-logo-white.png` (white, for dark mode, the footer and the menu), `ck-midland-icon*.png` (favicons). Used through `src/components/Wordmark.astro`. The supplied file is only 300px wide: replace with an SVG or larger PNG when available. Old logo files (`logo-*.png`, `monogram-*.png`) are no longer used.
+- Logo (from December 2026): the CK Midland Chauffeurs lockup. `public/brand/ck-midland-logo-v2.png` (dark, for light backgrounds), `ck-midland-logo-white-v2.png` (white, for dark mode, the footer and the menu), `ck-midland-icon-v2.png` and `ck-midland-icon-white-v2.png` (favicons, CK only). 720px wide, made from the 1419px file Chris supplied. Used through `src/components/Wordmark.astro`. Old logo files (`logo-*.png`, `monogram-*.png`) are no longer used.
 - Side boxes (`.panel`) follow light and dark mode.
 
 ## How the site works
