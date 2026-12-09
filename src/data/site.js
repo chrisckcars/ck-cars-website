@@ -8,6 +8,8 @@ export const site = {
   email: 'info@ck-cars.co.uk',
   // WhatsApp: international format, no + or spaces
   whatsapp: '441530542123',
+  // Text that WhatsApp types in for the customer when they tap a WhatsApp link.
+  whatsappText: "Hello CK Cars, I'd like a quote for ",
   address: 'Coalville, Leicestershire',
   area: 'Based in Coalville. We cover Leicestershire and the East Midlands, and travel UK wide for airport transfers and events.',
   licence: 'Licensed private hire operator, North West Leicestershire District Council (PHO5)',
@@ -59,6 +61,9 @@ export const site = {
   cloudflareAnalyticsToken: '8a611640ab3e442887bae57e185fca4f',
   formEndpoint: '/api/contact',
 };
+// Every WhatsApp link on the site uses this, so the opening message is the same everywhere.
+site.whatsappHref = site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.whatsappText)}` : null;
+
 
 export const bookHref = '/book/';
 export const clientLoginHref = site.cds.clientPortalUrl || '/client-login/';

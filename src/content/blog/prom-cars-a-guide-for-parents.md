@@ -24,7 +24,7 @@ Earlier than you think. Most school proms are held in June and July, and many fa
 
 Before the night, agree:
 
-- **Pick-up addresses and times**, especially if friends are sharing a car
+- **Pick up addresses and times**, especially if friends are sharing a car
 - **Time for photos** at home before you set off, and on arrival
 - **The venue address** and drop off point
 - **The journey home**, if you're booking one, including the collection time and drop off addresses

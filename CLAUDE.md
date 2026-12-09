@@ -5,15 +5,16 @@ Read this before changing anything. It records the decisions made with the owner
 ## The business
 - **CK Cars** (legal name CK Cars Midlands Chauffeurs Limited, company no. 14977425). Use "CK Cars" in text; the legal name only where required (footer, legal, contact).
 - Executive chauffeur service based in **Coalville, Leicestershire**. Family-run by **Chris and Kelly Brookes**, who are both **Full, assessed members of the Guild of Professional Chauffeurs**.
-- Licensed private hire operator, North West Leicestershire District Council (PHO5). All chauffeurs hold full enhanced DBS checks and NWLDC licences.
+- Licensed private hire operator, North West Leicestershire District Council (PHO5, held by the limited company). VAT registered.
+- Dashcams: aftermarket dashcams in some vehicles, factory built in cameras in others. All chauffeurs hold full enhanced DBS checks and NWLDC licences.
 - Chauffeurs always wear **formal suits**. Say "suited", never "uniformed" or "liveried", and never offer a choice of dress.
-- Phone and WhatsApp: 01530 542123. Email: info@ck-cars.co.uk.
+- Phone and WhatsApp: 01530 542123 (WhatsApp confirmed working). Every WhatsApp link uses `site.whatsappHref`, which types in "Hello CK Cars, I'd like a quote for ". Email: info@ck-cars.co.uk.
 - Airport collections: flight tracking, **one hour's free waiting after landing**.
 - Payment: card or bank transfer; corporate accounts subject to status; invoicing monthly, per job, per project or per passenger, with cost centres or PO references.
 - Private aviation: has worked at both East Midlands private terminals (Signature, Advantage Flight Support), Birmingham, Manchester, Luton and Farnborough. Planeside access **subject to prior approval** only.
-- Cruise: clients send the confirmed disembarkation time; the collection is set to match. No free-waiting promise for cruises.
+- Cruise: clients send the confirmed disembarkation time; the collection is set to match, with **30 minutes' free waiting** after it.
 - Accessibility: **assistance dogs are welcome at no extra charge**. Wheelchair-accessible vehicles **may be possible through a trusted associate, depending on availability**; recommend booking well in advance.
-- Child seats: passengers bring and fit their own (terms). Cancellation: free more than 48 hours before, 50% between 48 and 24 hours, 100% within 24 hours (terms).
+- Child seats: **a limited number are available on request**, but clients are encouraged to bring their own. Cancellation: free more than 48 hours before, 50% between 48 and 24 hours, 100% within 24 hours (terms).
 - Reviews are on **Google, Facebook and Trustpilot** only. **No testimonials** on the site (the old ones could not be traced). Link to the review platforms instead. Date any review figure ("as at").
 - Fleet and capacities live in `src/data/fleet.js`. BMW i7 LCi (2027) joins March 2027.
 

@@ -9,7 +9,7 @@ const fullTitle = title ? `${title} | CK Cars` : 'CK Cars | Executive Chauffeurs
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const path = Astro.url.pathname;
 const year = new Date().getFullYear();
-const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : null;
+const wa = site.whatsappHref;
 ---
 <!doctype html>
 <html lang="en-GB" data-theme="light">
@@ -149,7 +149,8 @@ const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : null;
         </div>
         <div class="cta-band__actions">
           <a class="btn btn--gold" href={bookHref}>Get a quote / Book now</a>
-          <a class="btn btn--line" href={site.phoneHref}>Call {site.phone}</a>
+          <a class="btn btn--line" href={site.phoneHref}><span>Call<span class="btn__extra"> {site.phone}</span><span class="btn__short"> us</span></span></a>
+          {wa && <a class="btn btn--line" href={wa}>WhatsApp us</a>}
         </div>
       </div>
     </section>

@@ -54,7 +54,8 @@ const four = slides.length > 1 ? [0, 1, 2, 3].map((i) => slides[i % slides.lengt
       {actions && (
         <div class="hero__actions">
           <a class="btn btn--gold" href={bookHref}>Get a quote / Book now</a>
-          <a class="btn btn--line" href={site.phoneHref}>Call {site.phone}</a>
+          <a class="btn btn--line" href={site.phoneHref}><span>Call<span class="btn__extra"> {site.phone}</span><span class="btn__short"> us</span></span></a>
+          {site.whatsappHref && <a class="btn btn--line" href={site.whatsappHref}>WhatsApp us</a>}
         </div>
       )}
     </div>

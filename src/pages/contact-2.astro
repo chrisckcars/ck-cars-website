@@ -6,7 +6,7 @@ import EnquiryForm from '../components/EnquiryForm.astro';
 import { site, bookHref } from '../data/site.js';
 import TownsByCounty from '../components/TownsByCounty.astro';
 import { towns, airports, airportBase, airportCodes } from '../data/locations.js';
-const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : null;
+const wa = site.whatsappHref;
 // Wide view of the region around Coalville. No pin, so no exact address is shown.
 const mapSrc = 'https://www.openstreetmap.org/export/embed.html?bbox=-1.80%2C52.50%2C-0.95%2C52.98&layer=mapnik';
 ---
