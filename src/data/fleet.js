@@ -153,7 +153,7 @@ export const fleet = [
     name: 'BMW i7 (2027 model)',
     category: 'Flagship electric saloon',
     passengers: 3,
-    luggage: '3 medium, or 2 medium + hand luggage', // TODO: confirm on delivery
+    luggage: '3 medium, or 2 medium + hand luggage', // same as the current i7 (confirmed by Chris)
     bestFor: 'Flagship executive travel',
     notes: 'Vancouver Green with BMW Individual Smoke White Merino leather.',
     status: 'coming',

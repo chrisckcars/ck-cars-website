@@ -6,7 +6,7 @@ Read this before changing anything. It records the decisions made with the owner
 - **CK Cars** (legal name CK Cars Midlands Chauffeurs Limited, company no. 14977425). Use "CK Cars" in text; the legal name only where required (footer, legal, contact).
 - Executive chauffeur service based in **Coalville, Leicestershire**. Family-run by **Chris and Kelly Brookes**, who are both **Full, assessed members of the Guild of Professional Chauffeurs**.
 - Licensed private hire operator, North West Leicestershire District Council (PHO5, held by the limited company). VAT registered.
-- Dashcams: aftermarket dashcams in some vehicles, factory built in cameras in others. All chauffeurs hold full enhanced DBS checks and NWLDC licences.
+- Dashcams: aftermarket dashcams in some vehicles, factory built in cameras in others. Nothing records inside the vehicles. All chauffeurs hold full enhanced DBS checks and NWLDC licences.
 - Chauffeurs always wear **formal suits**. Say "suited", never "uniformed" or "liveried", and never offer a choice of dress.
 - Phone and WhatsApp: 01530 542123 (WhatsApp confirmed working). Every WhatsApp link uses `site.whatsappHref`, which types in "Hello CK Cars, I'd like a quote for ". Email: info@ck-cars.co.uk.
 - Airport collections: flight tracking, **one hour's free waiting after landing**.
@@ -29,7 +29,7 @@ Read this before changing anything. It records the decisions made with the owner
 - The old Events page is merged into the Sport and events page (`/services-chauffeur/sports-events-chauffeur-service/`); `/events/` redirects there.
 - Sports venues (racecourses, circuits, Wimbledon, rugby, cricket, golf) are in `src/data/venues.js` and get pages next to the football clubs (`clubs.js`). Venue copy: facts about the venue only, no event dates.
 - Town and area pages must each have **genuinely local copy** (villages, routes, employers, venues). No template text with the name swapped.
-- Client names and logos only with each client's permission (`approved` in the `clients` list in `site.js`). Approved (December 2026): Next, Videndum, Barratt Redrow. Dunelm said no: never use. Baker Hughes, Champneys, Inmarsat and Pragnell: awaiting reply. While `preview: true`, unapproved logos still show on the preview site; only approved ones show after launch.
+- Client names and logos only with each client's permission (`approved` in the `clients` list in `site.js`). Approved (December 2026): Next, Videndum, Barratt Redrow. Dunelm said no: never use. Baker Hughes, Champneys, Inmarsat and Pragnell: removed from the list until they reply (logo files kept in `public/clients/`).
 
 ## Brand
 - Colours: logo green `#2d6a54` (accent text `#24584a` on light), silver `#c9cbcd`, ink `#0e0f11`, background `#faf8f4`. Tagline: "Discreet. Punctual. Immaculate."
