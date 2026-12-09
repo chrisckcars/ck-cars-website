@@ -38,7 +38,9 @@ Read this before changing anything. It records the decisions made with the owner
 - Side boxes (`.panel`) follow light and dark mode.
 
 ## How the site works
-- Astro static site. `npm run build` = `astro build` + `scripts/optimise-images.mjs` (makes WebP sizes and srcsets for every JPEG).
+- Astro static site. `npm run build` = `astro build` + `scripts/optimise-images.mjs` (makes WebP sizes and srcsets for every JPEG, and adds width and height where an image has neither; global CSS keeps `height: auto`).
+- Terms and conditions: `src/data/terms.md` (the master copy is Chris's Claude Doc "CK Cars Terms and Conditions"; change both together and update "Last updated").
+- Sitemap: blog posts carry their `date` (or `updated:` if set) as lastmod; other pages carry none.
 - Push to `main` deploys to S3/CloudFront via `.github/workflows/deploy.yml` in about 2 minutes. A daily scheduled build at 06:17 UTC publishes future-dated blog posts.
 - Preview address: https://dtmb7gakeigm0.cloudfront.net. `preview: true` in `src/data/site.js` keeps it out of Google; set it to `false` only at launch.
 - Business details: `src/data/site.js`. Menus: `site.js` and the footer in `src/layouts/Base.astro`.
@@ -46,7 +48,7 @@ Read this before changing anything. It records the decisions made with the owner
 - Blog: Markdown in `src/content/blog/` (see `_TEMPLATE.md`). A post goes live on its `date`.
 - Photos and video are cached for 30 days. **When replacing a photo, use a new file name.**
 - Schema (JSON-LD): LocalBusiness in `Base.astro`, breadcrumbs from Hero `crumbs`, Service on town pages, BlogPosting on posts. No self-serving review stars, no street address, no opening hours.
-- Hero drone film loads only on screens 900px+ wide, after page load; phones get the still image.
+- Hero drone film (`public/media/ck-cars-drone-v2.mp4`, 1600px, about 2.7 MB) loads only on screens 900px+ wide, after page load; phones get the still image.
 - Contact form: Lambda + SES behind CloudFront (`infra/ck-cars-site.yaml`). Booking: CDS widget on `/book/`.
 - Never change or remove existing page URLs without adding a redirect; many keep old WordPress addresses for SEO.
 - **Redirects live in `src/data/redirects.json` and must also be copied into the CloudFront Function (`REDIRECTS` in `infra/ck-cars-site.yaml`).** The build fails if the two differ. Live redirects only change when the stack is updated.

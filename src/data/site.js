@@ -46,7 +46,7 @@ export const site = {
   },
 
   // Drone film (a reshoot with the blue i7 is planned).
-  heroVideo: '/media/ck-cars-drone.mp4',
+  heroVideo: '/media/ck-cars-drone-v2.mp4',
   heroPoster: '/media/ck-cars-drone-poster.jpg',
 
   // Review platforms. Leave a url empty to hide that platform.
