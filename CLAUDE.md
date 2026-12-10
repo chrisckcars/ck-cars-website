@@ -56,6 +56,7 @@ Read this before changing anything. It records the decisions made with the owner
 - Contact form: suspected spam is still delivered, with "[Check: possible spam]" in the subject. Every enquiry is copied to a DynamoDB table for 90 days, and failures email an alert (SNS). After sending, visitors go to `/enquiry-sent/`.
 - Security headers, including a Content-Security-Policy, are set in `SecurityHeadersPolicy` in the template. Adding an outside script, iframe or analytics service means adding it there too.
 - Fonts are self-hosted in `public/fonts/` (no Google Fonts).
+- IndexNow: after each deploy, `scripts/indexnow.mjs` sends Bing the sitemap pages whose content changed (hashes kept in S3 at `_deploy/page-hashes.json`). The key is the 32 character `.txt` file in `public/`; don't rename or delete it.
 - Share image: `public/brand/share-ck-cars-i7.jpg` by default; pages can pass `shareImage` to `Base`.
 - Review findings from December 2026, with evidence: `docs/website-review-2026-12.md`.
 
