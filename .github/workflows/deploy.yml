@@ -61,7 +61,7 @@ jobs:
       - name: Upload pages (cached briefly so updates show quickly)
         run: |
           aws s3 sync dist "s3://${{ vars.S3_BUCKET }}" --delete \
-            --exclude "_astro/*" --exclude "fleet/*" --exclude "media/*" --exclude "brand/*" --exclude "fonts/*" \
+            --exclude "_astro/*" --exclude "fleet/*" --exclude "media/*" --exclude "brand/*" --exclude "fonts/*" --exclude "_deploy/*" \
             --cache-control "public, max-age=300"
 
       - name: Remove old fingerprinted assets
@@ -72,3 +72,12 @@ jobs:
           aws cloudfront create-invalidation \
             --distribution-id "${{ vars.CF_DISTRIBUTION_ID }}" \
             --paths "/*"
+
+      # Tells Bing and other IndexNow search engines which pages are new or changed, so they
+      # pick them up within hours. The list of page hashes from the last deploy is kept in S3.
+      - name: Tell Bing which pages changed (IndexNow)
+        continue-on-error: true
+        run: |
+          aws s3 cp "s3://${{ vars.S3_BUCKET }}/_deploy/page-hashes.json" prev-hashes.json || echo '{}' > prev-hashes.json
+          node scripts/indexnow.mjs prev-hashes.json new-hashes.json
+          aws s3 cp new-hashes.json "s3://${{ vars.S3_BUCKET }}/_deploy/page-hashes.json" --cache-control "no-store"
