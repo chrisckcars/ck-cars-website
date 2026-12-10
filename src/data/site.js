@@ -28,7 +28,7 @@ export const site = {
   vetting: 'Every chauffeur holds a full enhanced DBS check and is licensed by North West Leicestershire District Council.',
   url: 'https://www.ck-cars.co.uk',
   // PREVIEW: keeps search engines out of the test site. Set to false at launch.
-  preview: true,
+  preview: false,
 
   // CDS booking widget. Styling is set through URL parameters (see /book/).
   cds: {

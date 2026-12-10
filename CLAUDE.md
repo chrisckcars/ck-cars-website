@@ -42,7 +42,7 @@ Read this before changing anything. It records the decisions made with the owner
 - Terms and conditions: `src/data/terms.md` (the master copy is Chris's Claude Doc "CK Cars Terms and Conditions"; change both together and update "Last updated").
 - Sitemap: blog posts carry their `date` (or `updated:` if set) as lastmod; other pages carry none.
 - Push to `main` deploys to S3/CloudFront via `.github/workflows/deploy.yml` in about 2 minutes. A daily scheduled build at 06:17 UTC publishes future-dated blog posts.
-- Preview address: https://dtmb7gakeigm0.cloudfront.net. `preview: true` in `src/data/site.js` keeps it out of Google; set it to `false` only at launch.
+- Live at https://www.ck-cars.co.uk since 10 December 2026 (`preview: false` in `src/data/site.js`). The cloudfront.net address now forwards to www.
 - Business details: `src/data/site.js`. Menus: `site.js` and the footer in `src/layouts/Base.astro`.
 - Towns: all town pages are in `src/data/towns-new.js`, each with its own local copy (the Derbyshire pages were rewritten in December 2026 and keep the old addresses; Etwall sets its own `slug`). Grouped by county, Leicestershire & Rutland first.
 - Blog: Markdown in `src/content/blog/` (see `_TEMPLATE.md`). A post goes live on its `date`.
