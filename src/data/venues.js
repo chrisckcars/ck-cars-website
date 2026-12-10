@@ -1,9 +1,9 @@
-// Sporting venues other than football grounds (football clubs are in clubs.js).
+// Sporting venues other than football grounds (football clubs are in clubs.js), plus concert and theatre venues.
 // Each page lives at `${clubBase}/<slug>/`. Keep `about` to facts about the venue itself:
 // no event dates, no drive times and no promises about where cars can stop (each venue sets its own rules).
 // Sponsored names change: check `name` before launch.
 
-export const sportOrder = ['Horse racing', 'Motorsport', 'Tennis', 'Rugby', 'Cricket', 'Golf'];
+export const sportOrder = ['Horse racing', 'Motorsport', 'Tennis', 'Rugby', 'Cricket', 'Golf', 'Concerts and shows'];
 
 export const venues = [
   // Horse racing
@@ -89,4 +89,36 @@ export const venues = [
   { sport: 'Golf', name: 'The Old Course, St Andrews', short: 'St Andrews', place: 'St Andrews, Fife', slug: 'chauffeur-to-st-andrews',
     about: 'The Home of Golf, on the Fife coast, where golf has been played for six hundred years and The Open is regularly held.',
     tip: 'A trip worth doing properly: we can plan the journey around overnight stays, with room for everyone\'s clubs.' },
+
+  // Concerts and shows (names checked December 2026)
+  { sport: 'Concerts and shows', name: 'De Montfort Hall', short: 'De Montfort Hall', place: 'Leicester', slug: 'chauffeur-to-de-montfort-hall',
+    about: 'Leicester\'s grand Edwardian concert hall beside Victoria Park, hosting rock and pop concerts, orchestras, comedy and the annual pantomime.',
+    tip: 'Tell us roughly when the show finishes and your chauffeur will be waiting, so you can avoid the rush for taxis afterwards.' },
+  { sport: 'Concerts and shows', name: 'Curve', short: 'Curve', place: 'Cultural Quarter, Leicester', slug: 'chauffeur-to-curve-leicester',
+    about: 'Leicester\'s modern theatre in the Cultural Quarter, known for its own large scale musicals as well as touring shows, plays and dance.',
+    tip: 'Dinner in the city before the show? We can drop you at the restaurant and collect you from the theatre afterwards.' },
+  { sport: 'Concerts and shows', name: 'Motorpoint Arena Nottingham', short: 'Motorpoint Arena', place: 'Lace Market, Nottingham', slug: 'chauffeur-to-motorpoint-arena-nottingham',
+    about: 'The largest arena in the East Midlands, with room for 10,500, in the Lace Market as part of the National Ice Centre. It hosts major tours, comedy and family shows, and is home to the Nottingham Panthers ice hockey team.',
+    tip: 'Arena nights fill the city centre roads, so we agree a meeting point with you before the show and keep in touch afterwards.' },
+  { sport: 'Concerts and shows', name: 'Royal Concert Hall and Theatre Royal', short: 'Royal Concert Hall', place: 'Theatre Square, Nottingham', slug: 'chauffeur-to-royal-concert-hall-nottingham',
+    about: 'Two of Nottingham\'s best loved venues side by side on Theatre Square: the Royal Concert Hall for concerts and comedy, and the Victorian Theatre Royal for touring musicals, drama and pantomime.',
+    tip: 'Let us know which of the two venues you are at, and we will collect you from the right door.' },
+  { sport: 'Concerts and shows', name: 'Utilita Arena Birmingham', short: 'Utilita Arena', place: 'Birmingham city centre', slug: 'chauffeur-to-utilita-arena-birmingham',
+    about: 'Birmingham\'s city centre arena, close to Brindleyplace and the canals, with room for around 15,800. It opened in 1991 as the National Indoor Arena and hosts major concerts, comedy and sport.',
+    tip: 'Brindleyplace has plenty of restaurants for a meal before the show, and we can drop you there first.' },
+  { sport: 'Concerts and shows', name: 'bp pulse LIVE', short: 'bp pulse LIVE', place: 'NEC, Birmingham', slug: 'chauffeur-to-bp-pulse-live-nec',
+    about: 'The arena on the NEC site, next to Birmingham Airport and the M42, hosting major tours, comedy and live events.',
+    tip: 'Parking and traffic at the NEC can take time after a big show. Your chauffeur will be waiting, so you can head straight home.' },
+  { sport: 'Concerts and shows', name: 'The O2', short: 'The O2', place: 'Greenwich Peninsula, London', slug: 'chauffeur-to-the-o2-london',
+    about: 'London\'s biggest indoor arena, in the former Millennium Dome on the Greenwich Peninsula, with bars and restaurants under the same roof.',
+    tip: 'A long evening from the Midlands, so the drive home is where a chauffeur really pays off. Sleep on the way back and wake up at your door.' },
+  { sport: 'Concerts and shows', name: 'Royal Albert Hall', short: 'Royal Albert Hall', place: 'Kensington, London', slug: 'chauffeur-to-royal-albert-hall',
+    about: 'The famous Victorian concert hall in South Kensington, home of the BBC Proms, with a programme of classical, rock, pop, comedy and special events all year.',
+    tip: 'Make an evening of it: we can drop you for dinner in Kensington first and collect you from the hall afterwards.' },
+  { sport: 'Concerts and shows', name: 'West End theatres', short: 'West End', at: 'the West End', dropAt: 'your theatre', place: 'London', slug: 'chauffeur-to-london-west-end-theatres',
+    about: 'London\'s theatreland, from Shaftesbury Avenue and Covent Garden to Drury Lane and the Strand, home to the longest running musicals and the latest plays.',
+    tip: 'Matinee or evening, we plan the journey around your curtain up time, and can drop you for lunch or dinner before the show.' },
+  { sport: 'Concerts and shows', name: 'Knebworth House', short: 'Knebworth', place: 'Knebworth, Hertfordshire', slug: 'chauffeur-to-knebworth-house',
+    about: 'A Hertfordshire stately home just off the A1(M), whose park has staged some of the biggest open air concerts in British music history, alongside summer festivals and events.',
+    tip: 'Big outdoor concerts mean big crowds leaving at once. We agree a meeting point with you in advance, so you are not left queuing for a shuttle bus.' },
 ];
