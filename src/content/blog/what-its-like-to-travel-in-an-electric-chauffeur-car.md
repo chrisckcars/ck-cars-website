@@ -2,8 +2,9 @@
 title: "Travelling in an Electric Chauffeur Car"
 description: "Quiet, smooth and surprisingly spacious. What it's really like to travel in the fully electric BMW i7, and how electric cars work for chauffeur journeys."
 date: 2026-11-11
-image: "/fleet/bmw-i7-m70-xdrive/rear-cabin.jpg"
-imageAlt: "Rear cabin of the CK Cars BMW i7"
+image: "/media/places/i7-charging.jpg"
+imagePosition: "50% 55%"
+imageAlt: "CK Cars BMW i7 charging at a Tesla Supercharger"
 draft: false
 ---
 

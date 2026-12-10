@@ -43,12 +43,29 @@ const airportHeroes = [
 const pool = isTown ? townHeroes : airportHeroes;
 const list = isTown ? towns : airports;
 const hero = pool[Math.max(0, list.findIndex((x) => x.slug === item.slug)) % pool.length];
+// A photo of the place itself, shown after the car photo in the banner.
+const P = '/media/places/';
+const townPlace = {
+  'Leicester': 'leicester', 'Nottingham': 'nottingham', 'West Bridgford': 'nottingham',
+  'Oakham': 'rutland-water', 'Melbourne': 'country-house', 'Bakewell': 'chatsworth-house', 'Matlock': 'chatsworth-house',
+};
+const countyPlace = {
+  'Leicestershire & Rutland': 'bradgate', 'Nottinghamshire': 'nottinghamshire', 'Staffordshire': 'cannock-chase',
+  'Warwickshire': 'warwickshire', 'Derbyshire': 'peak-district',
+};
+const airportPlace = { 'London Heathrow': 'airport-heathrow', 'London City': 'westminster', 'Southampton': 'cruise' };
+const idx = Math.max(0, list.findIndex((x) => x.slug === item.slug));
+const place = isTown
+  ? townPlace[item.name] || countyPlace[item.county]
+  : airportPlace[item.name] || (idx % 2 ? 'airport-dusk' : 'airport-arrivals');
+const slides = place ? [hero, { src: `${P}${place}.jpg` }] : [];
 ---
 <Base title={item.title} description={rich ? item.description : desc}>
   <Hero
     eyebrow="Airport transfers"
     image={hero.src}
     imagePosition={hero.pos}
+    slides={slides}
     title={heading}
     sub="Fixed prices · Flight monitoring · Meet & greet"
     crumbs={[{ label: 'Airport Transfers', href: `${airportBase}/` }, { label: item.name }]}

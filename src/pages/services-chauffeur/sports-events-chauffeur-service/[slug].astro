@@ -36,6 +36,19 @@ const hero = v
   : c.stadium === 'Etihad Stadium'
     ? { src: '/fleet/bmw-i7-m70-xdrive/stadium-night.jpg', pos: '55% 40%' }
     : clubHeroes[clubs.indexOf(c) % clubHeroes.length];
+// A photo of the venue or sport, shown after the car photo in the banner.
+const P = '/media/places/';
+const sportPlace = {
+  'Horse racing': 'horse-racing', 'Motorsport': 'motorsport', 'Tennis': 'tennis', 'Rugby': 'stadium-night',
+  'Cricket': 'cricket', 'Golf': 'golf', 'Concerts and shows': 'concert',
+};
+const venuePlace = {
+  'Wimbledon': 'wimbledon', 'Goodwood': 'country-house', 'Knebworth House': 'country-house',
+  'West End theatres': 'west-end', 'Royal Albert Hall': 'westminster',
+  'De Montfort Hall': 'theatre', 'Royal Concert Hall and Theatre Royal': 'theatre',
+};
+const place = v ? venuePlace[v.name] || sportPlace[v.sport] : 'stadium-night';
+const slides = place ? [hero, { src: `${P}${place}.jpg` }] : [];
 const sameSport = v ? venues.filter((o) => o.sport === v.sport && o.slug !== v.slug) : [];
 const otherSports = v ? sportOrder.filter((s) => s !== v.sport).map((s) => [s, venues.filter((o) => o.sport === s)]) : [];
 ---
@@ -45,6 +58,7 @@ const otherSports = v ? sportOrder.filter((s) => s !== v.sport).map((s) => [s, v
     eyebrow={v.sport}
     image={hero.src}
     imagePosition={hero.pos}
+    slides={slides}
     title={`Chauffeur to ${v.name}`}
     sub={v.place}
     crumbs={[{ label: 'Sport and events', href: `${clubBase}/` }, { label: v.short }]}
@@ -98,6 +112,7 @@ const otherSports = v ? sportOrder.filter((s) => s !== v.sport).map((s) => [s, v
     eyebrow="Sports & event travel"
     image={hero.src}
     imagePosition={hero.pos}
+    slides={slides}
     title={`Chauffeur travel to ${c.name}`}
     sub={`${c.stadium}, ${c.city}`}
     crumbs={[{ label: 'Sport and events', href: `${clubBase}/` }, { label: c.name }]}

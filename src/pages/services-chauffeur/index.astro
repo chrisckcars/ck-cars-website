@@ -13,8 +13,7 @@ const services = [
 ];
 ---
 <Base title="Chauffeur Services Leicestershire & the Midlands" description="CK Cars chauffeur services: corporate travel, airport transfers, events and weddings across Leicestershire and the Midlands.">
-  <Hero eyebrow="Services" title="One standard, whatever the journey." image="/media/i7-hall.jpg"
-    imagePosition="50% 90%" photoLabel="Chauffeur with car (landscape, wide)" crumbs={[{ label: 'Services' }]} />
+  <Hero eyebrow="Services" title="One standard, whatever the journey." slides={[{ src: '/media/i7-hall.jpg', pos: '50% 90%' }, { src: '/media/places/private-jet.jpg' }, { src: '/media/places/country-house.jpg' }, { src: '/media/places/city-of-london.jpg' }]} photoLabel="Chauffeur with car (landscape, wide)" crumbs={[{ label: 'Services' }]} />
   <section class="section">
     <div class="wrap grid grid--2">
       {services.map(([t, d, h]) => (
