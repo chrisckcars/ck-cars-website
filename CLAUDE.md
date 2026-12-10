@@ -27,7 +27,7 @@ Read this before changing anything. It records the decisions made with the owner
 - Address: show **"Coalville, Leicestershire"** only. Never publish the operating centre's street address (the Google Business Profile hides it as a service-area business). The registered office (accountants, Lutterworth) is shown where company law requires it.
 - The FAQ (`src/pages/frequently-asked-questions.astro`) only holds answers Chris has confirmed. Add to it only from confirmed facts.
 - The old Events page is merged into the Sport and events page (`/services-chauffeur/sports-events-chauffeur-service/`); `/events/` redirects there.
-- Sports venues (racecourses, circuits, Wimbledon, rugby, cricket, golf) are in `src/data/venues.js` and get pages next to the football clubs (`clubs.js`). Venue copy: facts about the venue only, no event dates.
+- Sports venues (racecourses, circuits, Wimbledon, rugby, cricket, golf) and concert and theatre venues (category 'Concerts and shows') are in `src/data/venues.js` and get pages next to the football clubs (`clubs.js`). Venue copy: facts about the venue only, no event dates.
 - Town and area pages must each have **genuinely local copy** (villages, routes, employers, venues). No template text with the name swapped.
 - Client names and logos only with each client's permission (`approved` in the `clients` list in `site.js`). Approved (December 2026): Next, Videndum, Barratt Redrow. Dunelm said no: never use. Baker Hughes, Champneys, Inmarsat and Pragnell: removed from the list until they reply (logo files kept in `public/clients/`).
 

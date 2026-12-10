@@ -53,7 +53,7 @@ const otherSports = v ? sportOrder.filter((s) => s !== v.sport).map((s) => [s, v
     <div class="wrap two-col">
       <div>
         <p class="lead">{v.about}</p>
-        <p>We collect you from home, your office or your hotel anywhere in Leicestershire and the East Midlands, drop you as close to the entrance as {v.short} allows, and are waiting when you're ready to leave. No parking, no queues and nobody has to stay sober to drive.</p>
+        <p>We collect you from home, your office or your hotel anywhere in Leicestershire and the East Midlands, drop you as close to the entrance as {v.dropAt || v.short} allows, and are waiting when you're ready to leave. No parking, no queues and nobody has to stay sober to drive.</p>
         <p>{v.tip}</p>
         <ul class="ticks">
           <li>Suited, DBS checked chauffeurs</li>
@@ -63,7 +63,7 @@ const otherSports = v ? sportOrder.filter((s) => s !== v.sport).map((s) => [s, v
         </ul>
       </div>
       <aside class="panel">
-        <h3>Plan your day at {v.short}</h3>
+        <h3>Plan your {v.sport === 'Concerts and shows' ? 'night' : 'day'} at {v.at || v.short}</h3>
         <p>Tell us the date, where to collect you and how many are travelling.</p>
         <a class="btn btn--gold" href="/book/">Get a quote / Book now</a>
       </aside>
@@ -78,10 +78,10 @@ const otherSports = v ? sportOrder.filter((s) => s !== v.sport).map((s) => [s, v
   <section class="section">
     <div class="wrap">
       {sameSport.length > 0 && (<>
-        <h2>More {v.sport.toLowerCase()} venues</h2>
+        <h2>More {v.sport === 'Concerts and shows' ? 'concert and theatre' : v.sport.toLowerCase()} venues</h2>
         <div class="linklist">{sameSport.map((o) => <a href={`${clubBase}/${o.slug}/`}>{o.name}</a>)}</div>
       </>)}
-      <h2>Other sports</h2>
+      <h2>Other sports and events</h2>
       {otherSports.map(([s, list]) => (<>
         <h3>{s}</h3>
         <div class="linklist">{list.map((o) => <a href={`${clubBase}/${o.slug}/`}>{o.name}</a>)}</div>
