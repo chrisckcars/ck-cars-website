@@ -48,7 +48,12 @@ const venuePlace = {
   'De Montfort Hall': 'theatre', 'Royal Concert Hall and Theatre Royal': 'theatre',
 };
 const place = v ? venuePlace[v.name] || sportPlace[v.sport] : 'stadium-night';
-const slides = place ? [hero, { src: `${P}${place}.jpg` }] : [];
+// Our own photos taken at a venue, shown straight after the car photo.
+const ownAtVenue = {
+  'Silverstone Circuit': [{ src: `${P}silverstone-tesla.jpg`, pos: '55% 60%' }],
+};
+const own = (v && ownAtVenue[v.name]) || [];
+const slides = place ? [hero, ...own, { src: `${P}${place}.jpg` }] : [];
 const sameSport = v ? venues.filter((o) => o.sport === v.sport && o.slug !== v.slug) : [];
 const otherSports = v ? sportOrder.filter((s) => s !== v.sport).map((s) => [s, venues.filter((o) => o.sport === s)]) : [];
 ---
