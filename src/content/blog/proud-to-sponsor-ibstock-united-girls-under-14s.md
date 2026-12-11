@@ -28,6 +28,8 @@ We brought the Mercedes Benz V Class and S Class along to the David Wilson Clubh
 
 ## Good luck, girls
 
+We also joined the team at their Christmas party, where we handed out gift cards to every player as a thank you for all their hard work.
+
 A big thank you to the players, coaches and parents for making us so welcome. Whenever work allows, you'll find us on the touchline cheering the girls on, and we'll be following every result this season.
 
 Ibstock United Juniors has been running since 1979. If you'd like to find out more about the club, visit [Ibstock United on Facebook](https://www.facebook.com/ibstockunited).
