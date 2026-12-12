@@ -4,6 +4,9 @@
 export const fleet = [
   {
     slug: 'bmw-i7-m70-xdrive',
+    seoTitle: "BMW i7 M70 Chauffeur Hire in Leicestershire",
+    about: ["The BMW i7 M70 is our flagship. It is fully electric, so the cabin is near silent at any speed, and the ride is smooth enough to work, take calls or simply rest on the way.", "In the back, a 31 inch theatre screen folds down from the roof for films or presentations on longer journeys, and privacy blinds let you shut the world out. Swarovski crystal exterior lights make it unmistakable when it pulls up.", "It is a natural choice for senior executives, VIP guests and special occasions, and for airport runs where you want to arrive rested. With zero tailpipe emissions, it also suits companies with sustainability targets for business travel."],
+    goodFor: [["Corporate travel", "/corporate-travel/"], ["Airport transfers", "/services-chauffeur/airport-transfers-leicestershire/"], ["Private aviation", "/private-aviation/"], ["Weddings", "/weddings/"], ["Sport and events", "/services-chauffeur/sports-events-chauffeur-service/"]],
     metaDescription: 'BMW i7 M70 chauffeur hire in Leicestershire. Our fully electric flagship: near silent, with a rear theatre screen. Up to 3 passengers.',
     name: 'BMW i7 M70 xDrive',
     category: 'Flagship electric saloon',
@@ -37,6 +40,9 @@ export const fleet = [
   },
   {
     slug: 'mercedes-benz-s580e',
+    seoTitle: "Mercedes S Class Chauffeur Hire in Leicestershire",
+    about: ["The Mercedes Benz S Class has long been the benchmark executive car, and our S580e continues that tradition. As a plug in hybrid, it runs silently on electric power around town and has the range for long motorway journeys.", "The rear cabin is where it excels: generous legroom, comfortable seats and a calm, quiet ride that lets you work, read or rest. It is understated and discreet, which is why it suits board level corporate travel.", "It is equally at home on an early run to Heathrow, a day of meetings in London or a wedding, where its classic lines photograph beautifully."],
+    goodFor: [["Corporate travel", "/corporate-travel/"], ["Chauffeur to London", "/chauffeur-to-london/"], ["Airport transfers", "/services-chauffeur/airport-transfers-leicestershire/"], ["Weddings", "/weddings/"]],
     metaDescription: 'Mercedes Benz S580e chauffeur hire in Leicestershire. The benchmark executive saloon, ideal for corporate travel. Up to 3 passengers.',
     name: 'Mercedes Benz S580e',
     category: 'Executive saloon',
@@ -59,6 +65,9 @@ export const fleet = [
   },
   {
     slug: 'mercedes-benz-v-class-vip',
+    seoTitle: "V Class VIP Chauffeur Hire in Leicestershire",
+    about: ["When a group needs to travel together, the V Class VIP keeps everyone in one vehicle and in comfort. The rear seats face each other in a conference layout, so a team can talk through the day ahead on the way to a meeting or event.", "A starlight headliner gives the cabin a special atmosphere after dark, which makes it a favourite for evenings out, celebrations and race days. There is room for up to six passengers and six cases.", "It is ideal for corporate teams, wedding parties, sporting events and cruise port transfers, where space for luggage really matters."],
+    goodFor: [["Sport and events", "/services-chauffeur/sports-events-chauffeur-service/"], ["Cruise transfers", "/cruise-transfers/"], ["Corporate travel", "/corporate-travel/"], ["Weddings", "/weddings/"], ["Airport transfers", "/services-chauffeur/airport-transfers-leicestershire/"]],
     metaDescription: 'Mercedes Benz V Class VIP chauffeur hire in Leicestershire. Six seats in conference layout with a starlight headliner.',
     name: 'Mercedes Benz V Class VIP',
     category: 'VIP people carrier',
@@ -86,6 +95,9 @@ export const fleet = [
   },
   {
     slug: 'tesla-model-y-long-range-awd',
+    seoTitle: "Tesla Model Y Chauffeur Hire in Leicestershire",
+    about: ["Our Tesla Model Y is fully electric, quiet and practical, with more luggage space than you might expect. It is a calm, efficient choice for airport transfers and everyday executive travel.", "It carries up to three passengers, two in the rear and one in the front, with room for three medium cases plus hand luggage. Finished in Diamond Black with a black and white premium interior, it is smart and understated.", "For businesses with sustainability goals, it offers zero tailpipe emissions on every journey, with the same suited chauffeur and standard of service as the rest of the fleet."],
+    goodFor: [["Airport transfers", "/services-chauffeur/airport-transfers-leicestershire/"], ["Corporate travel", "/corporate-travel/"]],
     metaDescription: 'Tesla Model Y chauffeur hire in Leicestershire. Fully electric, with generous luggage space for airport runs and executive travel.',
     name: 'Tesla Model Y Long Range',
     category: 'Electric executive SUV',
@@ -108,6 +120,9 @@ export const fleet = [
   },
   {
     slug: 'ford-tourneo-custom',
+    seoTitle: "Ford Tourneo Custom 8 Seat Chauffeur Hire",
+    about: ["The Ford Tourneo Custom is our newest group vehicle, with eight seats and room for eight cases plus hand luggage. It keeps families, teams and wedding guests together, with no need to split between cars.", "It is a practical choice for airport runs with plenty of luggage, cruise port transfers, sporting events and corporate groups travelling between sites. With two Tourneos in the fleet, larger parties can travel together."],
+    goodFor: [["Airport transfers", "/services-chauffeur/airport-transfers-leicestershire/"], ["Cruise transfers", "/cruise-transfers/"], ["Sport and events", "/services-chauffeur/sports-events-chauffeur-service/"], ["Weddings", "/weddings/"]],
     metaDescription: "Ford Tourneo Custom chauffeur hire in Leicestershire. Eight seats and room for everyone's luggage, for groups and airport runs.",
     name: 'Ford Tourneo Custom (2026)',
     category: 'Group transport',
@@ -128,6 +143,9 @@ export const fleet = [
   },
   {
     slug: 'ford-tourneo-custom-2022',
+    seoTitle: "Ford Tourneo Custom (2022) 8 Seat Chauffeur",
+    about: ["Our second Ford Tourneo Custom means larger groups and events with several vehicles can be covered by one company, with the same standard across every car.", "With eight seats and space for eight cases plus hand luggage, it is ideal for airport transfers, wedding guest shuttles and corporate groups."],
+    goodFor: [["Airport transfers", "/services-chauffeur/airport-transfers-leicestershire/"], ["Weddings", "/weddings/"], ["Corporate travel", "/corporate-travel/"]],
     metaDescription: 'Ford Tourneo Custom eight seater with a chauffeur, from CK Cars in Leicestershire. For larger groups and events.',
     name: 'Ford Tourneo Custom (2022)',
     category: 'Group transport',
@@ -149,6 +167,9 @@ export const fleet = [
   },
   {
     slug: 'bmw-i7-lci',
+    seoTitle: "New BMW i7 (2027) Chauffeur in Leicestershire",
+    about: ["Our second BMW i7 joins the fleet in March 2027. It will offer the same near silent electric travel as our current i7, in a striking Vancouver Green with Smoke White Merino leather.", "If you would like to be among the first to travel in it, register your interest and we will let you know as soon as it is available to book."],
+    goodFor: [["Corporate travel", "/corporate-travel/"], ["Weddings", "/weddings/"], ["Airport transfers", "/services-chauffeur/airport-transfers-leicestershire/"]],
     metaDescription: 'The new BMW i7 joins the CK Cars fleet in March 2027: a fully electric executive saloon with a suited chauffeur, from Coalville, Leicestershire.',
     name: 'BMW i7 (2027 model)',
     category: 'Flagship electric saloon',
