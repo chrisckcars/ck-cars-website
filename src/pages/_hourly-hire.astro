@@ -1,0 +1,72 @@
+---
+// DRAFT: not published. Files starting with an underscore are ignored by the build.
+// To publish: rename to hourly-chauffeur-hire.astro, add it to the services list and menu,
+// and only once hourly pricing is set up in CDS so it can be booked online.
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import FleetGrid from '../components/FleetGrid.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { site, bookHref } from '../data/site.js';
+
+const uses = [
+  ['A day of meetings', 'Several appointments across the Midlands or London, with your chauffeur waiting between each one and your belongings safe in the car.'],
+  ['Site visits and roadshows', 'Visiting clients, suppliers or several company sites in one day, without worrying about parking or the next address.'],
+  ['Visiting guests', 'Looking after overseas visitors or VIP guests for the day, from the airport to meetings, lunch and their hotel.'],
+  ['Shopping and days out', 'A day at Bicester Village, a country house or the races, with the car waiting whenever you are ready to move on.'],
+  ['Evenings out', 'Dinner, the theatre and drinks afterwards, with no taxis to find and nobody needing to drive.'],
+  ['Special occasions', 'Birthdays, anniversaries and family celebrations, with a chauffeur at your disposal for as long as you need.'],
+];
+
+const faqs = [
+  ['What is the minimum booking?', 'Hourly hire has a minimum of four hours. You can book more hours at the time, or extend on the day if your plans change, subject to availability.'],
+  ['Can we change the plan during the day?', 'Yes. That is the point of hourly hire. Your chauffeur follows your plans as they change, within the hours you have booked.'],
+  ['Which cars can I book by the hour?', 'Any vehicle in our fleet, from the BMW i7 and Mercedes Benz S580e to the V Class VIP for groups of up to six.'],
+  ['How do I pay?', 'By card or bank transfer. Corporate account clients can be invoiced monthly, per job or per project, with your cost centre or PO reference.'],
+];
+---
+<Base title="Hourly Chauffeur Hire in Leicestershire" description="Hourly chauffeur hire from CK Cars in Leicestershire: a suited chauffeur at your disposal for meetings, days out and evenings, with a four hour minimum.">
+  <Hero
+    eyebrow="Hourly hire"
+    title="A chauffeur at your disposal"
+    sub="Book by the hour, with a four hour minimum. Your plans, your pace."
+    image="/fleet/mercedes-benz-s580e/autumn-front-three-quarter.jpg" imagePosition="95% 62%"
+    crumbs={[{ label: 'Services', href: '/services-chauffeur/' }, { label: 'Hourly hire' }]}
+  />
+
+  <section class="section">
+    <div class="wrap narrow">
+      <span class="eyebrow">As directed</span>
+      <h2>One car, one chauffeur, for as long as you need</h2>
+      <p>Some days do not fit a single journey. With hourly hire, your chauffeur stays with you for the whole booking, taking you wherever you need to go and waiting in between. There is no need to book separate journeys or guess finishing times in advance.</p>
+      <p>It works for a day of meetings, visiting guests, a day out or an evening in town. Your belongings stay safely in the car, and your chauffeur is ready whenever you are.</p>
+      <p>Hourly hire has a minimum of four hours. Every chauffeur is suited, fully DBS checked and licensed by North West Leicestershire District Council.</p>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="eyebrow">Popular uses</span>
+        <h2>When hourly hire makes sense</h2>
+      </div>
+      <div class="grid grid--3">
+        {uses.map(([h, p]) => <div class="card"><h3>{h}</h3><p>{p}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head"><span class="eyebrow">Choose your car</span><h2>The fleet</h2></div>
+      <FleetGrid />
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap narrow">
+      <h2>Questions</h2>
+      {faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+      <p style="margin-top:2rem"><a class="btn btn--gold" href={bookHref}>Get a quote / Book now</a> <a class="btn btn--line" href={site.phoneHref}>Call {site.phone}</a></p>
+    </div>
+  </section>
+</Base>

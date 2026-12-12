@@ -17,7 +17,7 @@ const heroSlides = heroVideo ? [] : (v.gallery || []).filter((g) => !/cabin|seat
 const extraShots = v.slug === 'mercedes-benz-v-class-vip' ? ['Starlight headliner at dusk']
   : v.slug === 'bmw-i7-m70-xdrive' ? ['Rear theatre screen', 'Swarovski crystal lights detail'] : [];
 ---
-<Base title={`${v.name} Chauffeur`} description={v.metaDescription || `${v.name} chauffeur hire from CK Cars in Leicestershire. ${v.summary}`}>
+<Base title={v.seoTitle || `${v.name} Chauffeur`} description={v.metaDescription || `${v.name} chauffeur hire from CK Cars in Leicestershire. ${v.summary}`}>
   <Hero
     eyebrow={v.status === 'coming' ? v.comingNote : v.category}
     title={v.name}
@@ -51,6 +51,7 @@ const extraShots = v.slug === 'mercedes-benz-v-class-vip' ? ['Starlight headline
       <div>
         <h2>About the {v.name}</h2>
         <p class="lead">{v.summary}</p>
+        {v.about?.map((para) => <p>{para}</p>)}
         <dl class="spec" style="font-size:1rem;margin:2rem 0">
           <dt>Passengers</dt><dd>Up to {v.passengers}{v.passengerNote && ` (${v.passengerNote})`}</dd>
           <dt>Luggage</dt><dd>{v.luggage}</dd>
@@ -58,6 +59,12 @@ const extraShots = v.slug === 'mercedes-benz-v-class-vip' ? ['Starlight headline
         </dl>
         <h3>Highlights</h3>
         <ul class="ticks">{v.highlights.map((h) => <li>{h}</li>)}</ul>
+        {v.goodFor && (
+          <>
+            <h3 style="margin-top:2rem">Popular for</h3>
+            <div class="linklist">{v.goodFor.map(([label, href]) => <a href={href}>{label}</a>)}</div>
+          </>
+        )}
       </div>
       <aside class="panel">
         {v.status === 'coming' ? (
