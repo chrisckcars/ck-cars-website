@@ -14,6 +14,7 @@ Read this before changing anything. It records the decisions made with the owner
 - Private aviation: has worked at both East Midlands private terminals (Signature, Advantage Flight Support), Birmingham, Manchester, Luton and Farnborough. Planeside access **subject to prior approval** only.
 - Cruise: clients send the confirmed disembarkation time; the collection is set to match, with **30 minutes' free waiting** after it.
 - Accessibility: **assistance dogs are welcome at no extra charge**. Wheelchair-accessible vehicles **may be possible through a trusted associate, depending on availability**; recommend booking well in advance.
+- Hourly (as directed) hire: 4 hour minimum; can be extended on the day, subject to availability. The page is drafted in `src/pages/_hourly-hire.astro` and stays unpublished until Chris has hourly pricing set up in CDS.
 - Child seats: **a limited number are available on request**, but clients are encouraged to bring their own. Cancellation: free more than 48 hours before, 50% between 48 and 24 hours, 100% within 24 hours (terms).
 - Reviews are on **Google, Facebook and Trustpilot** only. **No testimonials** on the site (the old ones could not be traced). Link to the review platforms instead. Date any review figure ("as at").
 - Fleet and capacities live in `src/data/fleet.js`. BMW i7 LCi (2027) joins March 2027.
